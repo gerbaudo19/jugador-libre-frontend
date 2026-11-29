@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { playerApi } from '../../lib/api';
+import { LanguageSwitcher } from '../../components/layout/LanguageSwitcher';
 import {
   Download,
   Trash2,
@@ -14,6 +15,7 @@ import {
   User,
   Lock,
   BookOpen,
+  Globe,
 } from 'lucide-react';
 
 export default function AjustesPage() {
@@ -270,6 +272,27 @@ export default function AjustesPage() {
             <span>{message.text}</span>
           </div>
         )}
+
+        {/* Preferencia de idioma de la plataforma */}
+        <div className="bg-[#121715] border border-white/[0.09] rounded-none p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <div className="w-11 h-11 rounded-none bg-[#0E1311] text-[#22C55E] border border-white/[0.12] flex items-center justify-center shrink-0">
+              <Globe className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-sm font-bold text-[#ECEAE4]">
+                {tx('Idioma de la plataforma', 'Platform language')}
+              </h2>
+              <p className="text-xs text-[#A0A8A3] mt-0.5">
+                {tx(
+                  'Cambia entre Español (ES) e Inglés (EN) en todas las vistas, fichas y artículos.',
+                  'Switch between Spanish (ES) and English (EN) across all views, profiles, and guides.'
+                )}
+              </p>
+            </div>
+          </div>
+          <LanguageSwitcher />
+        </div>
 
         {/* Resumen de la cuenta */}
         <div className="bg-[#121715] border border-white/[0.09] rounded-none p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

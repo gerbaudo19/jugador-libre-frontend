@@ -143,7 +143,7 @@ export function NavigationBar() {
 
   const linkItemClass = (href: string) => {
     const isActive = pathname === href || (href !== '/' && pathname?.startsWith(href));
-    return `relative py-1 text-[14px] font-medium tracking-[-0.01em] transition-opacity duration-200 ${
+    return `relative py-1 whitespace-nowrap text-[14px] font-medium tracking-[-0.01em] transition-opacity duration-200 ${
       isLightBar
         ? isActive
           ? 'text-[#111614]'
@@ -198,16 +198,16 @@ export function NavigationBar() {
         </nav>
 
         {/* ACCIONES DERECHA DESKTOP */}
-        <div className="hidden md:flex items-center gap-2.5 lg:gap-3">
-          <LanguageSwitcher lightSurface={isLightBar} />
+        <div className="hidden md:flex items-center gap-2.5 lg:gap-3 shrink-0">
+          {!isAuthenticated && <LanguageSwitcher lightSurface={isLightBar} />}
 
           {isAuthenticated ? (
             <>
               {user?.role === 'player' && (
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <Link
                     href="/mis-solicitudes"
-                    className={`px-3.5 py-2 text-[13px] font-medium transition-colors ${
+                    className={`px-3.5 py-2 whitespace-nowrap text-[13px] font-medium transition-colors ${
                       isLightBar
                         ? 'bg-[#E4E1D8] hover:bg-[#D7D3C8] text-[#111614]'
                         : 'bg-white/[0.08] hover:bg-white/[0.15] text-[#ECEAE4]'
@@ -217,7 +217,7 @@ export function NavigationBar() {
                   </Link>
                   <Link
                     href="/wizard/ficha-tecnica"
-                    className={`px-3.5 py-2 text-[13px] font-semibold transition-colors ${
+                    className={`px-3.5 py-2 whitespace-nowrap text-[13px] font-semibold transition-colors ${
                       isLightBar
                         ? 'bg-[#111614] text-[#F4F2EC] hover:bg-[#16A34A]'
                         : 'bg-[#ECEAE4] text-[#0A0D0C] hover:bg-[#22C55E]'
@@ -229,10 +229,10 @@ export function NavigationBar() {
               )}
 
               {user?.role === 'staff' && (
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <Link
                     href="/mis-solicitudes"
-                    className={`px-3.5 py-2 text-[13px] font-medium transition-colors ${
+                    className={`px-3.5 py-2 whitespace-nowrap text-[13px] font-medium transition-colors ${
                       isLightBar
                         ? 'bg-[#E4E1D8] hover:bg-[#D7D3C8] text-[#111614]'
                         : 'bg-white/[0.08] hover:bg-white/[0.15] text-[#ECEAE4]'
@@ -242,7 +242,7 @@ export function NavigationBar() {
                   </Link>
                   <Link
                     href="/wizard/staff"
-                    className={`px-3.5 py-2 text-[13px] font-semibold transition-colors ${
+                    className={`px-3.5 py-2 whitespace-nowrap text-[13px] font-semibold transition-colors ${
                       isLightBar
                         ? 'bg-[#111614] text-[#F4F2EC] hover:bg-[#16A34A]'
                         : 'bg-[#ECEAE4] text-[#0A0D0C] hover:bg-[#22C55E]'
@@ -254,10 +254,10 @@ export function NavigationBar() {
               )}
 
               {user?.role === 'scout' && (
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <Link
                     href="/club/mis-busquedas"
-                    className={`px-3.5 py-2 text-[13px] font-medium transition-colors ${
+                    className={`px-3.5 py-2 whitespace-nowrap text-[13px] font-medium transition-colors ${
                       isLightBar
                         ? 'bg-[#E4E1D8] hover:bg-[#D7D3C8] text-[#111614]'
                         : 'bg-white/[0.08] hover:bg-white/[0.15] text-[#ECEAE4]'
@@ -267,7 +267,7 @@ export function NavigationBar() {
                   </Link>
                   <Link
                     href="/empleos/nueva"
-                    className="px-4 py-2 text-[13px] font-semibold bg-[#22C55E] text-[#0A0D0C] hover:bg-[#ECEAE4] transition-colors"
+                    className="px-4 py-2 whitespace-nowrap text-[13px] font-semibold bg-[#22C55E] text-[#0A0D0C] hover:bg-[#ECEAE4] transition-colors"
                   >
                     {tx('Publicar búsqueda', 'Post Trial')}
                   </Link>
@@ -277,7 +277,7 @@ export function NavigationBar() {
               {user?.role === 'admin' && (
                 <Link
                   href="/admin"
-                  className={`px-3.5 py-2 text-[13px] font-semibold transition-colors ${
+                  className={`px-3.5 py-2 whitespace-nowrap text-[13px] font-semibold transition-colors ${
                     isLightBar
                       ? 'bg-[#111614] text-[#F4F2EC] hover:bg-[#16A34A] hover:text-white'
                       : 'bg-[#ECEAE4] text-[#0A0D0C] hover:bg-[#22C55E]'
