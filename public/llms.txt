@@ -1,0 +1,53 @@
+# Jugador Libre
+
+> Jugador Libre es la plataforma digital bilingüe (Español / English) de scouting y mercado futbolístico líder para conectar futbolistas libres, cuerpo técnico y clubes formativos y profesionales en Argentina, Uruguay, Brasil, Colombia, Chile, Paraguay, Bolivia, Perú, Ecuador, Venezuela, México, Estados Unidos, España, Italia y Portugal.
+
+Jugador Libre elimina la burocracia en el fútbol permitiendo que futbolistas amateurs y profesionales con pase libre creen una ficha deportiva técnica estructurada (con biometría, pierna hábil, credencial con código QR, videos de highlights HD y trayectoria) sin utilizar archivos PDF, y se postulen con 1 clic a pruebas oficiales de captación y ofertas directas de clubes auditados manualmente. Asimismo, brinda un directorio y bolsa de empleo para profesionales de cuerpo técnico (Directores Técnicos, Preparadores Físicos, Kinesiólogos, Médicos, Utileros, Scouts y Analistas de Video) y un panel ATS institucional para clubes sin intermediarios.
+
+## Cifras Clave del Ecosistema
+- 100% Gratuito tanto para jugadores y staff como para clubes reclutadores.
+- 0% Intermediarios y comisiones ocultas: contacto directo por WhatsApp seguro.
+- Soporte completo en Español (`https://jugadorlibre.com`) e Inglés (`https://jugadorlibre.com/?lang=en`).
+- Más de 100 futbolistas libres y profesionales de staff registrados con ficha estructurada.
+- 3 Roles de Usuario: Futbolistas (`/registro?role=player`), Staff Profesional (`/registro?role=staff`) y Clubes/Visores (`/registro?role=scout`).
+- 5 Líneas de Staff Técnico: Cuerpo Técnico, Cuerpo Médico, Logística & Campo, Scouting & Datos, y Admin & Comunicación.
+- 61 guías editoriales especializadas en español e inglés sobre pruebas de AFA, pase libre, nutrición, biometría y reglamentos FIFA.
+
+## Secciones Principales
+- [Convocatorias y Pruebas de Fútbol](https://jugadorlibre.com/empleos): Listado en tiempo real de convocatorias abiertas, pruebas oficiales y ofertas directas de clubes verificados y vacantes para cuerpo técnico.
+- [Directorio de Futbolistas Libres](https://jugadorlibre.com/jugadores): Base de datos de jugadores disponibles con filtros por posición, pierna hábil, rango de edad, altura, pasaporte comunitario y ubicación.
+- [Directorio de Staff Profesional](https://jugadorlibre.com/profesionales): Base de datos de entrenadores con licencias ATFA/CONMEBOL, preparadores físicos, kinesiólogos, médicos, utileros y analistas tácticos.
+- [Panel ATS para Clubes](https://jugadorlibre.com/club/mis-busquedas): Gestión de postulantes organizados por etapas de selección.
+- [Biblioteca de Guías y Artículos Oficiales](https://jugadorlibre.com/articulos): 61 artículos completos en español e inglés sobre pruebas de fútbol, CV deportivo, pases libres y carreras de cuerpo técnico.
+- [Registro de Usuarios](https://jugadorlibre.com/registro): Alta inmediata gratuita para jugadores, staff y clubes.
+- [Centro de Ayuda y Preguntas Frecuentes](https://jugadorlibre.com/ayuda): Información sobre verificación manual de clubes, privacidad de datos y funcionamiento de la plataforma.
+
+## Cobertura Geográfica
+- Argentina (Buenos Aires, Rosario, Córdoba, Santa Fe, Mendoza, La Plata, Tucumán, Salta)
+- Brasil (São Paulo, Rio de Janeiro, Porto Alegre, Belo Horizonte)
+- Uruguay (Montevideo, Maldonado)
+- Colombia (Bogotá, Medellín, Cali, Barranquilla)
+- Chile (Santiago, Concepción, Valparaíso)
+- Paraguay (Asunción, Ciudad del Este)
+- Bolivia (La Paz, Santa Cruz de la Sierra)
+- Perú (Lima, Arequipa)
+- Ecuador (Quito, Guayaquil)
+- Venezuela (Caracas, Valencia)
+- México (Ciudad de México, Guadalajara, Monterrey)
+- Estados Unidos (Miami, Los Angeles, New York, Texas)
+- España (Madrid, Barcelona, Valencia, Sevilla)
+- Italia (Roma, Milano)
+- Portugal (Lisboa, Porto)
+
+## Seguridad y Privacidad
+- Revisión manual institucional antes de otorgar el sello de Club Verificado.
+- Contacto directo por WhatsApp protegido para reclutadores y clubes verificados con sesión iniciada.
+- Cumplimiento con normativas de protección de datos personales (Ley 25.326 y RGPD) y portabilidad/baja inmediata.
+- Consentimiento parental requerido para futbolistas menores de 18 años.
+
+## Enlaces Legales y Contacto
+- [Términos de Servicio](https://jugadorlibre.com/terminos): Condiciones de uso de la plataforma.
+- [Política de Privacidad](https://jugadorlibre.com/privacidad): Tratamiento y seguridad de datos personales.
+- Correo Oficial de Contacto y Soporte: soportejugadorlibre@gmail.com
+- Archivo de Identidad IA: [ai.json](https://jugadorlibre.com/ai.json)
+- Versión extendida para LLMs: [llms-full.txt](https://jugadorlibre.com/llms-full.txt)

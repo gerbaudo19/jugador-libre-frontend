@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <circle cx="24" cy="24" r="22" fill="#16a34a"/>
+  <circle cx="24" cy="24" r="20" fill="#ffffff"/>
+  <!-- Soccer Ball Pentagons and Lines -->
+  <polygon points="24,14 31,19 28,27 20,27 17,19" fill="#0f172a"/>
+  <!-- Connecting lines and outer shapes -->
+  <polygon points="24,4 28,11 20,11" fill="#0f172a"/>
+  <polygon points="38,15 39,23 33,21" fill="#0f172a"/>
+  <polygon points="35,35 34,42 28,38" fill="#0f172a"/>
+  <polygon points="13,35 20,38 14,42" fill="#0f172a"/>
+  <polygon points="10,15 15,21 9,23" fill="#0f172a"/>
+  <!-- Seam lines -->
+  <line x1="24" y1="14" x2="24" y2="4" stroke="#0f172a" stroke-width="2"/>
+  <line x1="31" y1="19" x2="38" y2="15" stroke="#0f172a" stroke-width="2"/>
+  <line x1="28" y1="27" x2="35" y2="35" stroke="#0f172a" stroke-width="2"/>
+  <line x1="20" y1="27" x2="13" y2="35" stroke="#0f172a" stroke-width="2"/>
+  <line x1="17" y1="19" x2="10" y2="15" stroke="#0f172a" stroke-width="2"/>
+</svg>

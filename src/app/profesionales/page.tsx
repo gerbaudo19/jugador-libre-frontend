@@ -1,0 +1,95 @@
+import React from 'react';
+import { Metadata } from 'next';
+import Link from 'next/link';
+import { ProfesionalesClientView } from './ProfesionalesClientView';
+
+export const metadata: Metadata = {
+  title: 'Cuerpo Técnico y Profesionales del Fútbol',
+  description:
+    'Padrón de directores técnicos, preparadores físicos, entrenadores de arqueros, analistas de video, médicos y utileros disponibles para clubes.',
+  alternates: {
+    canonical: 'https://jugadorlibre.com/profesionales',
+    languages: {
+      'es-AR': 'https://jugadorlibre.com/profesionales',
+      es: 'https://jugadorlibre.com/profesionales',
+      en: 'https://jugadorlibre.com/profesionales?lang=en',
+      'x-default': 'https://jugadorlibre.com/profesionales',
+    },
+  },
+  openGraph: {
+    title: 'Cuerpo Técnico y Profesionales del Fútbol | Jugador Libre',
+    description:
+      'Padrón de directores técnicos, preparadores físicos, entrenadores de arqueros, analistas de video, médicos y utileros disponibles para clubes.',
+    url: 'https://jugadorlibre.com/profesionales',
+    siteName: 'Jugador Libre',
+    locale: 'es_AR',
+    type: 'website',
+  },
+};
+
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
+
+interface DirectoryStaffSummary {
+  id: string;
+  user_id?: string;
+  first_name?: string;
+  last_name?: string;
+  primary_position?: string;
+  current_city?: string;
+}
+
+async function fetchInitialStaffForSeo(): Promise<DirectoryStaffSummary[]> {
+  const candidateUrls = [
+    `${API_BASE_URL}/players/directory?role=staff&limit=100`,
+    'http://127.0.0.1:4000/api/players/directory?role=staff&limit=100',
+    'https://api.jugadorlibre.com/api/players/directory?role=staff&limit=100',
+  ];
+
+  for (const url of candidateUrls) {
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (res.ok) {
+        const json = await res.json();
+        const items = Array.isArray(json?.data)
+          ? json.data
+          : Array.isArray(json?.data?.items)
+          ? json.data.items
+          : [];
+        if (items.length > 0) return items;
+      }
+    } catch {
+      // Fallback silencioso
+    }
+  }
+
+  return [];
+}
+
+export default async function ProfesionalesPage() {
+  const staffList = await fetchInitialStaffForSeo();
+
+  return (
+    <>
+      <ProfesionalesClientView />
+
+      {staffList.length > 0 && (
+        <nav aria-label="Índice de Profesionales y Cuerpo Técnico" className="sr-only">
+          <h2>Integrantes de cuerpo técnico, salud deportiva y scouting registrados</h2>
+          <ul>
+            {staffList.map((s) => {
+              const profileId = s.user_id || s.id;
+              const fullName = `${s.first_name || ''} ${s.last_name || ''}`.trim() || 'Profesional Deportivo';
+              return (
+                <li key={profileId}>
+                  <Link href={`/perfil/${profileId}`}>
+                    {fullName} — {s.primary_position || 'Staff Técnico'}{s.current_city ? ` (${s.current_city})` : ''}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      )}
+    </>
+  );
+}

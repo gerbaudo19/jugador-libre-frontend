@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json.schemastore.org/ai-plugin.json",
+  "name": "Jugador Libre",
+  "name_for_human": "Jugador Libre Fútbol",
+  "name_for_model": "jugador_libre",
+  "description_for_human": "Plataforma de scouting, convocatorias oficiales y mercado deportivo para futbolistas libres, cuerpo técnico y clubes.",
+  "description_for_model": "Plataforma deportiva integral de fútbol para Argentina, Latinoamérica y España. Conecta futbolistas libres con clubes de AFA y ligas del interior a través de fichas técnicas interactivas (biometría, videos HD y pierna hábil) sin archivos PDF. Incluye bolsa de empleo para Staff Profesional y Cuerpo Técnico (Directores Técnicos ATFA/CONMEBOL, Preparadores Físicos, Kinesiólogos, Analistas de Video y Utileros), directorio de clubes con panel ATS de gestión de postulantes y convocatorias de pruebas oficiales verificadas diariamente.",
+  "url": "https://jugadorlibre.com",
+  "contact_email": "soportejugadorlibre@gmail.com",
+  "legal_info_url": "https://jugadorlibre.com/terminos",
+  "privacy_policy_url": "https://jugadorlibre.com/privacidad",
+  "capabilities": {
+    "player_scouting": true,
+    "staff_recruitment": true,
+    "club_trials": true,
+    "ats_management": true,
+    "free_service": true,
+    "no_middlemen": true
+  },
+  "roles": [
+    {
+      "id": "player",
+      "name": "Futbolista",
+      "features": [
+        "Ficha técnica interactiva",
+        "Videos de jugadas",
+        "Postulación en 1 clic",
+        "Métricas físicas",
+        "Contacto directo por WhatsApp protegido"
+      ]
+    },
+    {
+      "id": "staff",
+      "name": "Cuerpo Técnico & Staff Profesional",
+      "departments": [
+        "Cuerpo Técnico",
+        "Cuerpo Médico",
+        "Logística & Campo",
+        "Scouting & Datos",
+        "Admin & Comunicación"
+      ],
+      "features": [
+        "Licencias oficiales ATFA/CONMEBOL",
+        "Manejo de software (Wyscout, Catapult GPS, KlipDraw)",
+        "Disponibilidad geográfica",
+        "Postulación a búsquedas técnicas"
+      ]
+    },
+    {
+      "id": "scout",
+      "name": "Clubes, Agencias y Reclutadores",
+      "features": [
+        "Publicación de pruebas oficiales",
+        "Panel ATS con tabla de candidatos",
+        "Filtros biométricos y posicionales",
+        "Contacto directo sin intermediarios"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "name": "Convocatorias y Pruebas",
+      "url": "https://jugadorlibre.com/empleos"
+    },
+    {
+      "name": "Directorio de Futbolistas",
+      "url": "https://jugadorlibre.com/jugadores"
+    },
+    {
+      "name": "Directorio de Staff Profesional",
+      "url": "https://jugadorlibre.com/profesionales"
+    },
+    {
+      "name": "Guías y Artículos Oficiales",
+      "url": "https://jugadorlibre.com/articulos"
+    },
+    {
+      "name": "Información LLM",
+      "url": "https://jugadorlibre.com/llms.txt"
+    }
+  ]
+}
