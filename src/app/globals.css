@@ -535,11 +535,13 @@
   }
 
   html.js [data-reveal] {
-    transform: translateY(20px);
-    transition: transform 820ms var(--ease-expo);
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 720ms var(--ease-out), transform 880ms var(--ease-expo);
   }
 
   html.js [data-reveal].is-in {
+    opacity: 1;
     transform: none;
   }
 
@@ -559,6 +561,162 @@
 
   html.js .jl-shutter.is-in img {
     transform: none;
+  }
+
+  /* Transiciones progresivas al hacer scroll para la galería editorial */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .jl-photo-reveal {
+      view-timeline: --jl-photo block;
+    }
+
+    .jl-photo-reveal[data-photo-reveal='curtain-up'] .jl-photo-frame {
+      animation: jl-photo-curtain-up auto linear both;
+      animation-timeline: --jl-photo;
+      animation-range: entry 4% cover 34%;
+    }
+
+    .jl-photo-reveal[data-photo-reveal='wipe-left'] .jl-photo-frame {
+      animation: jl-photo-wipe-left auto linear both;
+      animation-timeline: --jl-photo;
+      animation-range: entry 4% cover 34%;
+    }
+
+    .jl-photo-reveal[data-photo-reveal='wipe-right'] .jl-photo-frame {
+      animation: jl-photo-wipe-right auto linear both;
+      animation-timeline: --jl-photo;
+      animation-range: entry 4% cover 34%;
+    }
+
+    .jl-photo-reveal .jl-photo-img {
+      animation: jl-photo-pan auto linear both;
+      animation-timeline: --jl-photo;
+      animation-range: entry 1% exit 99%;
+    }
+
+    .jl-photo-reveal .jl-photo-caption {
+      animation: jl-photo-caption-in auto linear both;
+      animation-timeline: --jl-photo;
+      animation-range: entry 12% cover 38%;
+    }
+  }
+
+  /* Fallback coreografiado con IntersectionObserver para navegadores sin View Timeline */
+  @supports not ((animation-timeline: view()) and (animation-range: entry)) {
+    html.js .jl-photo-reveal .jl-photo-frame {
+      opacity: 0;
+      transition:
+        opacity 760ms var(--ease-out) var(--jl-photo-delay, 0ms),
+        transform 980ms var(--ease-expo) var(--jl-photo-delay, 0ms),
+        clip-path 1080ms var(--ease-in-out) var(--jl-photo-delay, 0ms);
+    }
+
+    html.js .jl-photo-reveal[data-photo-reveal='curtain-up'] .jl-photo-frame {
+      transform: translate3d(0, 44px, 0);
+      clip-path: inset(16% 0% 0% 0%);
+    }
+
+    html.js .jl-photo-reveal[data-photo-reveal='wipe-left'] .jl-photo-frame {
+      transform: translate3d(36px, 28px, 0);
+      clip-path: inset(0% 0% 0% 16%);
+    }
+
+    html.js .jl-photo-reveal[data-photo-reveal='wipe-right'] .jl-photo-frame {
+      transform: translate3d(-36px, 28px, 0);
+      clip-path: inset(0% 16% 0% 0%);
+    }
+
+    html.js .jl-photo-reveal .jl-photo-img {
+      transform: scale(1.11);
+      transition: transform 1380ms var(--ease-soft) var(--jl-photo-delay, 0ms);
+    }
+
+    html.js .jl-photo-reveal .jl-photo-caption {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+      transition:
+        opacity 680ms var(--ease-out) calc(var(--jl-photo-delay, 0ms) + 140ms),
+        transform 820ms var(--ease-expo) calc(var(--jl-photo-delay, 0ms) + 140ms);
+    }
+
+    html.js .jl-photo-reveal.is-in .jl-photo-frame {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      clip-path: inset(0% 0% 0% 0%);
+    }
+
+    html.js .jl-photo-reveal.is-in .jl-photo-img {
+      transform: scale(1);
+    }
+
+    html.js .jl-photo-reveal.is-in .jl-photo-caption {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+}
+
+@keyframes jl-photo-curtain-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 48px, 0);
+    clip-path: inset(18% 0% 0% 0%);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}
+
+@keyframes jl-photo-wipe-left {
+  from {
+    opacity: 0;
+    transform: translate3d(38px, 28px, 0);
+    clip-path: inset(0% 0% 0% 18%);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}
+
+@keyframes jl-photo-wipe-right {
+  from {
+    opacity: 0;
+    transform: translate3d(-38px, 28px, 0);
+    clip-path: inset(0% 18% 0% 0%);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}
+
+@keyframes jl-photo-pan {
+  0% {
+    scale: 1.13;
+    translate: 0 3.5%;
+  }
+  42% {
+    scale: 1.04;
+    translate: 0 0%;
+  }
+  100% {
+    scale: 1.04;
+    translate: 0 -3.5%;
+  }
+}
+
+@keyframes jl-photo-caption-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 

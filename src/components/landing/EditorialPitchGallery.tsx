@@ -4,92 +4,92 @@ import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
 
+export type PhotoRevealVariant = 'curtain-up' | 'wipe-left' | 'wipe-right';
+
 export interface EditorialPhotoSlotProps {
   src?: string;
   alt: string;
   aspectClass?: string;
+  objectPositionClass?: string;
   caption?: string;
   width?: number;
   height?: number;
   className?: string;
-  parallaxSpeed?: number;
+  revealVariant?: PhotoRevealVariant;
+  revealDelayMs?: number;
 }
 
 /**
- * Marco fotográfico editorial con apertura suave y deriva parallax controlada (< 7%).
- * Si no se pasa `src`, preserva un espacio arquitectónico limpio para futuras fotos.
+ * Marco fotográfico editorial con revelación progresiva vinculada al scroll (View Timeline)
+ * y fallback por IntersectionObserver para navegadores sin soporte de animation-timeline.
  */
 export function EditorialPhotoSlot({
   src,
   alt,
   aspectClass = 'aspect-[4/3]',
+  objectPositionClass = 'object-center',
   caption,
   width = 1280,
   height = 960,
   className = '',
-  parallaxSpeed = 0.05,
+  revealVariant = 'curtain-up',
+  revealDelayMs = 0,
 }: EditorialPhotoSlotProps) {
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const imgRef = useRef<HTMLImageElement>(null);
+  const figureRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (!src) return;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    const el = figureRef.current;
+    if (!el) return;
 
-    let rafId = 0;
-    let ticking = false;
+    const supportsScrollTimeline =
+      typeof CSS !== 'undefined' &&
+      typeof CSS.supports === 'function' &&
+      CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
 
-    const updateParallax = () => {
-      ticking = false;
-      const box = wrapRef.current;
-      const img = imgRef.current;
-      if (!box || !img) return;
+    const allowsMotion = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
 
-      const rect = box.getBoundingClientRect();
-      const vh = window.innerHeight;
-      if (rect.bottom < 0 || rect.top > vh) return;
+    if (supportsScrollTimeline || !allowsMotion || !('IntersectionObserver' in window)) {
+      return;
+    }
 
-      const centerOffset = (rect.top + rect.height / 2 - vh / 2) / vh;
-      const shiftPercent = Math.max(-6, Math.min(6, centerOffset * parallaxSpeed * 100));
-      img.style.transform = `scale(1.1) translate3d(0, ${shiftPercent.toFixed(2)}%, 0)`;
-    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px', threshold: 0.12 }
+    );
 
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        rafId = window.requestAnimationFrame(updateParallax);
-      }
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    updateParallax();
-
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, [src, parallaxSpeed]);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <figure className={`m-0 ${className}`}>
-      <div
-        ref={wrapRef}
-        className={`jl-shutter w-full ${aspectClass} bg-[#DCD8CE] overflow-clip relative`}
-      >
+    <figure
+      ref={figureRef}
+      data-photo-reveal={revealVariant}
+      style={
+        revealDelayMs > 0
+          ? ({ '--jl-photo-delay': `${revealDelayMs}ms` } as React.CSSProperties)
+          : undefined
+      }
+      className={`jl-photo-reveal m-0 ${className}`}
+    >
+      <div className={`jl-photo-frame w-full ${aspectClass} bg-[#DCD8CE] overflow-clip relative`}>
         {src ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            ref={imgRef}
             src={src}
             alt={alt}
             width={width}
             height={height}
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover object-center block will-change-transform"
+            className={`jl-photo-img w-full h-full object-cover ${objectPositionClass} block`}
           />
         ) : (
           <div className="w-full h-full flex items-end p-6 bg-[#DCD8CE] text-[#3A433E]">
@@ -98,7 +98,7 @@ export function EditorialPhotoSlot({
         )}
       </div>
       {caption && (
-        <figcaption className="mt-3.5 text-[14px] leading-relaxed text-[#3A433E] max-w-[46ch]">
+        <figcaption className="jl-photo-caption mt-3.5 text-[14px] leading-relaxed text-[#3A433E] max-w-[46ch]">
           {caption}
         </figcaption>
       )}
@@ -116,26 +116,28 @@ export function EditorialPitchGallery() {
       className="w-full bg-[#EAE7DF] text-[#111614] py-28 sm:py-40"
     >
       <div className="jl-wrap space-y-28 sm:space-y-40">
-        {/* SPREAD 1: Pelota en punto penal (Vertical 3:4 izq) + Narrativa de la Ficha Digital (der) */}
+        {/* SPREAD 1: Sebastián Torrico en vuelo (Vertical 2:3 izq) + Narrativa de la Ficha Digital (der) */}
         <div className="jl-grid items-center gap-y-12">
-          <div className="col-span-12 md:col-span-6 lg:col-span-5">
+          <div className="col-span-12 md:col-span-5 lg:col-span-5">
             <EditorialPhotoSlot
-              src="/images/editorial/pelota-punto-penal.jpg"
+              src="/images/editorial/sebastian-torrico.jpg"
               alt={tx(
-                'Pelota de cuero tradicional sobre el punto penal de cal húmeda',
-                'Traditional leather football resting on a damp chalk penalty spot'
+                'Sebastián Torrico volando a mano cambiada para descolgar una pelota en el ángulo',
+                'Goalkeeper Sebastián Torrico flying across the goal to make a one-handed top-corner save'
               )}
-              aspectClass="aspect-[3/4]"
-              width={960}
-              height={1280}
+              aspectClass="aspect-[2/3]"
+              objectPositionClass="object-center"
+              revealVariant="curtain-up"
+              width={735}
+              height={1099}
               caption={tx(
-                'Datos concretos que un captador necesita evaluar en menos de treinta segundos.',
-                'The exact data a club scout needs to evaluate a player in under thirty seconds.'
+                'Cada atajada, cruce o definición respaldada con datos físicos y video real.',
+                'Every decisive save, tackle, or finish backed by physical metrics and match footage.'
               )}
             />
           </div>
 
-          <div className="col-span-12 md:col-span-6 lg:col-start-7 lg:col-span-6 space-y-6" data-reveal>
+          <div className="col-span-12 md:col-span-7 lg:col-start-7 lg:col-span-6 space-y-6" data-reveal>
             <h2 className="jl-display text-[clamp(2rem,3.6vw,3.35rem)] font-bold text-[#111614]">
               {tx(
                 'Tu presente deportivo en un solo enlace.',
@@ -183,10 +185,10 @@ export function EditorialPitchGallery() {
           </div>
         </div>
 
-        {/* SPREAD 2: Narrativa de Transparencia (izq) + Red de arco al amanecer (Horizontal 4:3 der) */}
+        {/* SPREAD 2: Narrativa de Transparencia (izq) + Entrenamiento de fútbol al atardecer (Vertical 3:4 der) */}
         <div className="jl-grid items-center gap-y-12">
           <div
-            className="col-span-12 md:col-span-6 lg:col-span-5 order-2 md:order-1 space-y-6"
+            className="col-span-12 md:col-span-6 lg:col-span-6 order-2 md:order-1 space-y-6"
             data-reveal
           >
             <h2 className="jl-display text-[clamp(2rem,3.6vw,3.35rem)] font-bold text-[#111614]">
@@ -220,56 +222,86 @@ export function EditorialPitchGallery() {
             </div>
           </div>
 
-          <div className="col-span-12 md:col-span-6 lg:col-start-6 lg:col-span-7 order-1 md:order-2">
+          <div className="col-span-12 md:col-span-6 lg:col-start-8 lg:col-span-5 order-1 md:order-2">
             <EditorialPhotoSlot
-              src="/images/editorial/arco-red-amanecer.jpg"
+              src="/images/editorial/entrenamiento-futbol.jpg"
               alt={tx(
-                'Vista desde detrás de la red del arco hacia un estadio de ascenso al amanecer',
-                'View from behind the goal net looking out onto a lower-division stadium at dawn'
+                'Futbolistas con pecheras realizando ejercicios de campo durante un entrenamiento al atardecer',
+                'Football players in training bibs performing pitch drills during a sunset session'
               )}
-              aspectClass="aspect-[4/3]"
-              width={1280}
-              height={960}
+              aspectClass="aspect-[3/4]"
+              objectPositionClass="object-[50%_58%]"
+              revealVariant="wipe-left"
+              width={736}
+              height={981}
               caption={tx(
-                'Búsquedas con categoría, fecha, ubicación exacta y enlace oficial verificado.',
-                'Listings complete with age group, date, exact venue, and verified official source link.'
+                'Prácticas y pruebas abiertas con categoría, sede deportiva y fuente oficial verificada.',
+                'Open pitch trials complete with age group, training ground, and verified official source.'
               )}
             />
           </div>
         </div>
 
-        {/* SPREAD 3: Díptico asimétrico de Vestuario y Captación en Tribuna */}
+        {/* SPREAD 3: Díptico estructurado de Dirección Técnica (4:5 izq) y Videoanálisis en Campo (3:2 der) */}
         <div className="jl-grid items-start gap-y-12">
-          <div className="col-span-12 md:col-span-5 lg:col-span-4">
+          <div className="col-span-12 md:col-span-5 lg:col-span-5">
             <EditorialPhotoSlot
-              src="/images/editorial/vestuario-botines.jpg"
+              src="/images/editorial/director-tecnico.jpg"
               alt={tx(
-                'Botines de cuero y medias blancas sobre el banco de madera de un vestuario',
-                'Leather football boots and white socks on a wooden dressing room bench'
+                'Director técnico señalando movimientos y relevos sobre una pizarra táctica de vestuario',
+                'Head coach pointing out tactical movements and positional roles on a dressing-room flipchart'
               )}
-              aspectClass="aspect-[3/4]"
-              width={960}
-              height={1280}
+              aspectClass="aspect-[4/5]"
+              objectPositionClass="object-top"
+              revealVariant="wipe-right"
+              width={735}
+              height={920}
               caption={tx(
-                'Jugadores libres con el pase en su poder listos para incorporarse.',
-                'Out-of-contract free agents holding their own registration, ready to sign immediately.'
+                'Directores técnicos, ayudantes y preparadores físicos con legajo y licencias acreditadas.',
+                'Head coaches, assistants, and fitness trainers with accredited coaching licenses.'
               )}
             />
           </div>
 
-          <div className="col-span-12 md:col-span-7 lg:col-start-6 lg:col-span-7 md:mt-20">
+          <div className="col-span-12 md:col-span-7 lg:col-start-6 lg:col-span-7 flex flex-col justify-between gap-10 md:pt-4">
+            <div className="space-y-4 max-w-[54ch]" data-reveal>
+              <h2 className="jl-display text-[clamp(1.9rem,3.3vw,3.1rem)] font-bold text-[#111614]">
+                {tx(
+                  'De la pizarra táctica al análisis en campo.',
+                  'From the tactical board to touchline analysis.'
+                )}
+              </h2>
+              <p className="text-base leading-relaxed text-[#1E2522]">
+                {tx(
+                  'Los cuerpos técnicos y áreas de captación preseleccionan perfiles con datos biométricos y compactos de video antes de citar al entrenamiento.',
+                  'Coaching staffs and scouting departments shortlist candidates using biometric data and match video before inviting them to pitch trials.'
+                )}
+              </p>
+              <div className="pt-1">
+                <Link href="/profesionales" className="jl-text-link text-[#111614]">
+                  {tx(
+                    'Explorar padrón de cuerpo técnico y analistas',
+                    'Explore coaching & analyst directory'
+                  )}
+                </Link>
+              </div>
+            </div>
+
             <EditorialPhotoSlot
-              src="/images/editorial/tribuna-scouting.jpg"
+              src="/images/editorial/videoanalista-cancha.jpg"
               alt={tx(
-                'Captador con planilla y cronómetro siguiendo una práctica desde la tribuna de cemento',
-                'Club scout with clipboard and stopwatch evaluating a training session from the concrete stands'
+                'Videoanalista deportivo trabajando con computadora portátil y cámara de seguimiento junto al campo de juego',
+                'Sports video analyst working on a laptop beside a pitchside tracking camera during training'
               )}
               aspectClass="aspect-[3/2]"
-              width={1500}
-              height={1000}
+              objectPositionClass="object-center"
+              revealVariant="curtain-up"
+              revealDelayMs={140}
+              width={735}
+              height={490}
               caption={tx(
-                'Los captadores preseleccionan perfiles con video antes de convocar al entrenamiento en cancha.',
-                'Scouts shortlist profiles through match footage before inviting players to on-pitch trials.'
+                'Seguimiento y videoanálisis al pie de la cancha para evaluar rendimiento real.',
+                'Pitchside tracking and video analysis built to evaluate real match performance.'
               )}
             />
           </div>

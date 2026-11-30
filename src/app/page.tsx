@@ -96,7 +96,7 @@ export default function HomePage() {
         {/* CAPÍTULO II: Manifiesto en Papel Cal (#F3F0E8) con declaración Ink-Fill y cifras reales */}
         <NarrativeManifesto />
 
-        {/* CAPÍTULO III: Galería Documental Asimétrica (Canchas, Pelota, Arco, Vestuario y Scouting) */}
+        {/* CAPÍTULO III: Galería Documental Asimétrica (Ficha en Acción, Pruebas en Cancha, Dirección Técnica y Videoanálisis) */}
         <EditorialPitchGallery />
 
         {/* CAPÍTULO IV: Escena Fija 7/5 (Held Picture, Passing Chapters — Futbolistas, Clubes y Staff) */}
