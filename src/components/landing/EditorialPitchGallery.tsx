@@ -306,6 +306,71 @@ export function EditorialPitchGallery() {
             />
           </div>
         </div>
+
+        {/* SPREAD 4: Díptico invertido de Utilería y Cuidado del Campo (Texto + Canchero 3:2 izq / Utilero 2:3 der) */}
+        <div className="jl-grid items-start gap-y-12">
+          <div className="col-span-12 md:col-span-7 lg:col-span-7 order-2 md:order-1 flex flex-col justify-between gap-10 md:pt-4">
+            <div className="space-y-4 max-w-[54ch]" data-reveal>
+              <h2 className="jl-display text-[clamp(1.9rem,3.3vw,3.1rem)] font-bold text-[#111614]">
+                {tx(
+                  'El oficio que sostiene cada práctica.',
+                  'The craft behind every training day.'
+                )}
+              </h2>
+              <p className="text-base leading-relaxed text-[#1E2522]">
+                {tx(
+                  'Ningún partido ni entrenamiento arranca sin utileros, cancheros e intendentes de predio. Sumamos un padrón propio para los especialistas que cuidan el césped y ordenan el vestuario.',
+                  'No match or session kicks off without kit managers, groundskeepers, and facility staff. We built a dedicated directory for the specialists who maintain the pitch and run the dressing room.'
+                )}
+              </p>
+              <div className="pt-2 flex flex-wrap items-center gap-5">
+                <Link href="/registro" className="jl-btn jl-btn--ink">
+                  {tx('Crear perfil de staff', 'Create staff profile')}
+                </Link>
+                <Link href="/profesionales" className="jl-text-link text-[#111614]">
+                  {tx('Ver utileros y cancheros', 'Browse pitch & kit staff')}
+                </Link>
+              </div>
+            </div>
+
+            <EditorialPhotoSlot
+              src="/images/editorial/canchero-cesped.jpg"
+              alt={tx(
+                'Canchero cortando el césped de un estadio profesional con máquina helicoidal',
+                'Stadium groundsman mowing championship football turf with a cylinder mower'
+              )}
+              aspectClass="aspect-[3/2]"
+              objectPositionClass="object-center"
+              revealVariant="curtain-up"
+              revealDelayMs={140}
+              width={736}
+              height={490}
+              caption={tx(
+                'Cancheros e intendentes especializados en corte, riego y demarcación de estadios y predios.',
+                'Groundskeepers and turf specialists experienced in stadium mowing, irrigation, and pitch markings.'
+              )}
+            />
+          </div>
+
+          <div className="col-span-12 md:col-span-5 lg:col-start-8 lg:col-span-5 order-1 md:order-2">
+            <EditorialPhotoSlot
+              src="/images/editorial/utilero-vestuario.jpg"
+              alt={tx(
+                'Utilero de fútbol organizando el bolsón de pelotas sobre el césped antes del entrenamiento',
+                'Football club kit manager organizing match balls on the pitch ahead of training'
+              )}
+              aspectClass="aspect-[2/3]"
+              objectPositionClass="object-center"
+              revealVariant="wipe-left"
+              width={736}
+              height={1104}
+              caption={tx(
+                'Utileros de primera y divisiones formativas a cargo de indumentaria, utilería y viajes.',
+                'First-team and academy kit managers handling matchday gear, training balls, and travel logistics.'
+              )}
+            />
+          </div>
+        </div>
       </div>
     </section>
   );
