@@ -5,6 +5,16 @@ export interface ArticleEnMeta {
 }
 
 export const ARTICLES_EN_META: Record<string, ArticleEnMeta> = {
+  'como-encontrar-jugadores-libres-2027-guia-clubes-captacion': {
+    title: 'How to find free-agent football players for the 2027 season: official guide for clubs, coaches, and scouts',
+    description: 'Discover how to recruit free-agent players with verified biometrics, highlight reels, and free-agency clearance for the 2027 pre-season. Register your club free on Jugador Libre to unlock direct contact.',
+    author: 'Jugador Libre Editorial Desk',
+  },
+  'comunicado-sostenibilidad-anuncios-diciembre-donaciones-jugador-libre': {
+    title: 'Keeping Jugador Libre 100% free: non-intrusive ads starting mid-December and community donations',
+    description: 'Between December 15 and December 25 we will introduce discreet ads to cover server costs without charging players or clubs. Learn how we protect your experience and how to support our community.',
+    author: 'Jugador Libre Team',
+  },
   'clubes-de-futbol-membrete-verificado-scouting-revision-manual': {
     title: 'Verified Official Club Letterhead: how to protect your club’s identity and scout talent with manual verification',
     description: 'Discover Jugador Libre’s manual verification process for clubs and academies: earn your verified official letterhead, prevent scams, and manage trials with our free football ATS.',

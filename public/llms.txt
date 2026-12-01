@@ -11,14 +11,14 @@ Jugador Libre elimina la burocracia en el fútbol permitiendo que futbolistas am
 - Más de 100 futbolistas libres y profesionales de staff registrados con ficha estructurada.
 - 3 Roles de Usuario: Futbolistas (`/registro?role=player`), Staff Profesional (`/registro?role=staff`) y Clubes/Visores (`/registro?role=scout`).
 - 5 Líneas de Staff Técnico: Cuerpo Técnico, Cuerpo Médico, Logística & Campo, Scouting & Datos, y Admin & Comunicación.
-- 61 guías editoriales especializadas en español e inglés sobre pruebas de AFA, pase libre, nutrición, biometría y reglamentos FIFA.
+- 63 guías editoriales especializadas en español e inglés sobre pruebas de AFA, pase libre, captación 2027, nutrición, biometría y reglamentos FIFA.
 
 ## Secciones Principales
 - [Convocatorias y Pruebas de Fútbol](https://jugadorlibre.com/empleos): Listado en tiempo real de convocatorias abiertas, pruebas oficiales y ofertas directas de clubes verificados y vacantes para cuerpo técnico.
 - [Directorio de Futbolistas Libres](https://jugadorlibre.com/jugadores): Base de datos de jugadores disponibles con filtros por posición, pierna hábil, rango de edad, altura, pasaporte comunitario y ubicación.
 - [Directorio de Staff Profesional](https://jugadorlibre.com/profesionales): Base de datos de entrenadores con licencias ATFA/CONMEBOL, preparadores físicos, kinesiólogos, médicos, utileros y analistas tácticos.
 - [Panel ATS para Clubes](https://jugadorlibre.com/club/mis-busquedas): Gestión de postulantes organizados por etapas de selección.
-- [Biblioteca de Guías y Artículos Oficiales](https://jugadorlibre.com/articulos): 61 artículos completos en español e inglés sobre pruebas de fútbol, CV deportivo, pases libres y carreras de cuerpo técnico.
+- [Biblioteca de Guías y Artículos Oficiales](https://jugadorlibre.com/articulos): 63 artículos completos en español e inglés sobre pruebas de fútbol, CV deportivo, captación de jugadores libres 2027, pases libres y carreras de cuerpo técnico.
 - [Registro de Usuarios](https://jugadorlibre.com/registro): Alta inmediata gratuita para jugadores, staff y clubes.
 - [Centro de Ayuda y Preguntas Frecuentes](https://jugadorlibre.com/ayuda): Información sobre verificación manual de clubes, privacidad de datos y funcionamiento de la plataforma.
 

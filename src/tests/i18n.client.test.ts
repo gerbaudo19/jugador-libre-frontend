@@ -58,8 +58,8 @@ describe('FRONTEND - Internacionalización Bilingüe Español (ES) / Inglés (EN
     assert.equal(formatDateTimeAR('2026-11-28T21:30:00.000Z', '', 'en'), '28/11/2026 · 18:30');
   });
 
-  it('Garantiza que el 100% de los artículos editoriales (61/61) cuentan con título, resumen y contenido completo en inglés', () => {
-    assert.ok(ARTICLES.length >= 61, `Se esperaban al menos 61 artículos, hay ${ARTICLES.length}`);
+  it('Garantiza que el 100% de los artículos editoriales (63/63) cuentan con título, resumen y contenido completo en inglés', () => {
+    assert.ok(ARTICLES.length >= 63, `Se esperaban al menos 63 artículos, hay ${ARTICLES.length}`);
 
     for (const art of ARTICLES) {
       const meta = ARTICLES_EN_META[art.slug];

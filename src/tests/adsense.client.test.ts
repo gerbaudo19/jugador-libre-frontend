@@ -8,6 +8,7 @@ import {
   buildAdsTxtContent,
   isAdAllowedOnPathname,
 } from '../lib/adsense';
+import { getArticleBySlug } from '../data/articles';
 
 describe('💰 MONETIZACIÓN NO INVASIVA — GOOGLE ADSENSE & ZERO-CLS SUITE', () => {
   const frontendRoot = process.cwd();
@@ -148,4 +149,36 @@ describe('💰 MONETIZACIÓN NO INVASIVA — GOOGLE ADSENSE & ZERO-CLS SUITE', (
     assert.match(privacidadSrc, /Google AdSense/);
     assert.match(privacidadSrc, /https:\/\/adssettings\.google\.com/);
   });
+
+  it('Incluye e indexa los 2 artículos estratégicos (captación 2027 y sostenibilidad diciembre + donaciones) con soporte completo de AdSlot', () => {
+    const slugs = [
+      'como-encontrar-jugadores-libres-2027-guia-clubes-captacion',
+      'comunicado-sostenibilidad-anuncios-diciembre-donaciones-jugador-libre',
+    ];
+
+    for (const slug of slugs) {
+      const art = getArticleBySlug(slug);
+      assert.ok(art, `Debe existir el artículo ${slug}`);
+      assert.equal(isAdAllowedOnPathname(`/articulos/${slug}`), true);
+      assert.ok(
+        art.content.length > 1800,
+        `El artículo ${slug} debe superar 1800 caracteres para activar ambos slots In-Article`
+      );
+      const h2Matches = art.content.match(/^##\s+/gm) || [];
+      assert.ok(
+        h2Matches.length >= 4,
+        `El artículo ${slug} debe tener al menos 4 subtítulos H2 para el slot In-Article intermedio`
+      );
+    }
+
+    const comunidadArt = getArticleBySlug(
+      'comunicado-sostenibilidad-anuncios-diciembre-donaciones-jugador-libre'
+    )!;
+    assert.match(comunicado_check(comunidadArt.content), /15 y el 25 de diciembre/);
+    assert.match(comunidadArt.content, /jugadorlibre\.com\/donar/);
+  });
 });
+
+function comunicado_check(text: string): string {
+  return text;
+}

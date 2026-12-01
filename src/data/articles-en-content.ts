@@ -3,6 +3,134 @@ import { ARTICLES_EN_CONTENT_P3 } from './articles-en-content-p3';
 import { ARTICLES_EN_CONTENT_P4 } from './articles-en-content-p4';
 
 export const ARTICLES_EN_CONTENT: Record<string, string> = {
+  'como-encontrar-jugadores-libres-2027-guia-clubes-captacion': `# How to find free-agent football players for the 2027 season: official guide for clubs, coaches, and scouts
+
+Building a competitive squad ahead of the **2027 pre-season and official league calendar** is one of the toughest challenges facing sporting directors, head coaches, academy coordinators, and club boards. Every off-season brings the same bottleneck: hundreds of scattered social media messages, incomplete player details, broken video links, and tight deadlines to fill key tactical roles before pre-season camp begins.
+
+At the same time, hundreds of **free-agent footballers holding release clearance, academy pedigree, match fitness, and structured technical profiles** are ready for their next club right now on **[Jugador Libre](https://jugadorlibre.com/jugadores)**. In this guide, we show you how to find those players in minutes, why registering your club unlocks direct WhatsApp contact, and how to showcase your club to incoming talent.
+
+---
+
+## 1. An open market of free-agent players ready for 2027
+
+Unlike informal WhatsApp groups or word-of-mouth tips, players listed in the **[Free-Agent Player Directory](https://jugadorlibre.com/jugadores)** complete standardized scouting profiles designed specifically for coaching staffs:
+
+- **True primary and secondary positions**: From ball-playing goalkeepers and left-footed center-backs to overlapping full-backs, holding midfielders, explosive wingers, and target strikers.
+- **Match-ready biometrics**: Exact height in centimeters, competition weight, eligible age for youth divisions or senior squads, and preferred foot (*right, left, or two-footed*).
+- **Embedded HD Highlight Videos**: Real match footage embedded directly inside each profile so scouts can evaluate first touch, 1v1 duels, pace, and tactical awareness before inviting a player to the training ground.
+- **Clearance & relocation filters**: Instant filtering for players holding an **EU passport**, free-agency papers in hand, and **willingness to relocate** to another city, province, or country.
+
+---
+
+## 2. Why registering your club unlocks direct player contact
+
+To protect player privacy and block unverified intermediaries, personal phone numbers and **one-click WhatsApp buttons** remain hidden from anonymous visitors on Jugador Libre.
+
+When you **register your club, academy, or scouting department for free**, you unlock immediate recruitment tools for the 2027 window:
+
+| Club & Scout Capability | Anonymous Visitor | Registered Club / Scout |
+| :--- | :--- | :--- |
+| **Browse player profiles and highlight videos** | Yes | Yes, with full advanced filters |
+| **View phone numbers & contact via WhatsApp** | Hidden for privacy | **Unlocked for direct recruitment** |
+| **Public Official Club Profile (\`/club\`)** | Unavailable | **Dedicated club page visible to players** |
+| **Post 2027 open trials & position vacancies** | Unavailable | **Unlimited & 100% free** |
+| **Sports ATS applicant pipeline** | Unavailable | **Structured stage-by-stage management** |
+
+---
+
+> 🏟️ **Recruiting senior signings or academy talent for 2027?**  
+> Register for free as a club, academy, or scout at **[jugadorlibre.com/registro](https://jugadorlibre.com/registro)**, complete your institutional profile, and start contacting available free-agent players directly.
+
+---
+
+## 3. Two-way visibility: let top free agents discover your club too
+
+Modern recruitment works both ways. Once you create your account and set up your **[Institutional Club Profile](https://jugadorlibre.com/wizard/perfil-institucional)**, your organization gains its own official showcase inside the platform:
+
+1. **Clear institutional identity**: Official crest, competition tier (First Division, second-tier, federal, regional leagues, or federated youth academies), city, and training ground location.
+2. **Verified Club Badge**: Our moderation team manually reviews each club to award the verified letterhead, building immediate trust with players and families.
+3. **Inbound talent attraction**: Free-agent players looking for a club in 2027 can visit your club page, see your active searches, and apply in one click with their structured digital CV.
+
+---
+
+## 4. Combining proactive scouting with position-specific callouts
+
+Coaching staffs that build the strongest pre-season squads combine two complementary workflows on Jugador Libre:
+
+- **Proactive directory scouting**: Open **[jugadorlibre.com/jugadores](https://jugadorlibre.com/jugadores)**, filter for example *"Center-Back + Left-footed + 182 cm+ + ages 19–23"*, watch candidate highlight reels, and message your top five fits directly on WhatsApp.
+- **Position-specific vacancy listings**: Publish your January or February 2027 trial or squad opening free at **[jugadorlibre.com/empleos/nueva](https://jugadorlibre.com/empleos/nueva)** specifying open trial, covered expenses, housing, or salary, and manage every applicant from **[My Listings](https://jugadorlibre.com/club/mis-busquedas)**.
+- **Backroom staff recruitment**: Need a fitness coach, goalkeeper coach, physiotherapist, kit manager, or video analyst for 2027? Browse verified specialists in the **[Coaching & Technical Staff Directory](https://jugadorlibre.com/profesionales)**.
+
+---
+
+## 5. Register your club today and get ahead of the 2027 pre-season
+
+The best free-agent players lock in their next club between December and February. Don’t wait until the final days of the transfer window to fill urgent roster spots:
+
+1. Create your free club or scout account at **[jugadorlibre.com/registro](https://jugadorlibre.com/registro)**.
+2. Upload your crest and venue details in **[Institutional Profile](https://jugadorlibre.com/wizard/perfil-institucional)** so players can discover your project.
+3. Explore video-backed player profiles right now at **[jugadorlibre.com/jugadores](https://jugadorlibre.com/jugadores)** and build your 2027 squad with zero intermediaries or commissions.
+`,
+
+  'comunicado-sostenibilidad-anuncios-diciembre-donaciones-jugador-libre': `# Keeping Jugador Libre 100% free: non-intrusive ads starting mid-December and community donations
+
+From day one, **[Jugador Libre](https://jugadorlibre.com)** was built on a non-negotiable principle: **no footballer, family, backroom professional, or grassroots and lower-division club should ever have to pay fees or commissions to connect with a genuine sporting opportunity**.
+
+Today we want to share an important update with full transparency: **starting in mid-to-late December (between December 15 and December 25)**, the platform will introduce **discreet, non-intrusive advertising slots** on informational pages, paired with voluntary community donations to sustain and grow this open football infrastructure.
+
+---
+
+## 1. Why we are introducing discreet ads between December 15 and 25
+
+As more free-agent players, verified clubs, profile photos, and daily trial searches join the platform every week, our ongoing infrastructure costs grow alongside the community:
+
+- **24/7 cloud servers and database uptime**: Ensuring players and scouts can load profiles, filter positions, and apply to trials in under a second from any mobile phone.
+- **Secure media storage and QR credentials**: Automatic profile photo optimization, EXIF/GPS metadata stripping for youth and player safety, and instant QR badge generation.
+- **Daily verified trial harvesting**: Automated and manual auditing of official club trial links across Argentina, South America, Mexico, the United States, and Spain to eliminate dead links.
+- **Security and manual club verification**: Human review of institutional club profiles to prevent fake trials and social media scams.
+
+Rather than charging monthly subscriptions to young players looking for a club or locking club searches behind a paywall, we chose a fair, sustainable path: **keeping Jugador Libre 100% free for everyone**, funded by respectful advertising and voluntary community support.
+
+---
+
+## 2. Our promise: respectful placement and zero ads on your Player Profile
+
+We know how frustrating it is to visit a sports website covered in intrusive popups that block the screen. That is why we engineered strict placement rules that protect both your reading experience and your sporting image:
+
+| Jugador Libre Section | Will it show ads? | Why we made this choice |
+| :--- | :--- | :--- |
+| **Player Digital Profile (\`/perfil\`)** | **NO (0 ads)** | When a scout scans your QR code or watches your reel, 100% of the focus stays on you. |
+| **Official Club Page (\`/club\`)** | **NO (0 ads)** | Complete respect for every verified club’s institutional identity. |
+| **Home, Sign-Up & Profile Wizards** | **NO (0 ads)** | Fast, distraction-free onboarding—especially for youth players and parents. |
+| **Editorial Guides & Directory Footers** | **YES (discreet slots)** | Native dark-themed slots with zero full-screen popups or sticky mobile overlays. |
+
+In addition, we strictly block sensitive categories incompatible with youth and grassroots sport, including **gambling, sports betting, and online casinos**.
+
+---
+
+> 💚 **Want to help sustain the Jugador Libre community today?**  
+> If our guides, verified trial board, or free Digital Player Profile have helped your journey, you can make a voluntary contribution toward server and development costs at:  
+> 👉 **[jugadorlibre.com/donar](https://jugadorlibre.com/donar)**
+
+---
+
+## 3. How voluntary donations strengthen the Jugador Libre community
+
+Alongside the non-intrusive ads rolling out between **December 15 and December 25**, **voluntary community donations** remain the most direct way to keep Jugador Libre independent and growing:
+
+1. **Simple, direct contribution**: Visit **[jugadorlibre.com/donar](https://jugadorlibre.com/donar)** to contribute any amount you choose securely.
+2. **100% reinvested into the platform**: Every contribution goes directly toward hosting, domain renewals, database capacity, photo storage, and building new free tools for players and regional clubs.
+3. **A community-powered ecosystem**: Parents, coaches, former players, and clubs who found signings through Jugador Libre help ensure thousands of young footballers across the country can always create and share their digital CV for free.
+
+---
+
+## 4. Building football’s most transparent open bridge together
+
+Thank you to every footballer who builds their profile with determination, every family supporting from the touchline, and every coach and scout who trusts **[Jugador Libre](https://jugadorlibre.com)** to discover talent.
+
+Between **December 15 and December 25**, you will see these discreet ad spaces go live across our editorial guides and public directory footers—knowing that every visit and every voluntary donation at **[jugadorlibre.com/donar](https://jugadorlibre.com/donar)** keeps this community free, honest, and open to everyone in football.
+`,
+
   'clubes-de-futbol-membrete-verificado-scouting-revision-manual': `# Verified Official Club Letterhead: how to protect your club’s identity and scout talent with manual verification
 
 In youth and lower-division football, a club’s name and crest are its most valuable assets. Yet over recent years, a serious problem has grown exponentially, harming both clubs and families: **the unauthorized use of club names and crests to post fake trial announcements, illegal registration fees, and fraudulent tryouts** never sanctioned by the club’s sporting department.
