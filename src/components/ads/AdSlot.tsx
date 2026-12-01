@@ -95,7 +95,9 @@ export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
             data-ad-client={clientId}
             data-ad-slot={resolvedSlotId}
             data-ad-format="fluid"
-            data-ad-layout-key="-fb+5w+4e-db+86"
+            data-ad-layout-key={
+              process.env.NEXT_PUBLIC_ADSENSE_INFEED_LAYOUT_KEY || '-6t+ed+2i-1n-4w'
+            }
           />
         </div>
       </aside>
