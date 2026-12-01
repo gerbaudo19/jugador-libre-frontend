@@ -12,6 +12,7 @@ import { JobCard } from '../../components/jobs/JobCard';
 import { JobShareModal } from '../../components/jobs/JobShareModal';
 import { GeoLocationFilter } from '../../components/common/GeoLocationFilter';
 import { JobAlertModal } from '../../components/jobs/JobAlertModal';
+import { AdSlot } from '@/components/ads/AdSlot';
 import {
   Search,
   Filter,
@@ -910,6 +911,8 @@ export function EmpleosExploradorClient({
             </div>
           </div>
         )}
+
+        {!loading && jobs.length > 0 && <AdSlot format="horizontal" />}
       </div>
 
       {selectedJobForShare && (

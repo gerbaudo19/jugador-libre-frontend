@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, Outfit } from 'next/font/google';
+import Script from 'next/script';
 import './globals.css';
 import { AuthProvider } from '../context/AuthContext';
 import { LanguageProvider } from '../context/LanguageContext';
 import { NavigationBar } from '../components/layout/NavigationBar';
 import { FooterSection } from '../components/layout/FooterSection';
+import { normalizeAdsenseClientId } from '../lib/adsense';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -119,6 +121,10 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const adsenseClientId = normalizeAdsenseClientId(
+    process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID
+  );
+
   return (
     <html lang="es" className={`${inter.variable} ${outfit.variable}`}>
       <head>
@@ -138,7 +144,14 @@ export default function RootLayout({
         <meta name="theme-color" content="#059669" />
         <link rel="dns-prefetch" href="https://api.jugadorlibre.com" />
         <link rel="preconnect" href="https://api.jugadorlibre.com" crossOrigin="anonymous" />
-        {/* Google Analytics GA4 (gtag.js) */}
+        {adsenseClientId && (
+          <>
+            <meta name="google-adsense-account" content={adsenseClientId} />
+            <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
+            <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net" />
+          </>
+        )}
+        {/* Google Analytics GA4 + Google Consent Mode v2 (RGPD/EEE + Global) */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-5L4V4KGM82" />
         <script
           dangerouslySetInnerHTML={{
@@ -149,7 +162,15 @@ export default function RootLayout({
                 'analytics_storage': 'granted',
                 'ad_storage': 'denied',
                 'ad_user_data': 'denied',
-                'ad_personalization': 'denied'
+                'ad_personalization': 'denied',
+                'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'],
+                'wait_for_update': 500
+              });
+              gtag('consent', 'default', {
+                'analytics_storage': 'granted',
+                'ad_storage': '${adsenseClientId ? 'granted' : 'denied'}',
+                'ad_user_data': '${adsenseClientId ? 'granted' : 'denied'}',
+                'ad_personalization': '${adsenseClientId ? 'granted' : 'denied'}'
               });
               gtag('js', new Date());
               gtag('config', 'G-5L4V4KGM82');
@@ -228,6 +249,16 @@ export default function RootLayout({
             <FooterSection />
           </AuthProvider>
         </LanguageProvider>
+
+        {adsenseClientId && (
+          <Script
+            id="google-adsense-sdk"
+            async
+            strategy="lazyOnload"
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}`}
+            crossOrigin="anonymous"
+          />
+        )}
       </body>
     </html>
   );

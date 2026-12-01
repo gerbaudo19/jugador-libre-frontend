@@ -7,6 +7,7 @@ import { ARTICLES_EN_META } from '../../data/articles-en-meta';
 import { useLanguage } from '@/context/LanguageContext';
 import { translateArticleCategory } from '@/i18n/football-taxonomy';
 import { formatDateShortAR } from '@/utils/date';
+import { AdSlot } from '@/components/ads/AdSlot';
 import { Search, Clock, ArrowUpRight, BookOpen } from 'lucide-react';
 
 interface ArticulosExplorerClientProps {
@@ -150,9 +151,11 @@ export function ArticulosExplorerClient({ initialArticles }: ArticulosExplorerCl
               const enMeta = locale === 'en' ? ARTICLES_EN_META[art.slug] : undefined;
               const displayTitle = enMeta?.title || art.title;
               const displayDescription = enMeta?.description || art.description;
+              const showInFeedAd =
+                (index + 1) % 9 === 0 && index < filteredArticles.length - 1;
               return (
+              <React.Fragment key={art.slug}>
               <article
-                key={art.slug}
                 className="bg-[#121715] hover:bg-[#161D1A] text-[#ECEAE4] rounded-none p-7 sm:p-8 transition-colors flex flex-col justify-between group"
               >
                 <div className="space-y-4">
@@ -190,6 +193,10 @@ export function ArticulosExplorerClient({ initialArticles }: ArticulosExplorerCl
                   </Link>
                 </div>
               </article>
+              {showInFeedAd && (
+                <AdSlot format="in-feed" className="col-span-1 md:col-span-1 lg:col-span-3" />
+              )}
+              </React.Fragment>
               );
             })}
           </div>

@@ -102,6 +102,27 @@ export function PrivacidadClientView() {
                 </p>
               </section>
 
+              <section className="space-y-2.5 pt-6 border-t border-white/10">
+                <h2 className="jl-display text-xl font-bold tracking-[-0.02em] text-[#ECEAE4]">
+                  6. Advertising cookies & Google AdSense disclosure
+                </h2>
+                <p>
+                  To sustain free access to the platform, editorial guides and public directories may display non-intrusive ads served by <strong className="text-[#ECEAE4]">Google AdSense</strong>. Third-party vendors, including Google, use cookies to serve ads based on a visitor’s prior visits to this website or other websites on the Internet.
+                </p>
+                <p>
+                  Player profiles (<code className="text-[#ECEAE4] font-mono text-sm">/perfil/[id]</code>), club pages, and private account or youth registration flows remain strictly ad-free. Visitors in the European Economic Area, the UK, and Switzerland default to restricted ad storage under Google Consent Mode v2 until explicit consent is granted, and any user may opt out of personalized advertising at any time via{' '}
+                  <a
+                    href="https://adssettings.google.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#ECEAE4] underline decoration-[#22C55E] underline-offset-4 hover:text-[#22C55E] transition-colors"
+                  >
+                    Google Ads Settings
+                  </a>
+                  .
+                </p>
+              </section>
+
               <section className="p-5 rounded-none bg-[#0A0D0C] border border-white/10 space-y-2 text-sm text-[#9AA39E]">
                 <div className="flex items-center gap-2 font-semibold text-[#ECEAE4]">
                   <ShieldCheck className="w-4 h-4 text-[#22C55E]" />
@@ -172,6 +193,27 @@ export function PrivacidadClientView() {
                     className="font-semibold text-[#ECEAE4] underline decoration-[#22C55E] underline-offset-4 hover:text-[#22C55E] transition-colors"
                   >
                     soportejugadorlibre@gmail.com
+                  </a>
+                  .
+                </p>
+              </section>
+
+              <section className="space-y-2.5 pt-6 border-t border-white/10">
+                <h2 className="jl-display text-xl font-bold tracking-[-0.02em] text-[#ECEAE4]">
+                  6. Cookies publicitarias y transparencia de Google AdSense
+                </h2>
+                <p>
+                  Con el fin de sostener la gratuidad de la plataforma para futbolistas y clubes, las guías editoriales y directorios públicos de exploración pueden exhibir bloques publicitarios discretos provistos por <strong className="text-[#ECEAE4]">Google AdSense</strong>. Proveedores externos, incluido Google, utilizan cookies para mostrar anuncios relevantes en función de las visitas previas del usuario a este u otros sitios web en Internet.
+                </p>
+                <p>
+                  Las fichas técnicas individuales (<code className="text-[#ECEAE4] font-mono text-sm">/perfil/[id]</code>), perfiles institucionales y flujos de registro o gestión de menores permanecen 100% libres de publicidad. En cumplimiento de la Ley 25.326 y Google Consent Mode v2 (RGPD/EEE), los visitantes pueden desactivar o gestionar la publicidad personalizada en cualquier momento desde la{' '}
+                  <a
+                    href="https://adssettings.google.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#ECEAE4] underline decoration-[#22C55E] underline-offset-4 hover:text-[#22C55E] transition-colors"
+                  >
+                    Configuración de Anuncios de Google
                   </a>
                   .
                 </p>

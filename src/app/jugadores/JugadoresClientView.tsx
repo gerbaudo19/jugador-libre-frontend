@@ -3,6 +3,7 @@ import { getAvatarUrl } from '@/utils/avatar';
 import { cleanDisplayCity, sanitizeIsoDatesInText } from '@/utils/date';
 import { AvatarImage } from '../../components/common/AvatarImage';
 import { GeoLocationFilter } from '../../components/common/GeoLocationFilter';
+import { AdSlot } from '@/components/ads/AdSlot';
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -862,6 +863,8 @@ export function JugadoresClientView() {
             </div>
           </div>
         )}
+
+        {!loading && players.length > 0 && <AdSlot format="horizontal" />}
       </div>
     </div>
   );

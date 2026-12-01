@@ -6,6 +6,7 @@ import { Article } from '../../../data/articles';
 import { useLanguage } from '@/context/LanguageContext';
 import { translateArticleCategory } from '@/i18n/football-taxonomy';
 import { formatDateLongAR } from '@/utils/date';
+import { AdSlot } from '@/components/ads/AdSlot';
 import {
   ChevronRight,
   Clock,
@@ -99,6 +100,7 @@ function renderMarkdownContent(content: string) {
   const lines = content.replace(/^#\s+.+\n*/m, '').split('\n');
   const elements: React.ReactNode[] = [];
   let currentKey = 0;
+  let h2Count = 0;
   let inList = false;
   let listItems: React.ReactNode[] = [];
   let inTable = false;
@@ -191,6 +193,10 @@ function renderMarkdownContent(content: string) {
     // Headers
     if (line.startsWith('## ')) {
       flushList();
+      h2Count += 1;
+      if (h2Count === 3 && elements.length >= 4) {
+        elements.push(<AdSlot key={`ad-mid-${currentKey++}`} format="in-article" />);
+      }
       elements.push(
         <h2
           key={currentKey++}
@@ -344,6 +350,9 @@ export function ArticleDetailClient({
         <article className="max-w-4xl mx-auto bg-[#121715] border border-white/[0.09] p-6 sm:p-12">
           <div className="max-w-[68ch] mx-auto">
             {renderMarkdownContent(displayContent)}
+            {displayContent.length > 1800 && (
+              <AdSlot format="in-article" className="mt-10 mb-2" />
+            )}
           </div>
         </article>
       </section>

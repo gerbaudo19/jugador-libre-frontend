@@ -19,6 +19,7 @@ export default function robots(): MetadataRoute.Robots {
     '/llms.txt',
     '/llms-full.txt',
     '/ai.json',
+    '/ads.txt',
   ];
 
   const commonDisallow = [
@@ -33,6 +34,11 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
+        allow: commonAllow,
+        disallow: commonDisallow,
+      },
+      {
+        userAgent: ['Mediapartners-Google', 'AdsBot-Google'],
         allow: commonAllow,
         disallow: commonDisallow,
       },

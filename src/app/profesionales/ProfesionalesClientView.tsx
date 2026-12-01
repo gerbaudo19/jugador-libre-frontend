@@ -11,6 +11,7 @@ import { getAvatarUrl } from '@/utils/avatar';
 import { cleanDisplayCity, sanitizeIsoDatesInText } from '@/utils/date';
 import { AvatarImage } from '../../components/common/AvatarImage';
 import { GeoLocationFilter } from '../../components/common/GeoLocationFilter';
+import { AdSlot } from '@/components/ads/AdSlot';
 import {
   STAFF_DEPARTMENTS,
   ALL_STAFF_ROLES,
@@ -754,6 +755,8 @@ export function ProfesionalesClientView() {
             </div>
           </div>
         )}
+
+        {!loading && staffList.length > 0 && <AdSlot format="horizontal" />}
       </div>
     </div>
   );
