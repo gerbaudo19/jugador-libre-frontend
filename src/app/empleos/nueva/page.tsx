@@ -310,7 +310,10 @@ export default function NuevaConvocatoriaPage() {
                         setMinAge(14);
                         setMaxAge(20);
                       } else if (type === 'staff') {
-                        setPositionSought(ALL_STAFF_ROLES[0]);
+                        const activeDep =
+                          DEPARTAMENTOS_STAFF.find((d) => d.name === staffDepartment) ||
+                          DEPARTAMENTOS_STAFF[0];
+                        setPositionSought(activeDep.roles[0] || ALL_STAFF_ROLES[0]);
                         setMinAge(22);
                         setMaxAge(60);
                       } else {
@@ -467,7 +470,10 @@ export default function NuevaConvocatoriaPage() {
                 max={75}
                 required
                 value={minAge}
-                onChange={(e) => setMinAge(parseInt(e.target.value, 10))}
+                onChange={(e) => {
+                  const parsed = parseInt(e.target.value, 10);
+                  setMinAge(Number.isNaN(parsed) ? 5 : parsed);
+                }}
                 className="form-control rounded-none bg-[#0E1311] border-white/[0.12] text-[#ECEAE4]"
               />
             </div>
@@ -482,7 +488,10 @@ export default function NuevaConvocatoriaPage() {
                 max={75}
                 required
                 value={maxAge}
-                onChange={(e) => setMaxAge(parseInt(e.target.value, 10))}
+                onChange={(e) => {
+                  const parsed = parseInt(e.target.value, 10);
+                  setMaxAge(Number.isNaN(parsed) ? minAge : parsed);
+                }}
                 className="form-control rounded-none bg-[#0E1311] border-white/[0.12] text-[#ECEAE4]"
               />
             </div>
