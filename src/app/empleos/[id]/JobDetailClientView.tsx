@@ -444,26 +444,36 @@ export function JobDetailClientView({ job }: JobDetailClientViewProps) {
             )}
           </div>
 
-          {/* Call to Action Box: Honestidad Total (Prueba Presencial vs Postulación Directa ATS) */}
-          {(resolvedOfferType === 'prueba' || job.applicationType === 'in_person') ? (
+          {/* Call to Action Box: Honestidad Total (Prueba Presencial / Contacto Directo vs Postulación Directa ATS) */}
+          {(resolvedOfferType === 'prueba' || (job.applicationType && job.applicationType !== 'in_app')) ? (
             <div className="pt-6 border-t border-white/[0.09] space-y-4">
               <div className="rounded-none border border-white/[0.14] bg-[#0E1311] text-[#ECEAE4] p-6 space-y-5">
                 <div className="flex items-start gap-3">
                   <span className="w-9 h-9 rounded-none bg-[#121715] border border-white/[0.14] text-[#22C55E] flex items-center justify-center shrink-0">
-                    <MapPin className="w-4 h-4" />
+                    {isStaffOpportunity ? <Briefcase className="w-4 h-4" /> : <MapPin className="w-4 h-4" />}
                   </span>
                   <div>
                     <h3 className="jl-display font-display font-bold text-[#ECEAE4] text-base sm:text-lg">
-                      {tx(
-                        'Modalidad: convocatoria presencial en predio oficial',
-                        'Format: In-person open trial at official club grounds'
-                      )}
+                      {isStaffOpportunity
+                        ? tx(
+                            'Modalidad: postulación directa ante la coordinación del club',
+                            'Format: Direct application to club coordination'
+                          )
+                        : tx(
+                            'Modalidad: convocatoria presencial en predio oficial',
+                            'Format: In-person open trial at official club grounds'
+                          )}
                     </h3>
                     <p className="text-xs sm:text-[13px] text-[#A0A8A3] mt-1">
-                      {tx(
-                        'Esta prueba es organizada directamente por el club en su predio. Debes presentarte en la sede para ser evaluado en cancha.',
-                        'This trial is hosted directly by the club at its training ground. Players must attend in person for on-pitch evaluation.'
-                      )}
+                      {isStaffOpportunity
+                        ? tx(
+                            'Esta búsqueda profesional es gestionada directamente por la coordinación deportiva de la institución a través de los canales oficiales debajo.',
+                            'This staff vacancy is managed directly by the club’s sporting coordination through the official channels below.'
+                          )
+                        : tx(
+                            'Esta prueba es organizada directamente por el club en su predio. Debes presentarte en la sede para ser evaluado en cancha.',
+                            'This trial is hosted directly by the club at its training ground. Players must attend in person for on-pitch evaluation.'
+                          )}
                     </p>
                   </div>
                 </div>
@@ -471,36 +481,70 @@ export function JobDetailClientView({ job }: JobDetailClientViewProps) {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm text-[#ECEAE4] bg-[#121715] p-5 rounded-none border border-white/[0.09]">
                   <div>
                     <span className="font-semibold text-[#ECEAE4] block mb-1.5">
-                      {tx('Requisitos para presentarse:', 'Attendance requirements:')}
+                      {isStaffOpportunity
+                        ? tx('Perfil y documentación sugerida:', 'Recommended credentials:')
+                        : tx('Requisitos para presentarse:', 'Attendance requirements:')}
                     </span>
                     <ul className="list-disc list-inside space-y-1 text-[#A0A8A3] text-xs">
-                      <li>{tx('DNI físico original vigente.', 'Valid original government ID / passport.')}</li>
-                      <li>
-                        {tx(
-                          'Certificado médico de aptitud física (con ECG al día).',
-                          'Up-to-date medical fitness certificate (including ECG).'
-                        )}
-                      </li>
-                      <li>
-                        {tx(
-                          'Ropa deportiva neutra (sin distintivos de otros clubes).',
-                          'Neutral training kit (no crests from other clubs).'
-                        )}
-                      </li>
+                      {isStaffOpportunity ? (
+                        <>
+                          <li>
+                            {tx(
+                              'Ficha Profesional de Jugador Libre o currículum deportivo actualizado.',
+                              'Jugador Libre Staff Profile or up-to-date sporting CV.'
+                            )}
+                          </li>
+                          <li>
+                            {tx(
+                              'Formación docente/deportiva, licencias o experiencia en categorías formativas.',
+                              'Teaching/coaching qualifications, licenses, or youth academy experience.'
+                            )}
+                          </li>
+                          <li>
+                            {tx(
+                              'Compromiso horario y vocación de trabajo en equipo.',
+                              'Schedule commitment and passion for long-term youth development.'
+                            )}
+                          </li>
+                        </>
+                      ) : (
+                        <>
+                          <li>{tx('DNI físico original vigente.', 'Valid original government ID / passport.')}</li>
+                          <li>
+                            {tx(
+                              'Certificado médico de aptitud física (con ECG al día).',
+                              'Up-to-date medical fitness certificate (including ECG).'
+                            )}
+                          </li>
+                          <li>
+                            {tx(
+                              'Ropa deportiva neutra (sin distintivos de otros clubes).',
+                              'Neutral training kit (no crests from other clubs).'
+                            )}
+                          </li>
+                        </>
+                      )}
                     </ul>
                   </div>
                   <div>
                     <span className="font-semibold text-[#ECEAE4] block mb-1.5">
-                      {tx('Sede de entrenamiento / visoría:', 'Training / trial venue:')}
+                      {isStaffOpportunity
+                        ? tx('Sede de la institución:', 'Club venue:')
+                        : tx('Sede de entrenamiento / visoría:', 'Training / trial venue:')}
                     </span>
                     <p className="text-[#ECEAE4] font-medium text-xs">
                       {job.locationAddress || `${job.locationCity}, ${job.locationCountry}`}
                     </p>
                     <span className="text-xs text-[#A0A8A3] mt-1.5 block tabular-nums">
-                      {tx(
-                        `Rango de edad: ${job.minAge} a ${job.maxAge} años · Pierna: ${job.preferredFoot}`,
-                        `Age range: ${job.minAge}–${job.maxAge} yrs · Preferred foot: ${displayFoot}`
-                      )}
+                      {isStaffOpportunity
+                        ? tx(
+                            `Rango orientativo: ${job.minAge} a ${job.maxAge} años`,
+                            `Indicative age range: ${job.minAge}–${job.maxAge} yrs`
+                          )
+                        : tx(
+                            `Rango de edad: ${job.minAge} a ${job.maxAge} años · Pierna: ${job.preferredFoot}`,
+                            `Age range: ${job.minAge}–${job.maxAge} yrs · Preferred foot: ${displayFoot}`
+                          )}
                     </span>
                   </div>
                 </div>

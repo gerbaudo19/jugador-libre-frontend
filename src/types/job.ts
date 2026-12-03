@@ -94,6 +94,11 @@ export interface CreateJobOfferDTO {
   compensationType: CompensationType;
   staffDepartment?: string | null;
   offerType?: JobOfferType;
+  applicationType?: ApplicationActionType;
+  applicationUrl?: string | null;
+  contactWhatsapp?: string | null;
+  contactEmail?: string | null;
+  flyerImageUrl?: string | null;
   deadline?: string;
 }
 

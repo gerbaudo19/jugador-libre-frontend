@@ -70,6 +70,9 @@ export default function NuevaConvocatoriaPage() {
   const [locationCountry, setLocationCountry] = useState('Argentina');
   const [compensationType, setCompensationType] = useState<CompensationType>('sueldo');
   const [deadline, setDeadline] = useState('');
+  const [contactWhatsapp, setContactWhatsapp] = useState('');
+  const [contactEmail, setContactEmail] = useState('');
+  const [applicationUrl, setApplicationUrl] = useState('');
 
   useEffect(() => {
     async function checkScout() {
@@ -162,6 +165,21 @@ export default function NuevaConvocatoriaPage() {
     setSubmitting(true);
 
     try {
+      const cleanWa = contactWhatsapp.trim();
+      const cleanMail = contactEmail.trim();
+      const cleanAppUrl = applicationUrl.trim();
+      const isOfficialSupport =
+        scoutProfile?.organizationName === 'Jugador Libre Oficial' ||
+        user?.email === 'soportejugadorlibre@gmail.com';
+      const resolvedAppType =
+        cleanAppUrl
+          ? 'google_form'
+          : isOfficialSupport && cleanWa
+          ? 'whatsapp'
+          : isOfficialSupport && cleanMail
+          ? 'email'
+          : 'in_app';
+
       const res = await jobApi.create({
         title: title.trim(),
         description: description.trim(),
@@ -176,6 +194,10 @@ export default function NuevaConvocatoriaPage() {
         compensationType,
         offerType,
         staffDepartment: offerType === 'staff' ? staffDepartment : undefined,
+        applicationType: resolvedAppType,
+        contactWhatsapp: cleanWa || undefined,
+        contactEmail: cleanMail || undefined,
+        applicationUrl: cleanAppUrl || undefined,
         deadline: deadline || undefined,
       });
 
@@ -203,7 +225,7 @@ export default function NuevaConvocatoriaPage() {
     );
   }
 
-  if (!isAuthenticated || user?.role !== 'scout') {
+  if (!isAuthenticated || (user?.role !== 'scout' && user?.role !== 'admin')) {
     return (
       <div className="min-h-screen bg-[#0A0D0C] flex items-center justify-center p-4">
         <div className="max-w-md w-full bg-[#121715] border border-white/[0.09] text-[#ECEAE4] rounded-none p-8 text-center">
@@ -574,17 +596,74 @@ export default function NuevaConvocatoriaPage() {
             </div>
           </div>
 
-          {/* Fecha Límite opcional */}
-          <div>
-            <label className="block text-[11px] font-mono uppercase tracking-wider text-[#A0A8A3] mb-1.5">
-              {tx('Fecha límite de postulación (Opcional)', 'Application Deadline (Optional)')}
-            </label>
-            <input
-              type="date"
-              value={deadline}
-              onChange={(e) => setDeadline(e.target.value)}
-              className="form-control rounded-none bg-[#0E1311] border-white/[0.12] text-[#ECEAE4] cursor-pointer"
-            />
+          {/* Fecha Límite y Contacto Externo Opcional */}
+          <div className="p-4 sm:p-5 rounded-none border border-white/[0.09] bg-[#0E1311] space-y-4">
+            <div>
+              <span className="block text-[11px] font-mono uppercase tracking-wider text-[#ECEAE4] font-bold mb-0.5">
+                {tx('Vencimiento y canales directos del club (Opcional)', 'Deadline & Direct Club Channels (Optional)')}
+              </span>
+              <p className="text-[11px] text-[#6D7671]">
+                {tx(
+                  'Si publicas en nombre de otra institución o deseas recibir consultas por WhatsApp/Email, indícalo aquí.',
+                  'If posting on behalf of an external club or accepting direct WhatsApp/Email inquiries, enter them below.'
+                )}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-[#A0A8A3] mb-1.5">
+                  {tx('WhatsApp de contacto (Opcional)', 'Contact WhatsApp (Optional)')}
+                </label>
+                <input
+                  type="text"
+                  value={contactWhatsapp}
+                  onChange={(e) => setContactWhatsapp(e.target.value)}
+                  maxLength={60}
+                  placeholder={tx('Ej: +54 9 3541 641628', 'e.g. +54 9 3541 641628')}
+                  className="form-control rounded-none bg-[#121715] border-white/[0.12] text-[#ECEAE4] text-xs"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-[#A0A8A3] mb-1.5">
+                  {tx('Email de recepción (Opcional)', 'Contact Email (Optional)')}
+                </label>
+                <input
+                  type="email"
+                  value={contactEmail}
+                  onChange={(e) => setContactEmail(e.target.value)}
+                  maxLength={120}
+                  placeholder={tx('Ej: info@cluboficial.com.ar', 'e.g. info@officialclub.com')}
+                  className="form-control rounded-none bg-[#121715] border-white/[0.12] text-[#ECEAE4] text-xs"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-[#A0A8A3] mb-1.5">
+                  {tx('Enlace de formulario / publicación (Opcional)', 'Form or Official Post URL (Optional)')}
+                </label>
+                <input
+                  type="url"
+                  value={applicationUrl}
+                  onChange={(e) => setApplicationUrl(e.target.value)}
+                  placeholder="https://..."
+                  className="form-control rounded-none bg-[#121715] border-white/[0.12] text-[#ECEAE4] text-xs"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-[#A0A8A3] mb-1.5">
+                  {tx('Fecha límite de postulación (Opcional)', 'Application Deadline (Optional)')}
+                </label>
+                <input
+                  type="date"
+                  value={deadline}
+                  onChange={(e) => setDeadline(e.target.value)}
+                  className="form-control rounded-none bg-[#121715] border-white/[0.12] text-[#ECEAE4] cursor-pointer text-xs"
+                />
+              </div>
+            </div>
           </div>
 
           {/* Descripción del Puesto */}
