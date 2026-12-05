@@ -391,6 +391,40 @@ export const jobApi = {
     });
   },
 
+  async update(
+    id: string,
+    payload: Partial<import('../types/job').CreateJobOfferDTO> & { status?: 'active' | 'paused' | 'closed' }
+  ): Promise<ApiResponse<import('../types/job').JobOffer>> {
+    return request<import('../types/job').JobOffer>(`/jobs/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  async uploadFlyer(
+    file: File
+  ): Promise<ApiResponse<{ key: string; url: string; size: number }>> {
+    const formData = new FormData();
+    formData.append('flyer', file);
+    const token = getStoredToken();
+    const headers: Record<string, string> = {};
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`;
+    }
+
+    const res = await fetch(`${API_BASE_URL}/jobs/flyer`, {
+      method: 'POST',
+      headers,
+      credentials: 'include',
+      body: formData,
+    });
+    const json = await res.json();
+    if (!res.ok) {
+      throw new Error(json?.message || 'Error al subir el flyer oficial');
+    }
+    return json;
+  },
+
   async getMyJobs(status?: string): Promise<ApiResponse<import('../types/job').JobOffer[]>> {
     const endpoint = status ? `/jobs/my/offers?status=${status}` : '/jobs/my/offers';
     return request<import('../types/job').JobOffer[]>(endpoint, {

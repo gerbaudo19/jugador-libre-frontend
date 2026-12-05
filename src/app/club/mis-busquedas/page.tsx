@@ -38,6 +38,8 @@ import {
   Search,
   LayoutList,
   LayoutGrid,
+  Pencil,
+  CopyPlus,
 } from 'lucide-react';
 
 function formatDate(dateStr?: string | null): string {
@@ -579,6 +581,24 @@ export default function MisBusquedasPage() {
                               </button>
                             )}
 
+                            <Link
+                              href={`/empleos/nueva?edit=${job.id}`}
+                              data-testid={`btn-edit-job-${job.id}`}
+                              className="p-1.5 rounded-none text-[#A0A8A3] hover:text-[#22C55E] bg-[#0E1311] hover:bg-[#161D1A] border border-white/[0.09] transition-colors"
+                              title={tx('Editar publicación', 'Edit listing')}
+                            >
+                              <Pencil className="w-3.5 h-3.5" />
+                            </Link>
+
+                            <Link
+                              href={`/empleos/nueva?duplicate=${job.id}`}
+                              data-testid={`btn-duplicate-job-${job.id}`}
+                              className="p-1.5 rounded-none text-[#A0A8A3] hover:text-[#ECEAE4] bg-[#0E1311] hover:bg-[#161D1A] border border-white/[0.09] transition-colors"
+                              title={tx('Duplicar búsqueda', 'Duplicate listing')}
+                            >
+                              <CopyPlus className="w-3.5 h-3.5" />
+                            </Link>
+
                             <button
                               onClick={() => setSelectedJobForShare(job)}
                               className="p-1.5 rounded-none text-[#A0A8A3] hover:text-[#ECEAE4] bg-[#0E1311] hover:bg-[#161D1A] border border-white/[0.09] transition-colors"
@@ -682,6 +702,22 @@ export default function MisBusquedasPage() {
                       >
                         <Users className="w-3.5 h-3.5" />
                         <span>{candidateCount}</span>
+                      </Link>
+
+                      <Link
+                        href={`/empleos/nueva?edit=${job.id}`}
+                        className="p-1.5 rounded-none text-[#A0A8A3] hover:text-[#22C55E] bg-[#0E1311] hover:bg-[#161D1A] border border-white/[0.09] transition-colors"
+                        title={tx('Editar publicación', 'Edit listing')}
+                      >
+                        <Pencil className="w-3.5 h-3.5" />
+                      </Link>
+
+                      <Link
+                        href={`/empleos/nueva?duplicate=${job.id}`}
+                        className="p-1.5 rounded-none text-[#A0A8A3] hover:text-[#ECEAE4] bg-[#0E1311] hover:bg-[#161D1A] border border-white/[0.09] transition-colors"
+                        title={tx('Duplicar búsqueda', 'Duplicate listing')}
+                      >
+                        <CopyPlus className="w-3.5 h-3.5" />
                       </Link>
 
                       <button

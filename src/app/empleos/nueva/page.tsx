@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '../../../context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import {
@@ -13,7 +13,14 @@ import {
   translateStaffDepartment,
 } from '@/i18n/football-taxonomy';
 import { jobApi, scoutApi } from '../../../lib/api';
-import { JobOffer, CompensationType, JobOfferType, COMPENSATION_CONFIG, OFFER_TYPE_CONFIG } from '../../../types/job';
+import {
+  JobOffer,
+  CompensationType,
+  JobOfferType,
+  ApplicationActionType,
+  COMPENSATION_CONFIG,
+  OFFER_TYPE_CONFIG,
+} from '../../../types/job';
 import { DEPARTAMENTOS_STAFF, ALL_STAFF_ROLES } from '../../../constants/staff-departments';
 import { JobShareModal } from '../../../components/jobs/JobShareModal';
 import { GeoLocationFilter } from '../../../components/common/GeoLocationFilter';
@@ -26,6 +33,15 @@ import {
   ClipboardList,
   Briefcase,
   Users,
+  MessageCircle,
+  Mail,
+  ExternalLink,
+  MapPin,
+  Upload,
+  Trash2,
+  Sparkles,
+  Check,
+  Image as ImageIcon,
 } from 'lucide-react';
 
 const POSICIONES_STANDARD = [
@@ -43,14 +59,60 @@ const POSICIONES_STANDARD = [
   'Segundo Delantero',
 ];
 
-export default function NuevaConvocatoriaPage() {
+const QUICK_REQUIREMENT_CHIPS: Array<{ es: string; en: string; textEs: string; textEn: string }> = [
+  {
+    es: '+ DNI físico',
+    en: '+ Original ID',
+    textEs: '• Presentarse con DNI físico original.',
+    textEn: '• Bring valid original government ID / passport.',
+  },
+  {
+    es: '+ Apto médico / ECG',
+    en: '+ Medical / ECG',
+    textEs: '• Certificado médico de aptitud física vigente (con ECG).',
+    textEn: '• Up-to-date medical fitness certificate (including ECG).',
+  },
+  {
+    es: '+ Ropa neutra',
+    en: '+ Neutral kit',
+    textEs: '• Ropa deportiva neutra (sin escudos de otros clubes), medias largas y canilleras.',
+    textEn: '• Neutral training kit (no other club crests), long socks, and shin guards.',
+  },
+  {
+    es: '+ Pase libre en mano',
+    en: '+ Free agency',
+    textEs: '• Contar con libertad de acción (pase libre en mano) o autorización vigente.',
+    textEn: '• Must hold official free-agency release papers or transfer clearance.',
+  },
+  {
+    es: '+ Video highlights',
+    en: '+ Highlight reel',
+    textEs: '• Adjuntar o incluir video de jugadas destacadas (highlights) en tu Ficha Técnica.',
+    textEn: '• Include a recent highlight video reel in your Digital Profile.',
+  },
+  {
+    es: '+ Licencia ATFA / Título',
+    en: '+ Coaching license',
+    textEs: '• Contar con licencia habilitante (ATFA / CONMEBOL) o título profesional vigente.',
+    textEn: '• Valid coaching license (UEFA / CONMEBOL / ATFA) or professional degree required.',
+  },
+];
+
+function NuevaConvocatoriaForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const editId = searchParams.get('edit');
+  const duplicateId = searchParams.get('duplicate');
+  const sourceJobId = editId || duplicateId;
+
   const { user, isAuthenticated, isLoading: authLoading } = useAuth();
   const { locale, isEn, tx } = useLanguage();
 
   const [scoutProfile, setScoutProfile] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [uploadingFlyer, setUploadingFlyer] = useState(false);
+  const [autofilledNotice, setAutofilledNotice] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const [createdJob, setCreatedJob] = useState<JobOffer | null>(null);
@@ -69,33 +131,109 @@ export default function NuevaConvocatoriaPage() {
   const [locationAddress, setLocationAddress] = useState('');
   const [locationCountry, setLocationCountry] = useState('Argentina');
   const [compensationType, setCompensationType] = useState<CompensationType>('sueldo');
+  const [applicationType, setApplicationType] = useState<ApplicationActionType>('in_app');
   const [deadline, setDeadline] = useState('');
   const [contactWhatsapp, setContactWhatsapp] = useState('');
   const [contactEmail, setContactEmail] = useState('');
   const [applicationUrl, setApplicationUrl] = useState('');
+  const [flyerImageUrl, setFlyerImageUrl] = useState('');
 
   useEffect(() => {
-    async function checkScout() {
+    async function loadInitialData() {
       try {
         const res = await scoutApi.getMyProfile();
         if (res.data) {
           setScoutProfile(res.data);
-          setLocationCity(res.data.city || '');
-          setLocationCountry(res.data.country || 'Argentina');
+          if (!sourceJobId) {
+            setLocationCity(res.data.city || '');
+            setLocationCountry(res.data.country || 'Argentina');
+          }
+        }
+
+        if (sourceJobId) {
+          const jobRes = await jobApi.getById(sourceJobId);
+          if (jobRes.data) {
+            const j = jobRes.data;
+            const resolvedType: JobOfferType =
+              j.offerType === 'prueba' || j.offerType === 'oferta_club' || j.offerType === 'staff'
+                ? j.offerType
+                : 'oferta_club';
+            setOfferType(resolvedType);
+            setTitle(duplicateId ? `${j.title} (Copia)` : j.title);
+            setDescription(j.description || '');
+            if (j.staffDepartment) setStaffDepartment(j.staffDepartment);
+            setPositionSought(j.positionSought || 'Delantero Centro');
+            setMinAge(j.minAge || 18);
+            setMaxAge(j.maxAge || 23);
+            setPreferredFoot(j.preferredFoot || 'Cualquiera');
+            setLocationCity(j.locationCity || '');
+            setLocationState(j.locationState || '');
+            setLocationAddress(j.locationAddress || '');
+            setLocationCountry(j.locationCountry || 'Argentina');
+            setCompensationType(j.compensationType || 'sueldo');
+            setApplicationType(j.applicationType || 'in_app');
+            setContactWhatsapp(j.contactWhatsapp || '');
+            setContactEmail(j.contactEmail || '');
+            setApplicationUrl(j.applicationUrl || '');
+            setFlyerImageUrl(j.flyerImageUrl || '');
+            setDeadline(j.deadline || '');
+          }
         }
       } catch (err) {
-        console.error('Error al consultar perfil de scout:', err);
+        console.error('Error al cargar datos iniciales de convocatoria:', err);
       } finally {
         setLoading(false);
       }
     }
 
     if (isAuthenticated) {
-      checkScout();
+      loadInitialData();
     } else if (!authLoading) {
       setLoading(false);
     }
-  }, [isAuthenticated, authLoading]);
+  }, [isAuthenticated, authLoading, sourceJobId, duplicateId]);
+
+  const handleAutofillFromClub = () => {
+    if (!scoutProfile) return;
+    if (scoutProfile.city) setLocationCity(scoutProfile.city);
+    if (scoutProfile.country) setLocationCountry(scoutProfile.country);
+    if (scoutProfile.contactPhone && !contactWhatsapp.trim()) {
+      setContactWhatsapp(scoutProfile.contactPhone);
+    }
+    if (scoutProfile.websiteOrSocial && !applicationUrl.trim() && /^https?:\/\//i.test(scoutProfile.websiteOrSocial)) {
+      setApplicationUrl(scoutProfile.websiteOrSocial);
+    }
+    setAutofilledNotice(true);
+    setTimeout(() => setAutofilledNotice(false), 2500);
+  };
+
+  const handleAppendRequirementChip = (line: string) => {
+    setDescription((prev) => {
+      const trimmed = prev.trim();
+      if (trimmed.includes(line)) return prev;
+      return trimmed ? `${trimmed}\n${line}` : line;
+    });
+  };
+
+  const handleFlyerFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setErrorMessage(null);
+    setUploadingFlyer(true);
+    try {
+      const res = await jobApi.uploadFlyer(file);
+      if (res.data?.url) {
+        setFlyerImageUrl(res.data.url);
+      }
+    } catch (err: any) {
+      setErrorMessage(
+        err.message || tx('No se pudo subir la imagen del flyer.', 'Could not upload flyer image.')
+      );
+    } finally {
+      setUploadingFlyer(false);
+      e.target.value = '';
+    }
+  };
 
   const getLocalizedOfferTypeDesc = (type: JobOfferType) => {
     if (!isEn) return OFFER_TYPE_CONFIG[type].description;
@@ -162,51 +300,88 @@ export default function NuevaConvocatoriaPage() {
       return;
     }
 
+    const cleanWa = contactWhatsapp.trim();
+    const cleanMail = contactEmail.trim();
+    const cleanAppUrl = applicationUrl.trim();
+    const cleanFlyer = flyerImageUrl.trim();
+
+    if (applicationType === 'whatsapp' && !cleanWa) {
+      setErrorMessage(
+        tx(
+          'Seleccionaste WhatsApp directo como recepción principal: ingresá el número de WhatsApp.',
+          'You selected Direct WhatsApp as primary method: please enter a WhatsApp number.'
+        )
+      );
+      return;
+    }
+
+    if (applicationType === 'email' && !cleanMail) {
+      setErrorMessage(
+        tx(
+          'Seleccionaste Email directo como recepción principal: ingresá el correo de contacto.',
+          'You selected Direct Email as primary method: please enter a contact email.'
+        )
+      );
+      return;
+    }
+
+    if (applicationType === 'google_form' && !cleanAppUrl) {
+      setErrorMessage(
+        tx(
+          'Seleccionaste Formulario / Web oficial: pegá el enlace https:// correspondiente.',
+          'You selected External Form / Website: please paste the https:// link.'
+        )
+      );
+      return;
+    }
+
     setSubmitting(true);
 
     try {
-      const cleanWa = contactWhatsapp.trim();
-      const cleanMail = contactEmail.trim();
-      const cleanAppUrl = applicationUrl.trim();
-      const isOfficialSupport =
-        scoutProfile?.organizationName === 'Jugador Libre Oficial' ||
-        user?.email === 'soportejugadorlibre@gmail.com';
-      const resolvedAppType =
-        cleanAppUrl
-          ? 'google_form'
-          : isOfficialSupport && cleanWa
-          ? 'whatsapp'
-          : isOfficialSupport && cleanMail
-          ? 'email'
-          : 'in_app';
-
-      const res = await jobApi.create({
+      const payload = {
         title: title.trim(),
         description: description.trim(),
         positionSought,
         minAge,
         maxAge,
-        preferredFoot: offerType === 'staff' ? 'Cualquiera' : preferredFoot,
+        preferredFoot: offerType === 'staff' ? ('Cualquiera' as const) : preferredFoot,
         locationCity: locationCity.trim() || 'A especificar',
-        locationState: locationState.trim() || undefined,
+        locationState: locationState.trim() || null,
         locationCountry: locationCountry.trim(),
         locationAddress: locationAddress.trim(),
         compensationType,
         offerType,
-        staffDepartment: offerType === 'staff' ? staffDepartment : undefined,
-        applicationType: resolvedAppType,
-        contactWhatsapp: cleanWa || undefined,
-        contactEmail: cleanMail || undefined,
-        applicationUrl: cleanAppUrl || undefined,
-        deadline: deadline || undefined,
-      });
+        staffDepartment: offerType === 'staff' ? staffDepartment : null,
+        applicationType,
+        contactWhatsapp: cleanWa || null,
+        contactEmail: cleanMail || null,
+        applicationUrl: cleanAppUrl || null,
+        flyerImageUrl: cleanFlyer || null,
+        deadline: deadline || null,
+      };
+
+      const res = editId
+        ? await jobApi.update(editId, payload)
+        : await jobApi.create({
+            ...payload,
+            locationState: payload.locationState || undefined,
+            staffDepartment: payload.staffDepartment || undefined,
+            contactWhatsapp: payload.contactWhatsapp || undefined,
+            contactEmail: payload.contactEmail || undefined,
+            applicationUrl: payload.applicationUrl || undefined,
+            flyerImageUrl: payload.flyerImageUrl || undefined,
+            deadline: payload.deadline || undefined,
+          });
 
       if (res.success && res.data) {
         setCreatedJob(res.data);
         setIsShareModalOpen(true);
       }
     } catch (err: any) {
-      setErrorMessage(err.message || tx('Error al publicar la convocatoria.', 'Error publishing listing.'));
+      setErrorMessage(
+        err.message ||
+          tx('Error al guardar la convocatoria.', 'Error saving listing.')
+      );
     } finally {
       setSubmitting(false);
     }
@@ -275,6 +450,59 @@ export default function NuevaConvocatoriaPage() {
     );
   }
 
+  const receptionOptions: Array<{
+    value: ApplicationActionType;
+    label: string;
+    desc: string;
+    icon: React.ReactNode;
+  }> = [
+    {
+      value: 'in_app',
+      label: tx('Panel Jugador Libre (ATS)', 'Jugador Libre Panel (ATS)'),
+      desc: tx(
+        'Recibe las fichas con QR y video ordenadas en tu panel (puedes sumar WhatsApp/Email abajo).',
+        'Receive QR & video profiles in your dashboard (plus optional WhatsApp/Email below).'
+      ),
+      icon: <Trophy className="w-4 h-4" />,
+    },
+    {
+      value: 'whatsapp',
+      label: tx('WhatsApp Directo', 'Direct WhatsApp'),
+      desc: tx(
+        'El jugador/staff envía el link de su Ficha Técnica directo a tu WhatsApp.',
+        'Candidates send their Digital Profile link directly to your WhatsApp.'
+      ),
+      icon: <MessageCircle className="w-4 h-4" />,
+    },
+    {
+      value: 'email',
+      label: tx('Correo Electrónico', 'Direct Email'),
+      desc: tx(
+        'El botón abre el correo con el enlace oficial de la ficha del postulante.',
+        'Applicants open an email prefilled with their Digital Profile link.'
+      ),
+      icon: <Mail className="w-4 h-4" />,
+    },
+    {
+      value: 'google_form',
+      label: tx('Formulario / Web Oficial', 'External Form / Site'),
+      desc: tx(
+        'Redirige a Google Forms, portal oficial del club o publicación externa.',
+        'Redirects to Google Forms, club registration site, or official post.'
+      ),
+      icon: <ExternalLink className="w-4 h-4" />,
+    },
+    {
+      value: 'in_person',
+      label: tx('Presencial en Predio', 'In-Person at Venue'),
+      desc: tx(
+        'Muestra dirección exacta, requisitos de asistencia y acceso rápido a la ficha.',
+        'Highlights exact ground address, requirements, and quick profile access.'
+      ),
+      icon: <MapPin className="w-4 h-4" />,
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-[#0A0D0C] text-[#ECEAE4] py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto space-y-8">
@@ -282,16 +510,22 @@ export default function NuevaConvocatoriaPage() {
         <div className="border-b border-white/[0.09] pb-6 flex items-center justify-between gap-4">
           <div>
             <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#6D7671] block mb-1">
-              {tx('Nueva publicación', 'New Listing')}
+              {editId
+                ? tx('Editar publicación', 'Edit Listing')
+                : duplicateId
+                ? tx('Duplicar publicación', 'Duplicate Listing')
+                : tx('Nueva publicación', 'New Listing')}
             </span>
             <h1 className="jl-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#ECEAE4]">
-              {tx('Publicar búsqueda de jugadores o staff', 'Publish Player Trial or Staff Vacancy')}
+              {editId
+                ? tx('Editar búsqueda o convocatoria', 'Edit Player Trial or Staff Vacancy')
+                : tx('Publicar búsqueda de jugadores o staff', 'Publish Player Trial or Staff Vacancy')}
             </h1>
             <p className="text-xs sm:text-sm text-[#A0A8A3] mt-1">
               <span className="text-[#ECEAE4] font-semibold">{scoutProfile.organizationName}</span> —{' '}
               {tx(
-                'Emite una oferta de club, convocatoria de prueba o vacante de cuerpo técnico.',
-                'Post a direct club offer, open player trial, or coaching staff vacancy.'
+                'Configura modalidad, canales directos de recepción de fichas, flyer y requisitos.',
+                'Configure listing type, direct profile reception channels, flyer, and requirements.'
               )}
             </p>
           </div>
@@ -471,10 +705,10 @@ export default function NuevaConvocatoriaPage() {
             ) : (
               <div>
                 <label className="block text-[11px] font-mono uppercase tracking-wider text-[#A0A8A3] mb-1.5">
-                  {tx('Modalidad de postulación', 'Application Method')}
+                  {tx('Formato de perfil recibido', 'Candidate Profile Format')}
                 </label>
                 <div className="form-control rounded-none bg-[#0E1311] text-[#A0A8A3] text-xs flex items-center border border-white/[0.09]">
-                  {tx('Ficha profesional digital (sin PDFs pesados)', 'Digital professional profile (no heavy PDFs)')}
+                  {tx('Ficha profesional digital (con QR y trayectoria)', 'Digital staff profile (with QR & career history)')}
                 </div>
               </div>
             )}
@@ -521,16 +755,36 @@ export default function NuevaConvocatoriaPage() {
 
           {/* Ubicación */}
           <div className="p-4 sm:p-5 rounded-none border border-white/[0.09] bg-[#0E1311] space-y-4">
-            <div>
-              <span className="block text-[11px] font-mono uppercase tracking-wider text-[#ECEAE4] font-bold mb-0.5">
-                {tx('Ubicación geográfica y sede *', 'Geographic Location & Venue *')}
-              </span>
-              <p className="text-[11px] text-[#6D7671]">
-                {tx(
-                  'Selecciona país, provincia y localidad de las opciones disponibles.',
-                  'Select country, state/province, and city from the available options.'
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span className="block text-[11px] font-mono uppercase tracking-wider text-[#ECEAE4] font-bold mb-0.5">
+                  {tx('Ubicación geográfica y sede *', 'Geographic Location & Venue *')}
+                </span>
+                <p className="text-[11px] text-[#6D7671]">
+                  {tx(
+                    'Selecciona país, provincia y localidad de las opciones disponibles.',
+                    'Select country, state/province, and city from the available options.'
+                  )}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleAutofillFromClub}
+                className="px-3 py-1.5 rounded-none border border-white/[0.14] bg-[#121715] hover:bg-[#161D1A] hover:border-[#22C55E]/50 text-[#ECEAE4] text-[11px] font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              >
+                {autofilledNotice ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-[#22C55E]" />
+                    <span className="text-[#22C55E]">{tx('Datos aplicados', 'Club data applied')}</span>
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="w-3.5 h-3.5 text-[#22C55E]" />
+                    <span>{tx('Usar datos de mi club', 'Autofill from my club')}</span>
+                  </>
                 )}
-              </p>
+              </button>
             </div>
 
             <GeoLocationFilter
@@ -596,24 +850,53 @@ export default function NuevaConvocatoriaPage() {
             </div>
           </div>
 
-          {/* Fecha Límite y Contacto Externo Opcional */}
-          <div className="p-4 sm:p-5 rounded-none border border-white/[0.09] bg-[#0E1311] space-y-4">
+          {/* Selector explícito de Recepción de Fichas y Canales Directos */}
+          <div className="p-4 sm:p-5 rounded-none border border-white/[0.09] bg-[#0E1311] space-y-5">
             <div>
               <span className="block text-[11px] font-mono uppercase tracking-wider text-[#ECEAE4] font-bold mb-0.5">
-                {tx('Vencimiento y canales directos del club (Opcional)', 'Deadline & Direct Club Channels (Optional)')}
+                {tx('¿Cómo querés recibir las postulaciones y fichas? *', 'How do you want to receive player/staff profiles? *')}
               </span>
               <p className="text-[11px] text-[#6D7671]">
                 {tx(
-                  'Si publicas en nombre de otra institución o deseas recibir consultas por WhatsApp/Email, indícalo aquí.',
-                  'If posting on behalf of an external club or accepting direct WhatsApp/Email inquiries, enter them below.'
+                  'Elegí el canal principal y, si querés, sumá botones de contacto directo para que el futbolista mande su Ficha QR al instante.',
+                  'Choose the primary channel and optionally add direct contact buttons so candidates can send their QR Profile immediately.'
                 )}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              {receptionOptions.map((opt) => {
+                const active = applicationType === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    data-testid={`btn-app-type-${opt.value}`}
+                    onClick={() => setApplicationType(opt.value)}
+                    className={`text-left p-3.5 rounded-none border transition-colors flex items-start gap-2.5 cursor-pointer ${
+                      active
+                        ? 'border-[#22C55E] bg-[#161D1A] text-[#ECEAE4]'
+                        : 'border-white/[0.09] bg-[#121715] text-[#A0A8A3] hover:bg-[#161D1A]'
+                    }`}
+                  >
+                    <span className={`mt-0.5 shrink-0 ${active ? 'text-[#22C55E]' : 'text-[#6D7671]'}`}>
+                      {opt.icon}
+                    </span>
+                    <div>
+                      <div className="font-semibold text-xs text-[#ECEAE4]">{opt.label}</div>
+                      <p className="text-[11px] text-[#6D7671] mt-0.5 leading-snug">{opt.desc}</p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-white/[0.08]">
               <div>
                 <label className="block text-[11px] font-mono uppercase tracking-wider text-[#A0A8A3] mb-1.5">
-                  {tx('WhatsApp de contacto (Opcional)', 'Contact WhatsApp (Optional)')}
+                  {applicationType === 'whatsapp'
+                    ? tx('WhatsApp de contacto *', 'Contact WhatsApp *')
+                    : tx('WhatsApp directo del club (Opcional)', 'Club Direct WhatsApp (Optional)')}
                 </label>
                 <input
                   type="text"
@@ -627,7 +910,9 @@ export default function NuevaConvocatoriaPage() {
 
               <div>
                 <label className="block text-[11px] font-mono uppercase tracking-wider text-[#A0A8A3] mb-1.5">
-                  {tx('Email de recepción (Opcional)', 'Contact Email (Optional)')}
+                  {applicationType === 'email'
+                    ? tx('Email de recepción *', 'Contact Email *')
+                    : tx('Email de recepción (Opcional)', 'Contact Email (Optional)')}
                 </label>
                 <input
                   type="email"
@@ -641,7 +926,9 @@ export default function NuevaConvocatoriaPage() {
 
               <div>
                 <label className="block text-[11px] font-mono uppercase tracking-wider text-[#A0A8A3] mb-1.5">
-                  {tx('Enlace de formulario / publicación (Opcional)', 'Form or Official Post URL (Optional)')}
+                  {applicationType === 'google_form'
+                    ? tx('Enlace oficial / formulario *', 'Official Post / Form URL *')
+                    : tx('Enlace oficial / formulario (Opcional)', 'Official Post / Form URL (Optional)')}
                 </label>
                 <input
                   type="url"
@@ -664,13 +951,102 @@ export default function NuevaConvocatoriaPage() {
                 />
               </div>
             </div>
+
+            {/* Carga de Flyer / Afiche Oficial */}
+            <div className="pt-3 border-t border-white/[0.08] space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span className="block text-[11px] font-mono uppercase tracking-wider text-[#A0A8A3]">
+                    {tx('Flyer / Afiche oficial de la convocatoria (Opcional)', 'Official Trial / Vacancy Flyer Image (Optional)')}
+                  </span>
+                  <p className="text-[11px] text-[#6D7671]">
+                    {tx(
+                      'Subí la imagen del flyer desde tu celular/PC o pegá una URL pública.',
+                      'Upload a flyer image from your device or paste a public image URL.'
+                    )}
+                  </p>
+                </div>
+
+                <label className="px-3.5 py-2 rounded-none border border-white/[0.16] bg-[#121715] hover:bg-[#161D1A] hover:border-[#22C55E]/50 text-[#ECEAE4] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors">
+                  <Upload className="w-3.5 h-3.5 text-[#22C55E]" />
+                  <span>
+                    {uploadingFlyer
+                      ? tx('Subiendo flyer...', 'Uploading flyer...')
+                      : tx('Subir imagen', 'Upload image')}
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    className="hidden"
+                    disabled={uploadingFlyer}
+                    onChange={handleFlyerFileChange}
+                  />
+                </label>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <input
+                  type="url"
+                  value={flyerImageUrl}
+                  onChange={(e) => setFlyerImageUrl(e.target.value)}
+                  placeholder="https://... (opcional)"
+                  className="form-control rounded-none bg-[#121715] border-white/[0.12] text-[#ECEAE4] text-xs flex-1"
+                />
+                {flyerImageUrl && (
+                  <button
+                    type="button"
+                    onClick={() => setFlyerImageUrl('')}
+                    className="p-2.5 rounded-none border border-rose-500/30 bg-[#121715] hover:bg-[#161D1A] text-rose-400 transition-colors"
+                    title={tx('Quitar flyer', 'Remove flyer')}
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+
+              {flyerImageUrl && (
+                <div className="p-2.5 bg-[#121715] border border-white/[0.09] inline-flex items-center gap-3">
+                  <img
+                    src={flyerImageUrl}
+                    alt={tx('Vista previa del flyer', 'Flyer preview')}
+                    className="w-16 h-20 object-cover border border-white/[0.12]"
+                  />
+                  <div className="text-xs text-[#A0A8A3] space-y-1">
+                    <div className="flex items-center gap-1.5 text-[#ECEAE4] font-semibold">
+                      <ImageIcon className="w-3.5 h-3.5 text-[#22C55E]" />
+                      <span>{tx('Flyer adjuntado', 'Flyer attached')}</span>
+                    </div>
+                    <p className="text-[11px] text-[#6D7671] max-w-xs truncate">{flyerImageUrl}</p>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
 
-          {/* Descripción del Puesto */}
-          <div>
-            <label className="block text-[11px] font-mono uppercase tracking-wider text-[#A0A8A3] mb-1.5">
-              {tx('Descripción y requisitos de la búsqueda *', 'Description & Requirements *')}
-            </label>
+          {/* Descripción del Puesto + Chips Rápidos */}
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label className="block text-[11px] font-mono uppercase tracking-wider text-[#A0A8A3]">
+                {tx('Descripción y requisitos de la búsqueda *', 'Description & Requirements *')}
+              </label>
+              <span className="text-[11px] text-[#6D7671]">
+                {tx('Toca para sumar requisitos rápidos:', 'Click to insert quick requirements:')}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {QUICK_REQUIREMENT_CHIPS.map((chip) => (
+                <button
+                  key={chip.es}
+                  type="button"
+                  onClick={() => handleAppendRequirementChip(isEn ? chip.textEn : chip.textEs)}
+                  className="px-2.5 py-1 rounded-none border border-white/[0.12] bg-[#0E1311] hover:bg-[#161D1A] hover:border-[#22C55E]/50 text-[11px] text-[#A0A8A3] hover:text-[#ECEAE4] transition-colors cursor-pointer"
+                >
+                  {isEn ? chip.en : chip.es}
+                </button>
+              ))}
+            </div>
+
             <textarea
               required
               rows={5}
@@ -689,25 +1065,70 @@ export default function NuevaConvocatoriaPage() {
               }
               className="form-control rounded-none bg-[#0E1311] border-white/[0.12] text-[#ECEAE4]"
             />
-            <p className="text-[11px] text-[#6D7671] font-mono tabular-nums mt-1 text-right">
+            <p className="text-[11px] text-[#6D7671] font-mono tabular-nums text-right">
               {description.length}/4000 {tx('caracteres', 'characters')}
             </p>
           </div>
 
-          {/* Botón de Publicar */}
+          {/* Vista previa rápida de botones de acción que verá el candidato */}
+          <div className="p-4 rounded-none bg-[#0E1311] border border-white/[0.09] space-y-2.5">
+            <span className="block text-[11px] font-mono uppercase tracking-wider text-[#6D7671]">
+              {tx('Vista previa de los botones que verá el postulante:', 'Preview of candidate action buttons:')}
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              {applicationType === 'in_app' && offerType !== 'prueba' && (
+                <span className="px-4 py-2 rounded-none bg-[#22C55E] text-[#0A0D0C] font-bold text-xs">
+                  {offerType === 'staff'
+                    ? tx('Postularme con mi perfil de staff', '1-Click Apply with my staff profile')
+                    : tx('Postularme con mi ficha técnica', '1-Click Apply with my player profile')}
+                </span>
+              )}
+              {contactWhatsapp.trim() && (
+                <span className="px-3.5 py-2 rounded-none bg-[#121715] border border-white/[0.16] text-[#ECEAE4] font-semibold text-xs inline-flex items-center gap-1.5">
+                  <MessageCircle className="w-3.5 h-3.5 text-[#22C55E]" />
+                  <span>{tx('Enviar mi ficha por WhatsApp', 'Send my profile via WhatsApp')}</span>
+                </span>
+              )}
+              {contactEmail.trim() && (
+                <span className="px-3.5 py-2 rounded-none bg-[#121715] border border-white/[0.16] text-[#ECEAE4] font-semibold text-xs inline-flex items-center gap-1.5">
+                  <Mail className="w-3.5 h-3.5 text-[#A0A8A3]" />
+                  <span>{tx('Enviar mi ficha por Email', 'Send my profile via Email')}</span>
+                </span>
+              )}
+              {applicationUrl.trim() && (
+                <span className="px-3.5 py-2 rounded-none bg-[#121715] border border-white/[0.16] text-[#ECEAE4] font-semibold text-xs inline-flex items-center gap-1.5">
+                  <ExternalLink className="w-3.5 h-3.5 text-[#A0A8A3]" />
+                  <span>{tx('Formulario / sitio oficial', 'Official form / website')}</span>
+                </span>
+              )}
+              {!contactWhatsapp.trim() && !contactEmail.trim() && !applicationUrl.trim() && (offerType === 'prueba' || applicationType === 'in_person') && (
+                <span className="px-3.5 py-2 rounded-none bg-[#121715] border border-white/[0.16] text-[#ECEAE4] font-semibold text-xs inline-flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-[#22C55E]" />
+                  <span>{tx('Presentación presencial con Ficha QR', 'In-person attendance with QR Profile')}</span>
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* Botón de Publicar / Guardar */}
           <div className="pt-4 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <span className="text-xs text-[#6D7671] font-mono">
-              {tx('Publicación inmediata y visible', 'Immediate public listing')}
+              {editId
+                ? tx('Los cambios se reflejan de inmediato', 'Changes apply immediately')
+                : tx('Publicación inmediata y visible', 'Immediate public listing')}
             </span>
             <button
               type="submit"
-              disabled={submitting}
-              className="px-6 py-3.5 rounded-none bg-[#22C55E] hover:bg-[#ECEAE4] text-[#0A0D0C] font-bold text-sm transition-colors flex items-center justify-center gap-2 w-full sm:w-auto"
+              disabled={submitting || uploadingFlyer}
+              data-testid="btn-submit-job"
+              className="px-6 py-3.5 rounded-none bg-[#22C55E] hover:bg-[#ECEAE4] text-[#0A0D0C] font-bold text-sm transition-colors flex items-center justify-center gap-2 w-full sm:w-auto disabled:opacity-50"
             >
               <PlusCircle className="w-4 h-4" />
               <span>
                 {submitting
-                  ? tx('Publicando...', 'Publishing...')
+                  ? tx('Guardando...', 'Saving...')
+                  : editId
+                  ? tx('Guardar cambios', 'Save changes')
                   : tx('Publicar búsqueda activa', 'Publish active listing')}
               </span>
             </button>
@@ -727,5 +1148,19 @@ export default function NuevaConvocatoriaPage() {
         />
       )}
     </div>
+  );
+}
+
+export default function NuevaConvocatoriaPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#0A0D0C] flex items-center justify-center p-4">
+          <div className="w-8 h-8 border-2 border-white/[0.12] border-t-[#22C55E] rounded-full animate-spin" />
+        </div>
+      }
+    >
+      <NuevaConvocatoriaForm />
+    </Suspense>
   );
 }

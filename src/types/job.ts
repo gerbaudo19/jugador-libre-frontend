@@ -99,7 +99,7 @@ export interface CreateJobOfferDTO {
   contactWhatsapp?: string | null;
   contactEmail?: string | null;
   flyerImageUrl?: string | null;
-  deadline?: string;
+  deadline?: string | null;
 }
 
 export const OFFER_TYPE_CONFIG: Record<

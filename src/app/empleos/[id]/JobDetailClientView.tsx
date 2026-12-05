@@ -165,6 +165,40 @@ export function JobDetailClientView({ job }: JobDetailClientViewProps) {
   const isActive = job.status === 'active';
 
   const appliedDate = appliedRawDate ? formatDateTimeAR(appliedRawDate, '', locale) : null;
+  const playerProfileUrl = playerProfile?.id
+    ? `https://jugadorlibre.com/perfil/${playerProfile.id}`
+    : null;
+  const whatsappDirectHref = job.contactWhatsapp
+    ? `https://wa.me/${job.contactWhatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
+        playerProfileUrl
+          ? tx(
+              `Hola, vi la convocatoria "${job.title}" en Jugador Libre y les comparto mi Ficha Técnica oficial con video y QR: ${playerProfileUrl}`,
+              `Hello, I saw "${job.title}" on Jugador Libre and would like to share my official Player Profile (with video & QR): ${playerProfileUrl}`
+            )
+          : tx(
+              `Hola, vi la convocatoria para "${job.title}" en Jugador Libre y me interesa enviar mi Ficha Técnica.`,
+              `Hello, I saw the "${job.title}" listing on Jugador Libre and would like to share my Player Profile.`
+            )
+      )}`
+    : null;
+  const emailDirectHref = job.contactEmail
+    ? `mailto:${job.contactEmail}?subject=${encodeURIComponent(
+        tx(
+          `Convocatoria: ${job.title} - Ficha Jugador Libre`,
+          `Application: ${job.title} - Jugador Libre Profile`
+        )
+      )}&body=${encodeURIComponent(
+        playerProfileUrl
+          ? tx(
+              `Hola,\n\nMe postulo a "${job.title}". Pueden ver mi Ficha Técnica completa (con biometría, trayectoria, código QR y video) en el siguiente enlace:\n${playerProfileUrl}\n\nSaludos.`,
+              `Hello,\n\nI am applying for "${job.title}". You can review my full Digital Profile (biometrics, career history, QR code, and highlight reel) here:\n${playerProfileUrl}\n\nBest regards.`
+            )
+          : tx(
+              `Hola,\n\nVi la publicación "${job.title}" en Jugador Libre y me gustaría postularme.`,
+              `Hello,\n\nI saw "${job.title}" on Jugador Libre and would like to apply.`
+            )
+      )}`
+    : null;
   const displayPosition = isEn
     ? EXTRA_POSITION_EN[job.positionSought] || translatePosition(job.positionSought, locale)
     : job.positionSought;
@@ -581,34 +615,34 @@ export function JobDetailClientView({ job }: JobDetailClientViewProps) {
                       </a>
                     )}
 
-                    {job.contactWhatsapp && (
+                    {whatsappDirectHref && (
                       <a
-                        href={`https://wa.me/${job.contactWhatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
-                          tx(
-                            `Hola, vi la convocatoria para "${job.title}" en Jugador Libre y me interesa enviar mi Ficha Técnica.`,
-                            `Hello, I saw the "${job.title}" listing on Jugador Libre and would like to share my Player Profile.`
-                          )
-                        )}`}
+                        href={whatsappDirectHref}
                         target="_blank"
                         rel="noopener noreferrer"
+                        data-testid="btn-direct-whatsapp"
                         className="px-4 py-3 rounded-none bg-[#121715] hover:bg-[#161D1A] border border-white/[0.16] hover:border-white/[0.3] text-[#ECEAE4] font-semibold text-xs inline-flex items-center gap-2 transition-colors"
                       >
                         <MessageCircle className="w-4 h-4 text-[#22C55E]" />
-                        <span>{tx('WhatsApp oficial del club', 'Official club WhatsApp')}</span>
+                        <span>
+                          {playerProfileUrl
+                            ? tx('Enviar mi ficha por WhatsApp', 'Send my profile via WhatsApp')
+                            : tx('WhatsApp oficial del club', 'Official club WhatsApp')}
+                        </span>
                       </a>
                     )}
 
-                    {job.contactEmail && (
+                    {emailDirectHref && (
                       <a
-                        href={`mailto:${job.contactEmail}?subject=${encodeURIComponent(
-                          tx(
-                            `Convocatoria: ${job.title} - Ficha Jugador Libre`,
-                            `Application: ${job.title} - Jugador Libre Profile`
-                          )
-                        )}`}
+                        href={emailDirectHref}
+                        data-testid="btn-direct-email"
                         className="px-4 py-3 rounded-none bg-[#121715] hover:bg-[#161D1A] border border-white/[0.16] hover:border-white/[0.3] text-[#ECEAE4] font-semibold text-xs inline-flex items-center gap-2 transition-colors"
                       >
-                        <span>{tx('Email del club', 'Club email')}</span>
+                        <span>
+                          {playerProfileUrl
+                            ? tx('Enviar mi ficha por Email', 'Send my profile via Email')
+                            : tx('Email del club', 'Club email')}
+                        </span>
                       </a>
                     )}
 
@@ -639,6 +673,7 @@ export function JobDetailClientView({ job }: JobDetailClientViewProps) {
             </div>
           ) : (
             /* Oferta Directa de Club o Reclutador Registrado en Jugador Libre (in_app) */
+            <>
             <div className="pt-6 border-t border-white/[0.09] flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="text-xs text-[#A0A8A3]">
                 {appliedJustNow ? (
@@ -786,6 +821,58 @@ export function JobDetailClientView({ job }: JobDetailClientViewProps) {
                 )}
               </div>
             </div>
+
+            {isActive && (whatsappDirectHref || emailDirectHref || job.applicationUrl) && (
+              <div className="mt-4 pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-[#6D7671]">
+                  {tx('Canales directos habilitados por el club:', 'Direct club channels:')}
+                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  {whatsappDirectHref && (
+                    <a
+                      href={whatsappDirectHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-testid="btn-hybrid-whatsapp"
+                      className="px-3.5 py-2 rounded-none bg-[#0E1311] hover:bg-[#161D1A] border border-white/[0.14] hover:border-[#22C55E]/50 text-[#ECEAE4] font-semibold text-xs inline-flex items-center gap-1.5 transition-colors"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5 text-[#22C55E]" />
+                      <span>
+                        {playerProfileUrl
+                          ? tx('Enviar mi ficha por WhatsApp', 'Send my profile via WhatsApp')
+                          : tx('WhatsApp del club', 'Club WhatsApp')}
+                      </span>
+                    </a>
+                  )}
+                  {emailDirectHref && (
+                    <a
+                      href={emailDirectHref}
+                      data-testid="btn-hybrid-email"
+                      className="px-3.5 py-2 rounded-none bg-[#0E1311] hover:bg-[#161D1A] border border-white/[0.14] hover:border-white/[0.3] text-[#ECEAE4] font-semibold text-xs inline-flex items-center gap-1.5 transition-colors"
+                    >
+                      <span>
+                        {playerProfileUrl
+                          ? tx('Enviar mi ficha por Email', 'Send my profile via Email')
+                          : tx('Email del club', 'Club email')}
+                      </span>
+                    </a>
+                  )}
+                  {job.applicationUrl && (
+                    <a
+                      href={job.applicationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-testid="btn-hybrid-url"
+                      className="px-3.5 py-2 rounded-none bg-[#0E1311] hover:bg-[#161D1A] border border-white/[0.14] hover:border-white/[0.3] text-[#ECEAE4] font-semibold text-xs inline-flex items-center gap-1.5 transition-colors"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5 text-[#A0A8A3]" />
+                      <span>{tx('Sitio / formulario oficial', 'Official form / website')}</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            )}
+            </>
           )}
         </div>
       </div>
