@@ -17,6 +17,7 @@ import {
   RefreshCw,
   ShieldCheck,
   ShieldAlert,
+  ExternalLink,
 } from 'lucide-react';
 
 export default function AdminVerificacionPage() {
@@ -235,7 +236,13 @@ export default function AdminVerificacionPage() {
                   <div className="space-y-1">
                     <div className="font-bold text-[#ECEAE4] text-sm flex items-center gap-2 flex-wrap">
                       <Building2 className="w-4 h-4 text-[#6D7671]" />
-                      <span>{scout.organization_name}</span>
+                      <Link
+                        href={`/club/${scout.id}`}
+                        target="_blank"
+                        className="hover:text-[#22C55E] transition-colors"
+                      >
+                        {scout.organization_name}
+                      </Link>
                       {scout.is_verified ? (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none bg-[#0E1311] text-[#22C55E] text-[10px] font-mono uppercase border border-[#22C55E]/30 font-bold">
                           <CheckCircle className="w-3 h-3" /> {tx('Verificado', 'Verified')}
@@ -270,27 +277,38 @@ export default function AdminVerificacionPage() {
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => handleToggleVerify(scout.id, Boolean(scout.is_verified))}
-                    className={`px-4 py-2 rounded-none text-xs font-bold inline-flex items-center gap-1.5 transition-colors shrink-0 ${
-                      scout.is_verified
-                        ? 'border border-rose-400/40 bg-[#0E1311] text-rose-400 hover:bg-rose-950/30'
-                        : 'bg-[#22C55E] text-[#0A0D0C] hover:bg-[#ECEAE4]'
-                    }`}
-                  >
-                    {scout.is_verified ? (
-                      <>
-                        <ShieldAlert className="w-3.5 h-3.5" />
-                        <span>{tx('Revocar verificación', 'Revoke verification')}</span>
-                      </>
-                    ) : (
-                      <>
-                        <ShieldCheck className="w-3.5 h-3.5" />
-                        <span>{tx('Otorgar sello verificado', 'Grant verified badge')}</span>
-                      </>
-                    )}
-                  </button>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <Link
+                      href={`/club/${scout.id}`}
+                      target="_blank"
+                      data-testid={`admin-view-club-${scout.id}`}
+                      className="px-3.5 py-2 rounded-none border border-white/[0.12] bg-[#0E1311] hover:bg-[#161D1A] hover:border-white/[0.25] text-[#ECEAE4] hover:text-[#22C55E] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                    >
+                      <span>{tx('Ver perfil', 'View profile')}</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => handleToggleVerify(scout.id, Boolean(scout.is_verified))}
+                      className={`px-4 py-2 rounded-none text-xs font-bold inline-flex items-center gap-1.5 transition-colors shrink-0 ${
+                        scout.is_verified
+                          ? 'border border-rose-400/40 bg-[#0E1311] text-rose-400 hover:bg-rose-950/30'
+                          : 'bg-[#22C55E] text-[#0A0D0C] hover:bg-[#ECEAE4]'
+                      }`}
+                    >
+                      {scout.is_verified ? (
+                        <>
+                          <ShieldAlert className="w-3.5 h-3.5" />
+                          <span>{tx('Revocar verificación', 'Revoke verification')}</span>
+                        </>
+                      ) : (
+                        <>
+                          <ShieldCheck className="w-3.5 h-3.5" />
+                          <span>{tx('Otorgar sello verificado', 'Grant verified badge')}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>

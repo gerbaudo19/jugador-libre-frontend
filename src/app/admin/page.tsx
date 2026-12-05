@@ -791,7 +791,13 @@ export default function AdminDashboardPage() {
                     >
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-[#ECEAE4] text-sm">{scout.organization_name}</span>
+                          <Link
+                            href={`/club/${scout.id}`}
+                            target="_blank"
+                            className="font-bold text-[#ECEAE4] hover:text-[#22C55E] text-sm transition-colors"
+                          >
+                            {scout.organization_name}
+                          </Link>
                           {scout.is_verified ? (
                             <span className="px-2 py-0.5 rounded-none text-[10px] font-mono uppercase font-bold bg-[#0E1311] text-[#22C55E] border border-[#22C55E]/30 flex items-center gap-1">
                               <ShieldCheck className="w-3 h-3" />
@@ -807,19 +813,30 @@ export default function AdminDashboardPage() {
                           {renderScoutTypeText(scout.scout_type)} · {scout.city}, {scout.country}
                         </p>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => handleToggleVerify(scout.id, scout.is_verified)}
-                        className={`px-3.5 py-1.5 rounded-none text-xs font-bold transition-colors ${
-                          scout.is_verified
-                            ? 'border border-rose-400/40 bg-[#0E1311] text-rose-400 hover:bg-rose-950/30'
-                            : 'bg-[#22C55E] text-[#0A0D0C] hover:bg-[#ECEAE4]'
-                        }`}
-                      >
-                        {scout.is_verified
-                          ? tx('Revocar verificación', 'Revoke verification')
-                          : tx('Verificar institución', 'Verify organization')}
-                      </button>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <Link
+                          href={`/club/${scout.id}`}
+                          target="_blank"
+                          data-testid={`admin-view-club-${scout.id}`}
+                          className="px-3 py-1.5 rounded-none border border-white/[0.12] bg-[#0E1311] hover:bg-[#161D1A] hover:border-white/[0.25] text-[#ECEAE4] hover:text-[#22C55E] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                        >
+                          <span>{tx('Ver perfil', 'View profile')}</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => handleToggleVerify(scout.id, scout.is_verified)}
+                          className={`px-3.5 py-1.5 rounded-none text-xs font-bold transition-colors ${
+                            scout.is_verified
+                              ? 'border border-rose-400/40 bg-[#0E1311] text-rose-400 hover:bg-rose-950/30'
+                              : 'bg-[#22C55E] text-[#0A0D0C] hover:bg-[#ECEAE4]'
+                          }`}
+                        >
+                          {scout.is_verified
+                            ? tx('Revocar verificación', 'Revoke verification')
+                            : tx('Verificar institución', 'Verify organization')}
+                        </button>
+                      </div>
                     </div>
                   ))}
                 </div>
