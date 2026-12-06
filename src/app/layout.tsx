@@ -7,6 +7,7 @@ import { LanguageProvider } from '../context/LanguageContext';
 import { NavigationBar } from '../components/layout/NavigationBar';
 import { FooterSection } from '../components/layout/FooterSection';
 import { normalizeAdsenseClientId } from '../lib/adsense';
+import { getServerLocale } from '../i18n/seo';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -121,12 +122,13 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const serverLocale = getServerLocale();
   const adsenseClientId = normalizeAdsenseClientId(
     process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID
   );
 
   return (
-    <html lang="es" className={`${inter.variable} ${outfit.variable}`}>
+    <html lang={serverLocale} className={`${inter.variable} ${outfit.variable}`}>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -186,7 +188,7 @@ export default function RootLayout({
           Saltar al contenido principal
         </a>
 
-        <LanguageProvider>
+        <LanguageProvider initialLocale={serverLocale}>
           <AuthProvider>
             {/* Schema.org Datos Estructurados JSON-LD (Organization + WebSite con ImageObject Logo para Google Search) */}
             <script

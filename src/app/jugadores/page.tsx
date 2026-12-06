@@ -2,30 +2,42 @@ import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { JugadoresClientView } from './JugadoresClientView';
+import {
+  buildLanguageAlternates,
+  getOgLocale,
+  getServerLocale,
+  pickLocalized,
+} from '../../i18n/seo';
 
-export const metadata: Metadata = {
-  title: 'Futbolistas Libres: Fichas Técnicas y Videos',
-  description:
-    'Directorio oficial de futbolistas libres con pase en su poder, videos de jugadas, posición, estatura y pierna hábil para scouting directo de clubes.',
-  alternates: {
-    canonical: 'https://jugadorlibre.com/jugadores',
-    languages: {
-      'es-AR': 'https://jugadorlibre.com/jugadores',
-      es: 'https://jugadorlibre.com/jugadores',
-      en: 'https://jugadorlibre.com/jugadores?lang=en',
-      'x-default': 'https://jugadorlibre.com/jugadores',
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = getServerLocale();
+  const alternates = buildLanguageAlternates('/jugadores', locale);
+  const title = pickLocalized(locale, {
+    es: 'Futbolistas Libres: Fichas Técnicas y Videos',
+    en: 'Free Agent Footballers: Profiles & Highlight Videos',
+  });
+  const description = pickLocalized(locale, {
+    es: 'Directorio oficial de futbolistas libres con pase en su poder, videos de jugadas, posición, estatura y pierna hábil para scouting directo de clubes.',
+    en: 'Official directory of free-agent football players with highlight videos, position, height, preferred foot, and direct club scouting access.',
+  });
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: alternates.canonical,
+      languages: alternates.languages,
     },
-  },
-  openGraph: {
-    title: 'Futbolistas Libres: Fichas Técnicas y Videos | Jugador Libre',
-    description:
-      'Directorio oficial de futbolistas libres con pase en su poder, videos de jugadas, posición, estatura y pierna hábil para scouting directo de clubes.',
-    url: 'https://jugadorlibre.com/jugadores',
-    siteName: 'Jugador Libre',
-    locale: 'es_AR',
-    type: 'website',
-  },
-};
+    openGraph: {
+      title: `${title} | Jugador Libre`,
+      description,
+      url: alternates.canonical,
+      siteName: 'Jugador Libre',
+      locale: getOgLocale(locale),
+      type: 'website',
+    },
+  };
+}
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
 

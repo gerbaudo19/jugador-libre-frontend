@@ -6,6 +6,11 @@ import { ARTICLES, getArticleBySlug } from '../../../data/articles';
 import { ARTICLES_EN_META } from '../../../data/articles-en-meta';
 import { ARTICLES_EN_CONTENT } from '../../../data/articles-en-content';
 import { ArticleDetailClient } from './ArticleDetailClient';
+import {
+  buildLanguageAlternates,
+  getOgLocale,
+  getServerLocale,
+} from '../../../i18n/seo';
 
 interface ArticlePageProps {
   params: {
@@ -23,13 +28,19 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   const article = getArticleBySlug(params.slug);
   if (!article) return {};
 
+  const locale = getServerLocale();
+  const enMeta = locale === 'en' ? ARTICLES_EN_META[article.slug] : undefined;
+  const rawTitle = (enMeta?.title || article.title).trim();
+  const rawDesc = (enMeta?.description || article.description).trim();
+
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://jugadorlibre.com';
-  const url = `${baseUrl}/articulos/${article.slug}`;
+  const alternates = buildLanguageAlternates(`/articulos/${article.slug}`, locale, baseUrl);
+  const url = alternates.canonical;
 
   // Truncate cleanly so title <= 58 chars total
   const suffix = ' | Jugador Libre';
   const maxBody = 58 - suffix.length; // 42 chars
-  let shortTitle = article.title.trim();
+  let shortTitle = rawTitle;
   if (shortTitle.length > maxBody) {
     shortTitle = shortTitle.slice(0, maxBody);
     const lastSpace = shortTitle.lastIndexOf(' ');
@@ -38,7 +49,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   const cleanTitle = `${shortTitle}${suffix}`;
 
   // Truncate cleanly so description <= 152 chars total
-  let cleanDesc = article.description.trim();
+  let cleanDesc = rawDesc;
   if (cleanDesc.length > 152) {
     cleanDesc = cleanDesc.slice(0, 149);
     const lastSpace = cleanDesc.lastIndexOf(' ');
@@ -54,29 +65,24 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       'fútbol',
       'futbolistas libres',
       'pruebas de fútbol',
+      'football trials',
+      'free agent soccer',
       'scouting deportivo',
-      'ficha técnica',
-      'convocatorias afa',
     ],
-    authors: [{ name: article.author, url: baseUrl }],
+    authors: [{ name: enMeta?.author || article.author, url: baseUrl }],
     alternates: {
-      canonical: url,
-      languages: {
-        'es-AR': url,
-        es: url,
-        en: `${url}?lang=en`,
-        'x-default': url,
-      },
+      canonical: alternates.canonical,
+      languages: alternates.languages,
     },
     openGraph: {
       type: 'article',
-      locale: 'es_AR',
+      locale: getOgLocale(locale),
       url,
       siteName: 'Jugador Libre',
       title: cleanTitle,
       description: cleanDesc,
       publishedTime: article.publishedAt,
-      authors: [article.author],
+      authors: [enMeta?.author || article.author],
       section: article.category,
       images: [
         {

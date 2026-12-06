@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ARTICLES } from '../data/articles';
+import { localizePathname, stripLocaleFromPathname } from '../i18n/types';
+import { buildLanguageAlternates } from '../i18n/seo';
+import { isAdAllowedOnPathname } from '../lib/adsense';
 
 describe('🔍 SEO & GOOGLE SEARCH CONSOLE REMEDIATION SUITE', () => {
   const frontendRoot = process.cwd();
@@ -102,5 +105,28 @@ describe('🔍 SEO & GOOGLE SEARCH CONSOLE REMEDIATION SUITE', () => {
     const jobPage = fs.readFileSync(path.join(appDir, 'empleos', '[id]', 'page.tsx'), 'utf8');
     assert.match(jobPage, /resolveCountryCode/);
     assert.match(jobPage, /job\.status === 'active'/);
+  });
+
+  it('Soporta rutas multi-idioma escalables (/en/...) con canonical auto-referenciado, hreflang y guardas de AdSlot', () => {
+    assert.deepEqual(stripLocaleFromPathname('/en'), { locale: 'en', pathname: '/' });
+    assert.deepEqual(stripLocaleFromPathname('/en/articulos/mi-nota'), {
+      locale: 'en',
+      pathname: '/articulos/mi-nota',
+    });
+    assert.deepEqual(stripLocaleFromPathname('/empleos'), { locale: 'es', pathname: '/empleos' });
+
+    assert.equal(localizePathname('/empleos', 'es'), '/empleos');
+    assert.equal(localizePathname('/empleos', 'en'), '/en/empleos');
+    assert.equal(localizePathname('/', 'en'), '/en');
+
+    const enAlt = buildLanguageAlternates('/articulos', 'en', 'https://jugadorlibre.com');
+    assert.equal(enAlt.canonical, 'https://jugadorlibre.com/en/articulos');
+    assert.equal(enAlt.languages.es, 'https://jugadorlibre.com/articulos');
+    assert.equal(enAlt.languages.en, 'https://jugadorlibre.com/en/articulos');
+    assert.equal(enAlt.languages['x-default'], 'https://jugadorlibre.com/articulos');
+
+    assert.equal(isAdAllowedOnPathname('/en/empleos'), true);
+    assert.equal(isAdAllowedOnPathname('/en/perfil/123'), false);
+    assert.equal(isAdAllowedOnPathname('/en/admin'), false);
   });
 });

@@ -3,58 +3,67 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { EmpleosExploradorClient } from './EmpleosExploradorClient';
 import { JobOffer } from '../../types/job';
+import {
+  buildLanguageAlternates,
+  getOgLocale,
+  getServerLocale,
+  pickLocalized,
+} from '../../i18n/seo';
 
-export const metadata: Metadata = {
-  title: {
-    absolute: 'Convocatorias y Pruebas de Fútbol | Jugador Libre',
-  },
-  description:
-    'Pruebas abiertas de jugadores de AFA, ofertas directas de clubes por posición y empleos para Staff Técnico (DT, PF, Kinesiología) en Argentina. Postulate gratis.',
-  alternates: {
-    canonical: 'https://jugadorlibre.com/empleos',
-    languages: {
-      'es-AR': 'https://jugadorlibre.com/empleos',
-      es: 'https://jugadorlibre.com/empleos',
-      en: 'https://jugadorlibre.com/empleos?lang=en',
-      'x-default': 'https://jugadorlibre.com/empleos',
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = getServerLocale();
+  const alternates = buildLanguageAlternates('/empleos', locale);
+  const title = pickLocalized(locale, {
+    es: 'Convocatorias y Pruebas de Fútbol | Jugador Libre',
+    en: 'Football Trials, Club Offers & Coaching Jobs | Jugador Libre',
+  });
+  const description = pickLocalized(locale, {
+    es: 'Pruebas abiertas de jugadores de fútbol, ofertas directas de clubes por posición y empleos para Staff Técnico (DT, PF, Kinesiología). Postulate gratis.',
+    en: 'Open football trials, direct club player openings by position, and coaching staff vacancies (Head Coach, Fitness, Analyst). Apply for free.',
+  });
+
+  return {
+    title: { absolute: title },
+    description,
+    alternates: {
+      canonical: alternates.canonical,
+      languages: alternates.languages,
     },
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+    robots: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-  openGraph: {
-    title: 'Convocatorias, Pruebas y Empleos de Fútbol | Jugador Libre',
-    description:
-      'Pruebas abiertas de jugadores de AFA, ofertas directas de clubes por posición y empleos para Staff Técnico (DT, PF, Kinesiología) en Argentina. Postulate gratis.',
-    url: 'https://jugadorlibre.com/empleos',
-    siteName: 'Jugador Libre',
-    locale: 'es_AR',
-    type: 'website',
-    images: [
-      {
-        url: 'https://jugadorlibre.com/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Convocatorias, Pruebas y Empleos de Fútbol | Jugador Libre',
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
       },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Convocatorias, Pruebas y Empleos de Fútbol | Jugador Libre',
-    description:
-      'Pruebas abiertas de jugadores de AFA, ofertas directas de clubes por posición y empleos para Staff Técnico en Argentina.',
-    images: ['https://jugadorlibre.com/og-image.png'],
-  },
-};
+    },
+    openGraph: {
+      title,
+      description,
+      url: alternates.canonical,
+      siteName: 'Jugador Libre',
+      locale: getOgLocale(locale),
+      type: 'website',
+      images: [
+        {
+          url: 'https://jugadorlibre.com/og-image.png',
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ['https://jugadorlibre.com/og-image.png'],
+    },
+  };
+}
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
 

@@ -87,15 +87,17 @@ export const ALLOWED_AD_ROUTE_PREFIXES = [
   '/ayuda',
 ] as const;
 
+import { stripLocaleFromPathname } from '../i18n/types';
+
 /**
  * Defensa en profundidad: verifica si un pathname permite renderizar anuncios.
- * Permite la Landing Page (`/`) en su bloque discreto inferior y rutas informativas/directorios,
- * bloqueando estrictamente fichas QR (`/perfil/*`, `/club/*`), formularios y paneles privados.
+ * Permite la Landing Page (`/`) en su bloque discreto inferior y rutas informativas/directorios
+ * (incluyendo prefijos multi-idioma como `/en/empleos`), bloqueando estrictamente fichas QR (`/perfil/*`, `/club/*`), formularios y paneles privados.
  */
 export function isAdAllowedOnPathname(pathname?: string | null): boolean {
   if (!pathname) return false;
 
-  const cleanPath = pathname.split('?')[0].split('#')[0] || '/';
+  const { pathname: cleanPath } = stripLocaleFromPathname(pathname);
   if (cleanPath === '/') return true;
 
   // Excluir `/empleos/nueva` (formulario de creación de convocatoria de club)

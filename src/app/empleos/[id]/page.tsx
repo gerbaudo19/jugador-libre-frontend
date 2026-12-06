@@ -5,6 +5,7 @@ import { JobOffer, resolveClientOfferType } from '../../../types/job';
 import { safeJsonLd } from '../../../lib/json-ld';
 import { JobDetailClientView } from './JobDetailClientView';
 import { JobDetailRelatedClient } from './JobDetailExtraClient';
+import { buildLanguageAlternates, getOgLocale, getServerLocale } from '../../../i18n/seo';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
 
@@ -211,7 +212,9 @@ export async function generateMetadata({
     cleanDesc += '...';
   }
 
-  const pageUrl = `${baseUrl}/empleos/${params.id}`;
+  const locale = getServerLocale();
+  const alternates = buildLanguageAlternates(`/empleos/${params.id}`, locale, baseUrl);
+  const pageUrl = alternates.canonical;
   const ogImage = job.flyerImageUrl || `${baseUrl}/og-image.png`;
 
   return {
@@ -231,13 +234,8 @@ export async function generateMetadata({
         : 'prueba de jugadores inferiores afa',
     ],
     alternates: {
-      canonical: pageUrl,
-      languages: {
-        'es-AR': pageUrl,
-        es: pageUrl,
-        en: `${pageUrl}?lang=en`,
-        'x-default': pageUrl,
-      },
+      canonical: alternates.canonical,
+      languages: alternates.languages,
     },
     robots: {
       index: job.status === 'active',
@@ -255,7 +253,7 @@ export async function generateMetadata({
       description: cleanDesc,
       url: pageUrl,
       siteName: 'Jugador Libre',
-      locale: 'es_AR',
+      locale: getOgLocale(locale),
       type: 'article',
       images: [
         {

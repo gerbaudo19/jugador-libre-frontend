@@ -2,30 +2,42 @@ import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { ProfesionalesClientView } from './ProfesionalesClientView';
+import {
+  buildLanguageAlternates,
+  getOgLocale,
+  getServerLocale,
+  pickLocalized,
+} from '../../i18n/seo';
 
-export const metadata: Metadata = {
-  title: 'Cuerpo Técnico y Profesionales del Fútbol',
-  description:
-    'Padrón de directores técnicos, preparadores físicos, entrenadores de arqueros, analistas de video, médicos y utileros disponibles para clubes.',
-  alternates: {
-    canonical: 'https://jugadorlibre.com/profesionales',
-    languages: {
-      'es-AR': 'https://jugadorlibre.com/profesionales',
-      es: 'https://jugadorlibre.com/profesionales',
-      en: 'https://jugadorlibre.com/profesionales?lang=en',
-      'x-default': 'https://jugadorlibre.com/profesionales',
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = getServerLocale();
+  const alternates = buildLanguageAlternates('/profesionales', locale);
+  const title = pickLocalized(locale, {
+    es: 'Cuerpo Técnico y Profesionales del Fútbol',
+    en: 'Football Coaching & Technical Staff Directory',
+  });
+  const description = pickLocalized(locale, {
+    es: 'Padrón de directores técnicos, preparadores físicos, entrenadores de arqueros, analistas de video, médicos y utileros disponibles para clubes.',
+    en: 'Directory of head coaches, fitness coaches, goalkeeping coaches, video analysts, sports physicians, and kit managers available for clubs.',
+  });
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: alternates.canonical,
+      languages: alternates.languages,
     },
-  },
-  openGraph: {
-    title: 'Cuerpo Técnico y Profesionales del Fútbol | Jugador Libre',
-    description:
-      'Padrón de directores técnicos, preparadores físicos, entrenadores de arqueros, analistas de video, médicos y utileros disponibles para clubes.',
-    url: 'https://jugadorlibre.com/profesionales',
-    siteName: 'Jugador Libre',
-    locale: 'es_AR',
-    type: 'website',
-  },
-};
+    openGraph: {
+      title: `${title} | Jugador Libre`,
+      description,
+      url: alternates.canonical,
+      siteName: 'Jugador Libre',
+      locale: getOgLocale(locale),
+      type: 'website',
+    },
+  };
+}
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
 

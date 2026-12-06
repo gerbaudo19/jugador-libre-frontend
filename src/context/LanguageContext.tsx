@@ -6,7 +6,9 @@ import {
   LOCALE_COOKIE,
   LOCALE_STORAGE_KEY,
   Locale,
+  localizePathname,
   normalizeLocale,
+  stripLocaleFromPathname,
 } from '../i18n/types';
 
 interface LanguageContextValue {
@@ -27,6 +29,15 @@ const LanguageContext = createContext<LanguageContextValue>({
 
 function readClientLocale(): Locale | null {
   if (typeof window === 'undefined') return null;
+
+  try {
+    const { locale: pathLocale } = stripLocaleFromPathname(window.location.pathname);
+    if (pathLocale !== DEFAULT_LOCALE) {
+      return pathLocale;
+    }
+  } catch {
+    // ignore pathname error
+  }
 
   try {
     const params = new URLSearchParams(window.location.search);
@@ -100,15 +111,18 @@ export function LanguageProvider({
     const normalized = normalizeLocale(next);
     setLocaleState(normalized);
     persistClientLocale(normalized);
+    if (typeof window !== 'undefined') {
+      const targetPath = localizePathname(window.location.pathname, normalized);
+      if (targetPath !== window.location.pathname) {
+        window.location.assign(`${targetPath}${window.location.search}`);
+      }
+    }
   }, []);
 
   const toggleLocale = useCallback(() => {
-    setLocaleState((prev) => {
-      const next: Locale = prev === 'es' ? 'en' : 'es';
-      persistClientLocale(next);
-      return next;
-    });
-  }, []);
+    const next: Locale = locale === 'es' ? 'en' : 'es';
+    setLocale(next);
+  }, [locale, setLocale]);
 
   const tx = useCallback(
     <T,>(es: T, en: T): T => {

@@ -1,5 +1,7 @@
 import { MetadataRoute } from 'next';
 import { ARTICLES } from '../data/articles';
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '../i18n/types';
+import { buildLanguageAlternates, buildLocalizedUrl } from '../i18n/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -97,83 +99,60 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://jugadorlibre.com';
   const now = new Date();
 
+  const expandLocalizedEntries = (
+    rawPath: string,
+    lastModified: Date,
+    changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'],
+    priority: number
+  ): MetadataRoute.Sitemap => {
+    const alternates = {
+      languages: buildLanguageAlternates(rawPath, DEFAULT_LOCALE, baseUrl).languages,
+    };
+    return SUPPORTED_LOCALES.map((loc) => ({
+      url: buildLocalizedUrl(rawPath, loc, baseUrl),
+      lastModified,
+      changeFrequency,
+      priority: loc === DEFAULT_LOCALE ? priority : Math.max(0.3, Number((priority - 0.05).toFixed(2))),
+      alternates,
+    }));
+  };
+
   const staticRoutes: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}`,
-      lastModified: STATIC_LAST_MODIFIED,
-      changeFrequency: 'daily',
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/empleos`,
-      lastModified: now,
-      changeFrequency: 'hourly',
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/jugadores`,
-      lastModified: now,
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/profesionales`,
-      lastModified: now,
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/articulos`,
-      lastModified: STATIC_LAST_MODIFIED,
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/ayuda`,
-      lastModified: STATIC_LAST_MODIFIED,
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/donar`,
-      lastModified: STATIC_LAST_MODIFIED,
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/terminos`,
-      lastModified: STATIC_LAST_MODIFIED,
-      changeFrequency: 'monthly',
-      priority: 0.4,
-    },
-    {
-      url: `${baseUrl}/privacidad`,
-      lastModified: STATIC_LAST_MODIFIED,
-      changeFrequency: 'monthly',
-      priority: 0.4,
-    },
+    ...expandLocalizedEntries('/', STATIC_LAST_MODIFIED, 'daily', 1.0),
+    ...expandLocalizedEntries('/empleos', now, 'hourly', 0.95),
+    ...expandLocalizedEntries('/jugadores', now, 'daily', 0.9),
+    ...expandLocalizedEntries('/profesionales', now, 'daily', 0.9),
+    ...expandLocalizedEntries('/articulos', STATIC_LAST_MODIFIED, 'daily', 0.9),
+    ...expandLocalizedEntries('/ayuda', STATIC_LAST_MODIFIED, 'monthly', 0.6),
+    ...expandLocalizedEntries('/donar', STATIC_LAST_MODIFIED, 'monthly', 0.5),
+    ...expandLocalizedEntries('/terminos', STATIC_LAST_MODIFIED, 'monthly', 0.4),
+    ...expandLocalizedEntries('/privacidad', STATIC_LAST_MODIFIED, 'monthly', 0.4),
   ];
 
   const articleRoutes: MetadataRoute.Sitemap = [...ARTICLES]
     .sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''))
-    .map((art) => ({
-      url: `${baseUrl}/articulos/${art.slug}`,
-      lastModified: art.publishedAt ? new Date(art.publishedAt) : STATIC_LAST_MODIFIED,
-      changeFrequency: 'weekly',
-      priority: 0.85,
-    }));
+    .flatMap((art) =>
+      expandLocalizedEntries(
+        `/articulos/${art.slug}`,
+        art.publishedAt ? new Date(art.publishedAt) : STATIC_LAST_MODIFIED,
+        'weekly',
+        0.85
+      )
+    );
 
   const [jobs, profiles] = await Promise.all([
     fetchActiveJobsForSitemap(),
     fetchPublicProfilesForSitemap(),
   ]);
 
-  const jobRoutes: MetadataRoute.Sitemap = jobs.map((job) => ({
-    url: `${baseUrl}/empleos/${job.id}`,
-    lastModified: job.updatedAt ? new Date(job.updatedAt) : job.createdAt ? new Date(job.createdAt) : STATIC_LAST_MODIFIED,
-    changeFrequency: 'daily',
-    priority: 0.85,
-  }));
+  const jobRoutes: MetadataRoute.Sitemap = jobs.flatMap((job) =>
+    expandLocalizedEntries(
+      `/empleos/${job.id}`,
+      job.updatedAt ? new Date(job.updatedAt) : job.createdAt ? new Date(job.createdAt) : STATIC_LAST_MODIFIED,
+      'daily',
+      0.85
+    )
+  );
 
   const clubLastModMap = new Map<string, Date>();
   for (const j of jobs) {
@@ -185,12 +164,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       clubLastModMap.set(clubId, candidate);
     }
   }
-  const clubRoutes: MetadataRoute.Sitemap = Array.from(clubLastModMap.entries()).map(([clubId, lastModified]) => ({
-    url: `${baseUrl}/club/${clubId}`,
-    lastModified,
-    changeFrequency: 'weekly',
-    priority: 0.75,
-  }));
+  const clubRoutes: MetadataRoute.Sitemap = Array.from(clubLastModMap.entries()).flatMap(
+    ([clubId, lastModified]) =>
+      expandLocalizedEntries(`/club/${clubId}`, lastModified, 'weekly', 0.75)
+  );
 
   const seenProfileIds = new Set<string>();
   const profileRoutes: MetadataRoute.Sitemap = [];
@@ -199,12 +176,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (!pid || seenProfileIds.has(pid)) continue;
     if (!p.primary_position && !p.bio_summary) continue;
     seenProfileIds.add(pid);
-    profileRoutes.push({
-      url: `${baseUrl}/perfil/${pid}`,
-      lastModified: p.updated_at ? new Date(p.updated_at) : p.created_at ? new Date(p.created_at) : STATIC_LAST_MODIFIED,
-      changeFrequency: 'weekly',
-      priority: 0.75,
-    });
+    const lastMod = p.updated_at ? new Date(p.updated_at) : p.created_at ? new Date(p.created_at) : STATIC_LAST_MODIFIED;
+    profileRoutes.push(...expandLocalizedEntries(`/perfil/${pid}`, lastMod, 'weekly', 0.75));
   }
 
   return [...staticRoutes, ...articleRoutes, ...jobRoutes, ...clubRoutes, ...profileRoutes];

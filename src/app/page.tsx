@@ -7,32 +7,42 @@ import { NarrativeManifesto } from '../components/landing/NarrativeManifesto';
 import { EditorialPitchGallery } from '../components/landing/EditorialPitchGallery';
 import { PlatformPillarsStory } from '../components/landing/PlatformPillarsStory';
 import { EditorialIndexAndFaq } from '../components/landing/EditorialIndexAndFaq';
+import {
+  buildLanguageAlternates,
+  getOgLocale,
+  getServerLocale,
+  pickLocalized,
+} from '../i18n/seo';
 
-export const metadata: Metadata = {
-  title: {
-    absolute: 'Jugador Libre | Futbolistas Libres, Pase Libre y Pruebas',
-  },
-  description:
-    'Fichas técnicas digitales con video para futbolistas libres y staff. Postulate gratis a pruebas oficiales y convocatorias de clubes de fútbol verificados.',
-  alternates: {
-    canonical: 'https://jugadorlibre.com',
-    languages: {
-      'es-AR': 'https://jugadorlibre.com',
-      es: 'https://jugadorlibre.com',
-      en: 'https://jugadorlibre.com/?lang=en',
-      'x-default': 'https://jugadorlibre.com',
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = getServerLocale();
+  const alternates = buildLanguageAlternates('/', locale);
+  const title = pickLocalized(locale, {
+    es: 'Jugador Libre | Futbolistas Libres, Pase Libre y Pruebas',
+    en: 'Jugador Libre | Free Agent Footballers, Trials & Scouting',
+  });
+  const description = pickLocalized(locale, {
+    es: 'Fichas técnicas digitales con video para futbolistas libres y staff. Postulate gratis a pruebas oficiales y convocatorias de clubes de fútbol verificados.',
+    en: 'Digital football profiles with highlight videos for free-agent players and coaching staff. Apply for free to official club trials and verified scouting openings.',
+  });
+
+  return {
+    title: { absolute: title },
+    description,
+    alternates: {
+      canonical: alternates.canonical,
+      languages: alternates.languages,
     },
-  },
-  openGraph: {
-    title: 'Jugador Libre | Futbolistas Libres, Pase Libre y Pruebas',
-    description:
-      'Fichas técnicas digitales con video para futbolistas libres y staff. Postulate gratis a pruebas oficiales y convocatorias de clubes de fútbol verificados.',
-    url: 'https://jugadorlibre.com',
-    siteName: 'Jugador Libre',
-    locale: 'es_AR',
-    type: 'website',
-  },
-};
+    openGraph: {
+      title,
+      description,
+      url: alternates.canonical,
+      siteName: 'Jugador Libre',
+      locale: getOgLocale(locale),
+      type: 'website',
+    },
+  };
+}
 
 const FAQ_JSON_LD = {
   '@context': 'https://schema.org',
