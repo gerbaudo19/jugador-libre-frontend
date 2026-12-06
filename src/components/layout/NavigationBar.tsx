@@ -192,8 +192,8 @@ export function NavigationBar() {
           <Link href="/articulos" className={linkItemClass('/articulos')}>
             {tx('Editorial', 'Editorial')}
           </Link>
-          <Link href="/donar" className={linkItemClass('/donar')}>
-            {tx('Apoyar', 'Support')}
+          <Link href="/publicitar" className={linkItemClass('/publicitar')}>
+            {tx('Publicitar', 'Advertise')}
           </Link>
         </nav>
 
@@ -675,11 +675,11 @@ export function NavigationBar() {
                 <ChevronRight className="w-4 h-4 opacity-50" />
               </Link>
               <Link
-                href="/donar"
+                href="/publicitar"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex items-center justify-between py-3 text-lg font-medium text-[#22C55E]"
               >
-                <span>{tx('Apoyar el proyecto', 'Support the Project')}</span>
+                <span>{tx('Publicitar mi marca', 'Advertise with us')}</span>
                 <ChevronRight className="w-4 h-4" />
               </Link>
             </div>

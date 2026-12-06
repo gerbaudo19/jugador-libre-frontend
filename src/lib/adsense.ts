@@ -74,6 +74,7 @@ export const FORBIDDEN_AD_ROUTE_PREFIXES = [
   '/recuperar-contrasena',
   '/restablecer-contrasena',
   '/donar',
+  '/publicitar',
 ] as const;
 
 /**

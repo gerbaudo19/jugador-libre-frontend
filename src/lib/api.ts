@@ -7,7 +7,7 @@ function getApiBaseUrl(): string {
   return process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
 }
 
-const API_BASE_URL = getApiBaseUrl();
+export const API_BASE_URL = getApiBaseUrl();
 
 // DT-04: Almacenamiento seguro en memoria RAM + Cookie HttpOnly (sin exponer JWT en localStorage a XSS)
 let inMemoryToken: string | null = null;
@@ -739,6 +739,182 @@ export const alertApi = {
   async getMatches(id: string): Promise<ApiResponse<any[]>> {
     return request<any[]>(`/alerts/${id}/matches`, {
       method: 'GET',
+    });
+  },
+};
+
+export type AdPlacementTier = 'banner_premium' | 'feed_native';
+export type AdPlanDurationId = '30d' | '90d' | '180d' | '365d';
+
+export interface DirectAdCampaignItem {
+  id: string;
+  accessCode: string;
+  advertiserEmail: string;
+  advertiserName: string;
+  placementTier: AdPlacementTier;
+  planId: AdPlanDurationId;
+  durationDays: 30 | 90 | 180 | 365;
+  amountArs: number;
+  paymentStatus: 'pending' | 'approved' | 'rejected' | 'refunded' | 'manual';
+  adTitle: string | null;
+  adDescription: string | null;
+  adCtaLabel: string | null;
+  adTargetUrl: string | null;
+  adImageDesktopUrl: string | null;
+  adImageMobileUrl: string | null;
+  status: 'pending_payment' | 'awaiting_creative' | 'pending_approval' | 'active' | 'paused' | 'rejected' | 'expired';
+  moderationNote: string | null;
+  startsAt: string | null;
+  expiresAt: string | null;
+  impressionsCount: number;
+  clicksCount: number;
+  createdAt: string;
+}
+
+export interface PublicServeAdItem {
+  id: string;
+  advertiserName: string;
+  placementTier: AdPlacementTier;
+  adTitle: string | null;
+  adDescription: string | null;
+  adCtaLabel: string;
+  adTargetUrl: string | null;
+  adImageDesktopUrl: string | null;
+  adImageMobileUrl: string | null;
+}
+
+export const adsApi = {
+  async getPlans(): Promise<
+    ApiResponse<{
+      isCheckoutEnabled: boolean;
+      plans: Array<{
+        planId: AdPlanDurationId;
+        durationDays: 30 | 90 | 180 | 365;
+        label: string;
+        discountBadge?: string;
+        pricesArs: Record<AdPlacementTier, number>;
+      }>;
+      imageSpecs: Record<
+        'banner_desktop' | 'banner_mobile' | 'feed_native',
+        { allowedSizes: Array<{ width: number; height: number }>; label: string }
+      >;
+      placements: Record<
+        AdPlacementTier,
+        {
+          id: AdPlacementTier;
+          title: string;
+          description: string;
+          maxSlots: number;
+          occupiedSlots: number;
+          availableSlots: number;
+          nextAvailableAt: string | null;
+        }
+      >;
+      audienceStats: {
+        totalPlayers: number;
+        totalClubsAndScouts: number;
+        activeOpportunities: number;
+        totalProfileViews: number;
+      };
+    }>
+  > {
+    return request('/ads/plans', { method: 'GET' });
+  },
+
+  async createCheckout(payload: {
+    advertiserEmail: string;
+    advertiserName: string;
+    placementTier: AdPlacementTier;
+    planId: AdPlanDurationId;
+  }): Promise<
+    ApiResponse<{
+      campaignId: string;
+      accessCode: string;
+      amountArs: number;
+      init_point: string;
+      sandbox_init_point?: string;
+    }>
+  > {
+    return request('/ads/checkout', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  async verifyPayment(params: {
+    code: string;
+    email?: string;
+    paymentId?: string;
+  }): Promise<ApiResponse<DirectAdCampaignItem>> {
+    const qs = new URLSearchParams({ code: params.code });
+    if (params.email) qs.set('email', params.email);
+    if (params.paymentId) qs.set('payment_id', params.paymentId);
+    return request(`/ads/verify-payment?${qs.toString()}`, { method: 'GET' });
+  },
+
+  async getPortal(
+    code: string,
+    email: string
+  ): Promise<
+    ApiResponse<{
+      campaign: DirectAdCampaignItem;
+      imageSpecs: Record<
+        'banner_desktop' | 'banner_mobile' | 'feed_native',
+        { allowedSizes: Array<{ width: number; height: number }>; label: string }
+      >;
+    }>
+  > {
+    const qs = new URLSearchParams({ code, email });
+    return request(`/ads/portal?${qs.toString()}`, { method: 'GET' });
+  },
+
+  async uploadCreative(formData: FormData): Promise<ApiResponse<DirectAdCampaignItem>> {
+    const res = await fetch(`${API_BASE_URL}/ads/portal/creative`, {
+      method: 'POST',
+      body: formData,
+    });
+    const json = await res.json();
+    if (!res.ok) {
+      throw new Error(json?.message || 'Error al guardar el anuncio');
+    }
+    return json;
+  },
+
+  async getActiveServe(): Promise<
+    ApiResponse<{
+      banner_premium: PublicServeAdItem[];
+      feed_native: PublicServeAdItem[];
+    }>
+  > {
+    return request('/ads/serve', { method: 'GET' });
+  },
+
+  async adminList(): Promise<
+    ApiResponse<{ campaigns: DirectAdCampaignItem[]; totalRevenueArs: number }>
+  > {
+    return request('/ads/admin/list', { method: 'GET' });
+  },
+
+  async adminModerate(
+    id: string,
+    action: 'approve' | 'reject' | 'pause' | 'resume',
+    note?: string
+  ): Promise<ApiResponse<DirectAdCampaignItem>> {
+    return request(`/ads/admin/${id}/moderate`, {
+      method: 'PATCH',
+      body: JSON.stringify({ action, note }),
+    });
+  },
+
+  async adminCreateManual(payload: {
+    advertiserEmail: string;
+    advertiserName: string;
+    placementTier: AdPlacementTier;
+    planId: AdPlanDurationId;
+  }): Promise<ApiResponse<DirectAdCampaignItem>> {
+    return request('/ads/admin/manual', {
+      method: 'POST',
+      body: JSON.stringify(payload),
     });
   },
 };

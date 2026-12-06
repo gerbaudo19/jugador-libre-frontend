@@ -467,6 +467,33 @@ export default function AdminDashboardPage() {
                 <ArrowRight className="w-4 h-4 text-[#6D7671] group-hover:text-[#22C55E] transition-colors" />
               </div>
             </Link>
+
+            <Link
+              href="/admin/publicidad"
+              className="group block p-6 bg-[#121715] border border-[#22C55E]/30 hover:border-[#22C55E] hover:bg-[#161D1A] rounded-none transition-colors text-left"
+            >
+              <div className="flex items-baseline justify-between mb-3">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-[#22C55E]">
+                  {tx('06 · Monetización', '06 · Direct Ads')}
+                </span>
+                <span className="font-mono text-xs font-bold text-[#ECEAE4]">
+                  Mercado Pago
+                </span>
+              </div>
+              <h3 className="jl-display text-base font-bold text-[#ECEAE4] tracking-[-0.02em] group-hover:text-[#22C55E] transition-colors">
+                {tx('Publicidad Directa & Sponsors', 'Direct Ads & Sponsors')}
+              </h3>
+              <p className="text-xs text-[#A0A8A3] mt-2 leading-relaxed">
+                {tx(
+                  'Aprobá o rechazá banners pagos (728x90 / 320x100 / 300x250), revisá recaudación y creá campañas manuales.',
+                  'Approve or reject paid banners, inspect revenue, and create manual sponsor campaigns.'
+                )}
+              </p>
+              <div className="mt-5 pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-semibold text-[#22C55E]">
+                <span>{tx('Moderar anuncios', 'Moderate ads')}</span>
+                <ArrowRight className="w-4 h-4 text-[#22C55E] transition-colors" />
+              </div>
+            </Link>
           </div>
         </div>
 

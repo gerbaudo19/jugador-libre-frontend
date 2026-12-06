@@ -73,10 +73,10 @@ export function FooterSection() {
               {tx('Ayuda', 'Help')}
             </Link>
             <Link
-              href="/donar"
+              href="/publicitar"
               className="text-[#22C55E] hover:text-[#ECEAE4] font-semibold transition-colors"
             >
-              {tx('Apoyar proyecto', 'Support Project')}
+              {tx('Publicitar', 'Advertise')}
             </Link>
           </nav>
 
