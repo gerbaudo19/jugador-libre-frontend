@@ -30,6 +30,7 @@ import {
   X,
   CheckCircle,
   Smartphone,
+  ExternalLink,
 } from 'lucide-react';
 
 interface DigitalCvCardProps {
@@ -314,6 +315,46 @@ export const DigitalCvCard: React.FC<DigitalCvCardProps> = ({
             {sanitizeIsoDatesInText(player.bio_summary, locale)}
           </div>
         )}
+
+        {(() => {
+          const links = [
+            { label: 'Instagram', url: player.instagram_url || (player as any).instagramUrl },
+            { label: 'TikTok', url: player.tiktok_url || (player as any).tiktokUrl },
+            { label: 'YouTube', url: player.youtube_url || (player as any).youtubeUrl },
+            { label: 'X', url: player.x_url || (player as any).xUrl },
+            {
+              label: tx('Perfil estadístico', 'Stats profile'),
+              url: player.stats_profile_url || (player as any).statsProfileUrl,
+            },
+          ].filter((item): item is { label: string; url: string } =>
+            Boolean(item.url && item.url.startsWith('https://'))
+          );
+
+          if (links.length === 0) return null;
+
+          return (
+            <div
+              data-testid="player-social-links"
+              className="mt-5 p-4 rounded-none bg-[#0E1311] border border-white/[0.09] flex flex-wrap items-center gap-2.5"
+            >
+              <span className="text-xs font-mono uppercase tracking-[0.1em] text-[#8A948E] mr-1">
+                {tx('Enlaces:', 'Links:')}
+              </span>
+              {links.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-[#121715] hover:bg-[#161D1A] border border-white/[0.14] hover:border-[#22C55E]/50 text-xs font-semibold text-[#ECEAE4] transition-colors"
+                >
+                  <span>{item.label}</span>
+                  <ExternalLink className="w-3 h-3 text-[#22C55E]" />
+                </a>
+              ))}
+            </div>
+          );
+        })()}
 
         {/* US-7.1 & US-7.2: Contacto Rápido vía WhatsApp y Privacidad de Datos (CA 7.1.2 & CA 7.2.1) */}
         <div className="mt-6 pt-6 border-t border-white/[0.09] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">

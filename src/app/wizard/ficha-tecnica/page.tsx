@@ -70,6 +70,11 @@ function FichaTecnicaWizardContent() {
   const [consentDirectWhatsapp, setConsentDirectWhatsapp] = useState(true);
   const [phoneWhatsapp, setPhoneWhatsapp] = useState('');
   const [bioSummary, setBioSummary] = useState('');
+  const [instagramUrl, setInstagramUrl] = useState('');
+  const [tiktokUrl, setTiktokUrl] = useState('');
+  const [youtubeUrl, setYoutubeUrl] = useState('');
+  const [xUrl, setXUrl] = useState('');
+  const [statsProfileUrl, setStatsProfileUrl] = useState('');
 
   // Formulario Trayectoria (US-2.2)
   const [expClubName, setExpClubName] = useState('');
@@ -133,6 +138,11 @@ function FichaTecnicaWizardContent() {
         setConsentDirectWhatsapp(p.consent_direct_whatsapp ?? true);
         setPhoneWhatsapp(p.phone_whatsapp || '');
         setBioSummary(p.bio_summary || '');
+        setInstagramUrl(p.instagram_url || (p as any).instagramUrl || '');
+        setTiktokUrl(p.tiktok_url || (p as any).tiktokUrl || '');
+        setYoutubeUrl(p.youtube_url || (p as any).youtubeUrl || '');
+        setXUrl(p.x_url || (p as any).xUrl || '');
+        setStatsProfileUrl(p.stats_profile_url || (p as any).statsProfileUrl || '');
       } else if (user) {
         setFirstName(user.first_name || '');
         setLastName(user.last_name || '');
@@ -233,6 +243,11 @@ function FichaTecnicaWizardContent() {
         consentDirectWhatsapp,
         phoneWhatsapp: phoneWhatsapp || undefined,
         bioSummary: bioSummary || undefined,
+        instagramUrl: instagramUrl.trim() || null,
+        tiktokUrl: tiktokUrl.trim() || null,
+        youtubeUrl: youtubeUrl.trim() || null,
+        xUrl: xUrl.trim() || null,
+        statsProfileUrl: statsProfileUrl.trim() || null,
       } as any);
 
       if (res.data) {
@@ -960,6 +975,96 @@ function FichaTecnicaWizardContent() {
                   'For your privacy and safety, do not include medical records, lab results, or sensitive clinical diagnoses in this public summary.'
                 )}
               </p>
+            </div>
+
+            {/* DT-25: Redes Sociales y Perfiles Deportivos Externos */}
+            <div className="pt-4 border-t border-white/[0.08] space-y-4">
+              <div>
+                <h3 className="text-sm font-bold text-[#ECEAE4]">
+                  {tx('Redes sociales y perfiles deportivos (Opcional)', 'Social & scouting profiles (Optional)')}
+                </h3>
+                <p className="text-xs text-[#A0A8A3] mt-0.5">
+                  {tx(
+                    'Ingresa enlaces seguros con https://. En menores de 18 años, tus redes personales (Instagram, TikTok, X) solo serán visibles para clubes autenticados.',
+                    'Enter secure https:// links. For players under 18, personal social networks (Instagram, TikTok, X) are only visible to authenticated clubs.'
+                  )}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-medium text-[#A0A8A3] mb-1.5">
+                    Instagram
+                  </label>
+                  <input
+                    type="url"
+                    placeholder="https://www.instagram.com/tu_usuario"
+                    value={instagramUrl}
+                    onChange={(e) => setInstagramUrl(e.target.value)}
+                    data-testid="input-instagram-url"
+                    className="form-control w-full rounded-none bg-[#0E1311] border-white/[0.12] text-[#ECEAE4]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-[#A0A8A3] mb-1.5">
+                    TikTok
+                  </label>
+                  <input
+                    type="url"
+                    placeholder="https://www.tiktok.com/@tu_usuario"
+                    value={tiktokUrl}
+                    onChange={(e) => setTiktokUrl(e.target.value)}
+                    data-testid="input-tiktok-url"
+                    className="form-control w-full rounded-none bg-[#0E1311] border-white/[0.12] text-[#ECEAE4]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-[#A0A8A3] mb-1.5">
+                    YouTube
+                  </label>
+                  <input
+                    type="url"
+                    placeholder="https://www.youtube.com/@tu_canal"
+                    value={youtubeUrl}
+                    onChange={(e) => setYoutubeUrl(e.target.value)}
+                    data-testid="input-youtube-url"
+                    className="form-control w-full rounded-none bg-[#0E1311] border-white/[0.12] text-[#ECEAE4]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-[#A0A8A3] mb-1.5">
+                    X (Twitter)
+                  </label>
+                  <input
+                    type="url"
+                    placeholder="https://x.com/tu_usuario"
+                    value={xUrl}
+                    onChange={(e) => setXUrl(e.target.value)}
+                    data-testid="input-x-url"
+                    className="form-control w-full rounded-none bg-[#0E1311] border-white/[0.12] text-[#ECEAE4]"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-medium text-[#A0A8A3] mb-1.5">
+                    {tx(
+                      'Perfil estadístico (Transfermarkt / Soccerway / BeSoccer)',
+                      'Stats profile (Transfermarkt / Soccerway / BeSoccer)'
+                    )}
+                  </label>
+                  <input
+                    type="url"
+                    placeholder="https://www.transfermarkt.com.ar/..."
+                    value={statsProfileUrl}
+                    onChange={(e) => setStatsProfileUrl(e.target.value)}
+                    data-testid="input-stats-profile-url"
+                    className="form-control w-full rounded-none bg-[#0E1311] border-white/[0.12] text-[#ECEAE4]"
+                  />
+                </div>
+              </div>
             </div>
 
             <button

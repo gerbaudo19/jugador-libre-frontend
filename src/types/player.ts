@@ -53,6 +53,16 @@ export interface PlayerProfile {
   linkedinUrl?: string | null;
   websiteUrl?: string | null;
   portfolioUrl?: string | null;
+  instagram_url?: string | null;
+  tiktok_url?: string | null;
+  youtube_url?: string | null;
+  x_url?: string | null;
+  stats_profile_url?: string | null;
+  instagramUrl?: string | null;
+  tiktokUrl?: string | null;
+  youtubeUrl?: string | null;
+  xUrl?: string | null;
+  statsProfileUrl?: string | null;
   is_active_search: boolean;
   consent_directory_visibility?: boolean;
   consent_club_notifications?: boolean;
@@ -126,6 +136,11 @@ export interface DirectoryPlayerItem {
   linkedin_url?: string | null;
   website_url?: string | null;
   portfolio_url?: string | null;
+  instagram_url?: string | null;
+  tiktok_url?: string | null;
+  youtube_url?: string | null;
+  x_url?: string | null;
+  stats_profile_url?: string | null;
   avatar_url?: string | null;
   featured_video?: VideoLink | null;
   experiences_count: number;
