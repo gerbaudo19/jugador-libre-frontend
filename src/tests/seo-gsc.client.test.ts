@@ -2,6 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { ARTICLES } from '../data/articles';
 
 describe('🔍 SEO & GOOGLE SEARCH CONSOLE REMEDIATION SUITE', () => {
   const frontendRoot = process.cwd();
@@ -88,5 +89,18 @@ describe('🔍 SEO & GOOGLE SEARCH CONSOLE REMEDIATION SUITE', () => {
       assert.doesNotMatch(src, /futbollibre\.arg/, `Referencia antigua detectada en ${file}`);
       assert.match(src, /jugadorlibre\.arg/, `Falta jugadorlibre.arg en ${file}`);
     }
+  });
+
+  it('Garantiza meta descriptions completas sin cortes "..." en artículos, sitemap determinista y país dinámico en JobPosting', () => {
+    const truncated = ARTICLES.filter((a) => a.description.endsWith('...'));
+    assert.equal(truncated.length, 0, 'Ningún artículo debe tener description truncada con "..."');
+
+    const sitemapSrc = fs.readFileSync(path.join(appDir, 'sitemap.ts'), 'utf8');
+    assert.match(sitemapSrc, /STATIC_LAST_MODIFIED/);
+    assert.match(sitemapSrc, /primary_position/);
+
+    const jobPage = fs.readFileSync(path.join(appDir, 'empleos', '[id]', 'page.tsx'), 'utf8');
+    assert.match(jobPage, /resolveCountryCode/);
+    assert.match(jobPage, /job\.status === 'active'/);
   });
 });

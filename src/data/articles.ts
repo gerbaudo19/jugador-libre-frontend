@@ -125,8 +125,8 @@ export const ARTICLES: Article[] = [
   },
   {
     "slug": "como-prepararse-para-una-prueba-de-futbol-afa",
-    "title": "Cómo prepararse para una prueba de fútbol en un club de AFA: Guía completa 2026",
-    "description": "Las pruebas de fútbol en clubes de la Asociación del Fútbol Argentino (AFA) y en las principales ligas del interior representan una de las mayores ilusiones par...",
+    "title": "Cómo Prepararse para una Prueba de Fútbol AFA [Guía 2026]",
+    "description": "Guía práctica para superar pruebas de fútbol en clubes de AFA y ligas del interior: preparación previa, documentación, qué hacer los primeros 10 minutos y errores a evitar.",
     "category": "Pruebas y Captación",
     "readTime": "5 min",
     "publishedAt": "2026-10-24",
@@ -136,7 +136,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "que-miran-los-captadores-scouts-en-pruebas",
     "title": "Qué miran los captadores y scouts en una prueba de fútbol: 5 secretos que nadie te dice",
-    "description": "Muchos futbolistas asumen que los captadores de talentos buscan únicamente al jugador más habilidoso con la pelota. Sin embargo, en el fútbol formativo y compet...",
+    "description": "Descubre los 5 criterios reales que evalúan captadores y scouts en una prueba de fútbol: escaneo visual, toma de decisiones, juego sin pelota, biotipo y carácter.",
     "category": "Pruebas y Captación",
     "readTime": "4 min",
     "publishedAt": "2026-10-24",
@@ -146,7 +146,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "pruebas-futbol-buenos-aires-interior-calendario",
     "title": "Pruebas de fútbol en Buenos Aires y el Interior: Dónde enterarte antes de que cierren los cupos",
-    "description": "El mayor obstáculo para miles de futbolistas con condiciones en Argentina y países limítrofes no es la falta de talento, sino la falta de información centraliza...",
+    "description": "Cómo enterarte a tiempo de las pruebas de fútbol abiertas en Buenos Aires, Rosario, Córdoba y todo el interior sin depender de cadenas ni grupos informales.",
     "category": "Pruebas y Captación",
     "readTime": "4 min",
     "publishedAt": "2026-10-24",
@@ -156,7 +156,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "diferencias-prueba-masiva-vs-selectivo-cerrado",
     "title": "Diferencias entre una prueba masiva y un selectivo cerrado: Cómo encarar cada una",
-    "description": "Cuando un club anuncia una oportunidad de captación, la dinámica puede variar drásticamente según el formato elegido por la coordinación deportiva. No es lo mis...",
+    "description": "Diferencias clave entre una prueba abierta masiva y un selectivo cerrado de club: cupos, tiempos de evaluación, documentación requerida y cómo prepararte para cada formato.",
     "category": "Pruebas y Captación",
     "readTime": "4 min",
     "publishedAt": "2026-10-24",
@@ -166,7 +166,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "como-detectar-pruebas-falsas-estafas",
     "title": "Cómo detectar pruebas de fútbol falsas o estafas en redes sociales",
-    "description": "El sueño de llegar a jugar en un club profesional es el anhelo de millones de jóvenes y familias en toda América Latina. Lamentablemente, esa misma ilusión es u...",
+    "description": "Aprende a detectar pruebas de fútbol falsas y estafas: señales de alerta, cobros indebidos prohibidos por clubes oficiales y cómo verificar convocatorias legítimas.",
     "category": "Pruebas y Captación",
     "readTime": "4 min",
     "publishedAt": "2026-10-24",
@@ -176,7 +176,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "como-armar-cv-futbolista-profesional",
     "title": "Cómo armar el CV de un futbolista profesional: Datos que no pueden faltar",
-    "description": "En el fútbol contemporáneo, la profesionalización comienza fuera del campo de juego. Cuando un director técnico, coordinador de inferiores o representante depor...",
+    "description": "Cómo armar tu CV de futbolista profesional paso a paso: biometría, posición, pierna hábil, historial de clubes y ficha técnica digital lista para compartir con scouts.",
     "category": "CV y Ficha Técnica",
     "readTime": "5 min",
     "publishedAt": "2026-10-24",
@@ -186,7 +186,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "como-editar-video-highlights-jugadas",
     "title": "El error del video de 20 minutos: Cómo editar tus jugadas destacadas (highlights) para captadores",
-    "description": "Uno de los errores más frecuentes que cometen los futbolistas a la hora de presentarse ante un club o agente es enviar un enlace con un partido completo de 90 m...",
+    "description": "Cómo editar tu video de highlights de fútbol para captadores y clubes: duración ideal, qué jugadas poner en los primeros 30 segundos y errores que debes evitar.",
     "category": "CV y Ficha Técnica",
     "readTime": "4 min",
     "publishedAt": "2026-10-24",
@@ -196,7 +196,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "credencial-deportiva-codigo-qr-futbol",
     "title": "La Credencial Deportiva con Código QR: El reemplazo moderno de las fotocopias arrugadas",
-    "description": "Cualquiera que haya asistido a una prueba de fútbol en un predio deportivo conoce la escena: decenas de chicos haciendo fila con una fotocopia de DNI doblada en...",
+    "description": "Lleva tu ficha técnica y videos en una credencial deportiva con código QR en el celular para que los captadores escaneen tu perfil al instante en pruebas presenciales.",
     "category": "CV y Ficha Técnica",
     "readTime": "3 min",
     "publishedAt": "2026-10-24",
@@ -206,7 +206,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "posicion-principal-vs-secundaria-polifuncional",
     "title": "Posición principal vs. Posición secundaria: Por qué ser polifuncional duplica tus chances de fichar",
-    "description": "En las divisiones inferiores y en el fútbol de ascenso, armar un plantel competitivo con presupuestos acotados es uno de los mayores desafíos de cualquier cuerp...",
+    "description": "Cómo definir tu posición principal y secundaria en tu perfil deportivo para destacar tu polifuncionalidad táctica y aparecer en más búsquedas de clubes.",
     "category": "CV y Ficha Técnica",
     "readTime": "4 min",
     "publishedAt": "2026-10-24",
@@ -216,7 +216,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "quede-libre-de-inferiores-como-conseguir-club",
     "title": "Quedé libre de inferiores: 5 pasos para no rendirte y encontrar club rápido",
-    "description": "Recibir la noticia de que el club no contará con tus servicios para la próxima temporada es uno de los momentos más duros y desestabilizantes para cualquier fut...",
+    "description": "Qué hacer si quedaste libre de inferiores: plan de acción de 30 días, preparación física, armado de ficha con video y dónde buscar pruebas activas de clubes.",
     "category": "Pase Libre y Mercado",
     "readTime": "4 min",
     "publishedAt": "2026-10-24",
@@ -226,7 +226,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "pase-libre-documentos-libertad-de-accion",
     "title": "Qué es el \"Pase Libre\" y qué documentos tenés que exigir al salir de un club",
-    "description": "En el mundo del fútbol formativo y amateur, los aspectos reglamentarios y administrativos suelen ser un terreno desconocido para la mayoría de los futbolistas y...",
+    "description": "Guía sobre el pase libre y la libertad de acción en el fútbol formativo y regional: qué documentos pedir, plazos federativos y cómo evitar trabas administrativas.",
     "category": "Pase Libre y Mercado",
     "readTime": "5 min",
     "publishedAt": "2026-10-24",
@@ -236,7 +236,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "de-liga-regional-a-torneo-federal",
     "title": "De la Liga Regional al Torneo Federal: El camino del futbolista del interior",
-    "description": "El fútbol del interior de la República Argentina es una de las canteras más prolíficas y apasionantes del continente. Desde las ligas cordobesas, santafesinas,...",
+    "description": "Cómo dar el salto desde una liga regional al Torneo Federal o categorías de ascenso: visibilidad digital, videos actualizados y requisitos de clubes.",
     "category": "Pase Libre y Mercado",
     "readTime": "4 min",
     "publishedAt": "2026-10-24",
@@ -246,7 +246,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "futbol-en-el-exterior-pasaporte-comunitario",
     "title": "Fútbol en el exterior: Qué necesitas para jugar en ligas de Europa, México o Estados Unidos",
-    "description": "Jugar en el fútbol del exterior es el gran sueño de miles de futbolistas latinoamericanos. La posibilidad de percibir ingresos en moneda fuerte, experimentar nu...",
+    "description": "Requisitos para jugar al fútbol en el exterior (España, Italia, Europa): pasaporte comunitario, visa deportiva, perfil en inglés y cómo postularte a clubes.",
     "category": "Pase Libre y Mercado",
     "readTime": "5 min",
     "publishedAt": "2026-10-24",
@@ -256,7 +256,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "guia-padres-acompanar-hijo-pruebas-futbol",
     "title": "Guía para padres: Cómo acompañar a un hijo en las pruebas de fútbol sin sumarle presión",
-    "description": "El acompañamiento de la familia es el pilar más importante en la vida de cualquier chico que sueña con ser futbolista. Detrás de cada jugador que asiste a una p...",
+    "description": "Guía para padres y familias: cómo acompañar a tu hijo en pruebas de fútbol sin presiones, cuidar su bienestar y verificar la seriedad de cada convocatoria.",
     "category": "Familias y Formativo",
     "readTime": "4 min",
     "publishedAt": "2026-10-24",
@@ -266,7 +266,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "salto-baby-futbol-cancha-11-pre-novena",
     "title": "El salto del Baby Fútbol a la Cancha de 11: Cómo adaptarse a la Pre-Novena",
-    "description": "Para cualquier chico de entre 11 y 13 años en Argentina y Sudamérica, la transición del Baby Fútbol o Fútbol Infantil de salón (FADI, FAFI, ligas de barrio) a l...",
+    "description": "Cómo preparar la transición del baby fútbol o futsal a cancha de 11 y pre-novena: adaptación táctica, espacios, resistencia física y acompañamiento formativo.",
     "category": "Familias y Formativo",
     "readTime": "4 min",
     "publishedAt": "2026-10-24",
@@ -276,7 +276,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "consentimiento-parental-seguridad-datos-menores",
     "title": "Consentimiento Parental y Protección de Datos: Por qué es fundamental la seguridad en menores",
-    "description": "En la era digital, la exposición pública de los jóvenes talentos deportivos en plataformas web y redes sociales presenta enormes oportunidades de visibilidad, p...",
+    "description": "Cómo protegemos los datos de futbolistas menores de 16 y 18 años en Jugador Libre: consentimiento parental verificable, privacidad de contacto y control familiar.",
     "category": "Familias y Formativo",
     "readTime": "4 min",
     "publishedAt": "2026-10-24",
@@ -286,7 +286,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "entrenamiento-fuerza-velocidad-sin-club",
     "title": "Entrenamiento de fuerza y velocidad para futbolistas: Qué hacer cuando no tenés club",
-    "description": "El periodo en el que un futbolista se encuentra en condición de jugador libre es el momento de mayor exigencia para su disciplina personal. Sin un cuerpo técnic...",
+    "description": "Plan práctico para entrenar fuerza, velocidad y resistencia mientras estás como jugador libre sin club y llegar en óptimas condiciones a tu próxima prueba.",
     "category": "Físico y Nutrición",
     "readTime": "5 min",
     "publishedAt": "2026-10-24",
@@ -296,7 +296,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "nutricion-hidratacion-antes-prueba-futbol",
     "title": "Nutrición e hidratación previa a una prueba de fútbol: Qué comer antes de competir",
-    "description": "El rendimiento de un futbolista dentro de una cancha depende de tres factores indivisibles: la técnica, la preparación física y el combustible biológico que le...",
+    "description": "Qué comer e hidratarte 48 horas antes y el día de una prueba de fútbol para rendir al máximo sin fatiga ni molestias digestivas.",
     "category": "Físico y Nutrición",
     "readTime": "4 min",
     "publishedAt": "2026-10-24",
@@ -306,7 +306,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "fuerza-mental-psicologia-nervios-pruebas",
     "title": "La fuerza mental en el fútbol: Cómo superar el miedo al error y los nervios del debut",
-    "description": "En una prueba de captación de fútbol, el 90% de los futbolistas presentes tienen condiciones técnicas y físicas muy similares. Sin embargo, apenas un puñado log...",
+    "description": "Herramientas de psicología deportiva para controlar los nervios en una prueba de fútbol, mantener la confianza tras un error y mostrar personalidad en cancha.",
     "category": "Físico y Nutrición",
     "readTime": "4 min",
     "publishedAt": "2026-10-24",
@@ -316,7 +316,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "como-organizar-prueba-masiva-club-sin-colapsar",
     "title": "Cómo organizar una prueba de captación masiva sin colapsar las redes del club",
-    "description": "Para cualquier club de fútbol, escuela de formación o filial deportiva, organizar una jornada de captación de talentos es una oportunidad de oro para incorporar...",
+    "description": "Manual para clubes y coordinadores: cómo organizar una prueba masiva de jugadores con inscripción digital previa, filtros por categoría y cero filas.",
     "category": "Clubes y Ojeadores",
     "readTime": "5 min",
     "publishedAt": "2026-10-24",
@@ -326,7 +326,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "scouting-digital-talentos-interior",
     "title": "Scouting Digital: Cómo descubrir talentos del interior sin gastar presupuesto en viajes",
-    "description": "En el fútbol profesional y de ascenso, los presupuestos destinados al departamento de captación suelen ser limitados. Enviar a un equipo de tres o cuatro ojeado...",
+    "description": "Cómo los clubes implementan scouting digital para detectar futbolistas del interior sin gastar de más en viajes: filtros biométricos y videoanálisis previo.",
     "category": "Clubes y Ojeadores",
     "readTime": "4 min",
     "publishedAt": "2026-10-24",
@@ -336,7 +336,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "embudo-candidatos-ats-deportivo-clubes",
     "title": "El Embudo de Candidatos (ATS Deportivo): De 100 postulantes a los 11 elegidos",
-    "description": "En el mundo corporativo y de recursos humanos, un ATS (Applicant Tracking System) es el software estándar utilizado por las empresas para gestionar cientos de c...",
+    "description": "Cómo gestionar cientos de postulaciones de futbolistas en tu club con un embudo ATS deportivo: preselección, citación a prueba y contacto directo por WhatsApp.",
     "category": "Clubes y Ojeadores",
     "readTime": "4 min",
     "publishedAt": "2026-10-24",
@@ -346,7 +346,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "historias-superacion-potrero-a-primera",
     "title": "De jugar en un potrero a firmar contrato: Las historias de los futbolistas que nunca bajaron los brazos",
-    "description": "En los pasillos de los clubes de fútbol es común escuchar la frase: \"Si a los 16 años no estás en AFA, ya es tarde\". Este mito ha empujado a miles de chicos con...",
+    "description": "Por qué el talento del potrero y las ligas del interior sigue nutriendo al fútbol profesional y cómo la visibilidad digital acorta distancias con los clubes.",
     "category": "Inspiración y Tendencias",
     "readTime": "5 min",
     "publishedAt": "2026-10-24",
@@ -356,7 +356,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "tecnologia-futbol-amateur-formativo",
     "title": "El rol de la tecnología en el fútbol amateur y formativo en 2026",
-    "description": "Durante décadas, el fútbol infantil, juvenil y amateur funcionó como una estructura opaca, fragmentada y analógica. Las carreras de miles de futbolistas dependí...",
+    "description": "Cómo la tecnología y las fichas digitales gratuitas están profesionalizando el fútbol formativo y amateur, conectando jugadores libres con clubes reales.",
     "category": "Inspiración y Tendencias",
     "readTime": "4 min",
     "publishedAt": "2026-10-24",
@@ -366,7 +366,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "futbol-femenino-convocatorias-profesionalizacion",
     "title": "Fútbol Femenino en crecimiento: Convocatorias, visorías y profesionalización de las jugadoras",
-    "description": "El fútbol femenino atraviesa una etapa de crecimiento histórico y expansión sin precedentes en toda América Latina y el mundo. La creación de divisiones formati...",
+    "description": "Convocatorias de fútbol femenino en Argentina y Latinoamérica: cómo armar tu ficha técnica, visibilizar tus videos y postularte gratis a pruebas de clubes.",
     "category": "Inspiración y Tendencias",
     "readTime": "5 min",
     "publishedAt": "2026-10-24",
@@ -375,8 +375,8 @@ export const ARTICLES: Article[] = [
   },
   {
     "slug": "cuerpo-tecnico-futbol-como-armar-staff-profesional-o-postularte",
-    "title": "Cuerpo Técnico en el Fútbol: Cómo conformar un staff profesional o sumarte al proyecto de un club",
-    "description": "Guía integral para conformar un cuerpo técnico moderno en el fútbol: roles indispensables, distribución de funciones entre DT, AC, PF y analista, y cómo postular tu staff a clubes y academias.",
+    "title": "Cuerpo Técnico en Fútbol: Roles, Staff y Cómo Conseguir Club",
+    "description": "Guía para conformar un cuerpo técnico moderno (DT, AC, PF, analista) o postular tu perfil de staff a clubes y academias deportivas en Jugador Libre.",
     "category": "Staff y Cuerpo Técnico",
     "readTime": "7 min",
     "publishedAt": "2026-10-29",
@@ -525,8 +525,8 @@ export const ARTICLES: Article[] = [
   },
   {
     "slug": "utilero-de-futbol-profesional-organizacion-de-vestuario-y-materiales",
-    "title": "Utilero de Fútbol Profesional: Organización del vestuario, materiales de entrenamiento y logística de viaje",
-    "description": "El corazón invisible de cualquier equipo de fútbol: cómo trabaja un utilero profesional, preparación de indumentaria por dorsal, cuidado del calzado según el clima y bolsa de trabajo de utilería.",
+    "title": "Cómo ser Utilero de Fútbol: Requisitos, Tareas y Clubes",
+    "description": "Descubre cómo ser utilero de un equipo de fútbol profesional: funciones diarias en vestuario, preparación de botines, requisitos y oportunidades en clubes.",
     "category": "Staff y Cuerpo Técnico",
     "readTime": "7 min",
     "publishedAt": "2026-10-29",

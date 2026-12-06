@@ -18,9 +18,13 @@ interface SitemapJobItem {
 interface SitemapDirectoryProfile {
   id: string;
   user_id?: string;
+  primary_position?: string;
+  bio_summary?: string;
   updated_at?: string;
   created_at?: string;
 }
+
+const STATIC_LAST_MODIFIED = new Date('2026-12-06T00:00:00.000Z');
 
 async function fetchActiveJobsForSitemap(): Promise<SitemapJobItem[]> {
   const candidateUrls = [
@@ -96,7 +100,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}`,
-      lastModified: now,
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'daily',
       priority: 1.0,
     },
@@ -120,42 +124,44 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/articulos`,
-      lastModified: now,
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'daily',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/ayuda`,
-      lastModified: now,
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${baseUrl}/donar`,
-      lastModified: now,
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'monthly',
       priority: 0.5,
     },
     {
       url: `${baseUrl}/terminos`,
-      lastModified: now,
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'monthly',
       priority: 0.4,
     },
     {
       url: `${baseUrl}/privacidad`,
-      lastModified: now,
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'monthly',
       priority: 0.4,
     },
   ];
 
-  const articleRoutes: MetadataRoute.Sitemap = ARTICLES.map((art) => ({
-    url: `${baseUrl}/articulos/${art.slug}`,
-    lastModified: art.publishedAt ? new Date(art.publishedAt) : now,
-    changeFrequency: 'weekly',
-    priority: 0.85,
-  }));
+  const articleRoutes: MetadataRoute.Sitemap = [...ARTICLES]
+    .sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''))
+    .map((art) => ({
+      url: `${baseUrl}/articulos/${art.slug}`,
+      lastModified: art.publishedAt ? new Date(art.publishedAt) : STATIC_LAST_MODIFIED,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    }));
 
   const [jobs, profiles] = await Promise.all([
     fetchActiveJobsForSitemap(),
@@ -164,21 +170,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const jobRoutes: MetadataRoute.Sitemap = jobs.map((job) => ({
     url: `${baseUrl}/empleos/${job.id}`,
-    lastModified: job.updatedAt ? new Date(job.updatedAt) : job.createdAt ? new Date(job.createdAt) : now,
+    lastModified: job.updatedAt ? new Date(job.updatedAt) : job.createdAt ? new Date(job.createdAt) : STATIC_LAST_MODIFIED,
     changeFrequency: 'daily',
     priority: 0.85,
   }));
 
-  const uniqueClubIds = Array.from(
-    new Set(
-      jobs
-        .map((j) => j.scout?.userId || j.scout?.id || j.scoutId)
-        .filter((id): id is string => Boolean(id))
-    )
-  );
-  const clubRoutes: MetadataRoute.Sitemap = uniqueClubIds.map((clubId) => ({
+  const clubLastModMap = new Map<string, Date>();
+  for (const j of jobs) {
+    const clubId = j.scout?.userId || j.scout?.id || j.scoutId;
+    if (!clubId) continue;
+    const candidate = j.updatedAt ? new Date(j.updatedAt) : j.createdAt ? new Date(j.createdAt) : STATIC_LAST_MODIFIED;
+    const prev = clubLastModMap.get(clubId);
+    if (!prev || candidate > prev) {
+      clubLastModMap.set(clubId, candidate);
+    }
+  }
+  const clubRoutes: MetadataRoute.Sitemap = Array.from(clubLastModMap.entries()).map(([clubId, lastModified]) => ({
     url: `${baseUrl}/club/${clubId}`,
-    lastModified: now,
+    lastModified,
     changeFrequency: 'weekly',
     priority: 0.75,
   }));
@@ -188,10 +197,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const p of profiles) {
     const pid = p.user_id || p.id;
     if (!pid || seenProfileIds.has(pid)) continue;
+    if (!p.primary_position && !p.bio_summary) continue;
     seenProfileIds.add(pid);
     profileRoutes.push({
       url: `${baseUrl}/perfil/${pid}`,
-      lastModified: p.updated_at ? new Date(p.updated_at) : p.created_at ? new Date(p.created_at) : now,
+      lastModified: p.updated_at ? new Date(p.updated_at) : p.created_at ? new Date(p.created_at) : STATIC_LAST_MODIFIED,
       changeFrequency: 'weekly',
       priority: 0.75,
     });

@@ -111,6 +111,24 @@ function resolvePostalCodeAR(city?: string | null, state?: string | null): strin
   return 'C1000';
 }
 
+function resolveCountryCode(country?: string | null): string {
+  const c = (country || '').toLowerCase();
+  if (c.includes('españ') || c.includes('spain')) return 'ES';
+  if (c.includes('méx') || c.includes('mex')) return 'MX';
+  if (c.includes('uruguay')) return 'UY';
+  if (c.includes('chile')) return 'CL';
+  if (c.includes('colombia')) return 'CO';
+  if (c.includes('paraguay')) return 'PY';
+  if (c.includes('perú') || c.includes('peru')) return 'PE';
+  if (c.includes('ecuador')) return 'EC';
+  if (c.includes('bolivia')) return 'BO';
+  if (c.includes('brasil') || c.includes('brazil')) return 'BR';
+  if (c.includes('estados unidos') || c.includes('usa') || c.includes('united states')) return 'US';
+  if (c.includes('italia') || c.includes('italy')) return 'IT';
+  if (c.includes('portugal')) return 'PT';
+  return 'AR';
+}
+
 function buildBaseSalarySchema(compensationType?: string, offerType?: string) {
   const value =
     compensationType === 'sueldo' || offerType === 'staff'
@@ -315,7 +333,7 @@ export default async function JobDetailPage({
         addressLocality: job.locationCity || 'Buenos Aires',
         addressRegion: job.locationState || job.locationCity || 'Buenos Aires',
         postalCode: resolvePostalCodeAR(job.locationCity, job.locationState),
-        addressCountry: 'AR',
+        addressCountry: resolveCountryCode(job.locationCountry),
       },
     },
     baseSalary: buildBaseSalarySchema(job.compensationType, offerType),
@@ -354,10 +372,12 @@ export default async function JobDetailPage({
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(jobPostingJsonLd) }}
-      />
+      {job.status === 'active' && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(jobPostingJsonLd) }}
+        />
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
