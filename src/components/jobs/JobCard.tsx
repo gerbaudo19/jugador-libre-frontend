@@ -11,6 +11,7 @@ import {
 } from '../../types/job';
 import { sanitizeIsoDatesInText } from '@/utils/date';
 import { useLanguage } from '@/context/LanguageContext';
+import { AvatarImage } from '../common/AvatarImage';
 import {
   translatePosition,
   translateCompensation,
@@ -54,21 +55,8 @@ interface JobCardProps {
   showActions?: boolean;
 }
 
-function ClubAvatarImage({ src, alt, initial }: { src?: string | null; alt: string; initial: string }) {
-  const [hasError, setHasError] = React.useState(false);
-
-  if (!src || hasError) {
-    return <span>{initial}</span>;
-  }
-
-  return (
-    <img
-      src={src}
-      alt={alt}
-      className="w-full h-full object-cover"
-      onError={() => setHasError(true)}
-    />
-  );
+function ClubAvatarImage({ src, alt }: { src?: string | null; alt: string; initial?: string }) {
+  return <AvatarImage src={src} alt={alt} variant="club" />;
 }
 
 export function JobCard({ job, onShare, showActions = true }: JobCardProps) {

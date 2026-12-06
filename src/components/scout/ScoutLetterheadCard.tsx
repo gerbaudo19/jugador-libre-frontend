@@ -87,6 +87,7 @@ export function ScoutLetterheadCard({
             <AvatarImage
               src={profile.avatar_url}
               alt={profile.organizationName}
+              variant="club"
               fallback={
                 <span className="jl-display font-display text-3xl sm:text-4xl font-bold text-[#ECEAE4]">
                   {initial}
@@ -111,6 +112,7 @@ export function ScoutLetterheadCard({
             <AvatarImage
               src={profile.avatar_url}
               alt={profile.organizationName}
+              variant="club"
               fallback={
                 <span className="jl-display font-display text-3xl sm:text-4xl font-bold text-[#ECEAE4]">
                   {initial}
