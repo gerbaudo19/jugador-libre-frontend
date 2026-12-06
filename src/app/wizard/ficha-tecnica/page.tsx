@@ -1051,13 +1051,13 @@ function FichaTecnicaWizardContent() {
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-medium text-[#A0A8A3] mb-1.5">
                     {tx(
-                      'Perfil estadístico (Transfermarkt / Soccerway / BeSoccer)',
-                      'Stats profile (Transfermarkt / Soccerway / BeSoccer)'
+                      'Perfil estadístico o web externa (Transfermarkt, LinkedIn, Soccerway, etc.)',
+                      'Stats or external profile (Transfermarkt, LinkedIn, Soccerway, etc.)'
                     )}
                   </label>
                   <input
                     type="url"
-                    placeholder="https://www.transfermarkt.com.ar/..."
+                    placeholder="https://www.transfermarkt.com.ar/... o https://www.linkedin.com/in/..."
                     value={statsProfileUrl}
                     onChange={(e) => setStatsProfileUrl(e.target.value)}
                     data-testid="input-stats-profile-url"

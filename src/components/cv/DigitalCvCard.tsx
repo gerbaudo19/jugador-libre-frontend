@@ -323,7 +323,7 @@ export const DigitalCvCard: React.FC<DigitalCvCardProps> = ({
             { label: 'YouTube', url: player.youtube_url || (player as any).youtubeUrl },
             { label: 'X', url: player.x_url || (player as any).xUrl },
             {
-              label: tx('Perfil estadístico', 'Stats profile'),
+              label: tx('Perfil / Web externa', 'Stats / External link'),
               url: player.stats_profile_url || (player as any).statsProfileUrl,
             },
           ].filter((item): item is { label: string; url: string } =>
