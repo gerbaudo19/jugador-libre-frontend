@@ -692,7 +692,7 @@ function NuevaConvocatoriaForm() {
         )}
 
         {/* Asistente de Importación desde Instagram / Flyer (solo soporte/admin) */}
-        {!editId && user?.role === 'admin' && (
+        {!editId && (user?.role === 'admin' || (user?.email || '').toLowerCase().endsWith('@jugadorlibre.com')) && (
           <div className="bg-[#121715] border border-white/[0.12] rounded-none p-5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
