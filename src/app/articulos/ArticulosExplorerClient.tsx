@@ -8,7 +8,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { translateArticleCategory } from '@/i18n/football-taxonomy';
 import { formatDateShortAR } from '@/utils/date';
 import { AdSlot } from '@/components/ads/AdSlot';
-import { Search, Clock, ArrowUpRight, BookOpen } from 'lucide-react';
+import { Search, Clock, ArrowUpRight, BookOpen, Filter } from 'lucide-react';
 
 interface ArticulosExplorerClientProps {
   initialArticles: Article[];
@@ -18,6 +18,7 @@ export function ArticulosExplorerClient({ initialArticles }: ArticulosExplorerCl
   const { locale, tx } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
   const [searchQuery, setSearchQuery] = useState('');
+  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
 
   const filteredArticles = useMemo(() => {
     return initialArticles.filter((art) => {
@@ -99,8 +100,32 @@ export function ArticulosExplorerClient({ initialArticles }: ArticulosExplorerCl
             />
           </div>
 
+          {/* Botón expandir/ocultar categorías */}
+          <div className="flex items-center justify-between">
+            <button
+              type="button"
+              onClick={() => setIsFiltersOpen(!isFiltersOpen)}
+              data-testid="btn-toggle-filters"
+              className="flex items-center justify-between w-full h-10 px-3.5 rounded-none border border-white/[0.14] bg-[#121715] hover:bg-[#161D1A] text-[#ECEAE4] text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <div className="flex items-center gap-2">
+                <Filter className="w-4 h-4 text-[#A0A8A3]" />
+                <span>
+                  {isFiltersOpen
+                    ? tx('Ocultar filtros por categoría', 'Hide category filters')
+                    : tx('Filtrar por categoría', 'Filter by category')}
+                </span>
+              </div>
+              {selectedCategory !== 'Todos' && (
+                <span className="px-2 py-0.5 rounded-none text-xs font-medium bg-[#161D1A] text-[#22C55E] border border-[#22C55E]/30">
+                  {translateArticleCategory(selectedCategory, locale)}
+                </span>
+              )}
+            </button>
+          </div>
+
           {/* Categorías Editoriales */}
-          <div className="flex flex-wrap items-center gap-2 pt-1">
+          <div className={`${isFiltersOpen ? 'flex' : 'hidden'} flex-wrap items-center gap-2 pt-1`}>
             {CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat;
               return (

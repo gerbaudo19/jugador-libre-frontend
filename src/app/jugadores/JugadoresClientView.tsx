@@ -307,12 +307,13 @@ export function JugadoresClientView() {
             />
           </div>
 
-          {/* Botón expandir filtros en móvil */}
-          <div className="flex sm:hidden items-center justify-between">
+          {/* Botón expandir/ocultar filtros */}
+          <div className="flex items-center justify-between">
             <button
               type="button"
               onClick={() => setIsMobileFiltersOpen(!isMobileFiltersOpen)}
-              className="flex items-center justify-between w-full h-10 px-3.5 rounded-none border border-white/[0.14] bg-[#0E1311] hover:bg-[#161D1A] text-[#ECEAE4] text-xs font-semibold transition-colors"
+              data-testid="btn-toggle-filters"
+              className="flex items-center justify-between w-full h-10 px-3.5 rounded-none border border-white/[0.14] bg-[#0E1311] hover:bg-[#161D1A] text-[#ECEAE4] text-xs font-semibold transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-2">
                 <Filter className="w-4 h-4 text-[#A0A8A3]" />
@@ -330,7 +331,7 @@ export function JugadoresClientView() {
             </button>
           </div>
 
-          <div className={`${isMobileFiltersOpen ? 'grid' : 'hidden sm:grid'} grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4`}>
+          <div className={`${isMobileFiltersOpen ? 'grid' : 'hidden'} grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4`}>
             {/* 1. Posición */}
             <div>
               <label className="block text-xs font-medium text-[#A0A8A3] mb-1.5">
@@ -489,7 +490,7 @@ export function JugadoresClientView() {
           </div>
 
           {/* DT-19: Filtros rápidos por elegibilidad, video, categoría y ordenamiento */}
-          <div className={`pt-3.5 border-t border-white/[0.08] ${isMobileFiltersOpen ? 'flex' : 'hidden sm:flex'} flex-wrap items-center justify-between gap-3`}>
+          <div className={`pt-3.5 border-t border-white/[0.08] ${isMobileFiltersOpen ? 'flex' : 'hidden'} flex-wrap items-center justify-between gap-3`}>
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"

@@ -331,12 +331,13 @@ export function ProfesionalesClientView() {
             />
           </div>
 
-          {/* Botón expandir filtros en móvil */}
-          <div className="flex sm:hidden items-center justify-between">
+          {/* Botón expandir/ocultar filtros */}
+          <div className="flex items-center justify-between">
             <button
               type="button"
               onClick={() => setIsMobileFiltersOpen(!isMobileFiltersOpen)}
-              className="flex items-center justify-between w-full h-10 px-3.5 rounded-none border border-white/[0.14] bg-[#0E1311] hover:bg-[#161D1A] text-[#ECEAE4] text-xs font-semibold transition-colors"
+              data-testid="btn-toggle-filters"
+              className="flex items-center justify-between w-full h-10 px-3.5 rounded-none border border-white/[0.14] bg-[#0E1311] hover:bg-[#161D1A] text-[#ECEAE4] text-xs font-semibold transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-2">
                 <Filter className="w-4 h-4 text-[#A0A8A3]" />
@@ -354,7 +355,7 @@ export function ProfesionalesClientView() {
             </button>
           </div>
 
-          <div className={`${isMobileFiltersOpen ? 'grid' : 'hidden sm:grid'} grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4`}>
+          <div className={`${isMobileFiltersOpen ? 'grid' : 'hidden'} grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4`}>
             {/* Especialidad / Puesto */}
             <div>
               <label className="block text-xs font-medium text-[#A0A8A3] mb-1.5">
@@ -433,7 +434,7 @@ export function ProfesionalesClientView() {
           </div>
 
           {/* Filtro Geográfico */}
-          <div className={`pt-3.5 border-t border-white/[0.08] ${isMobileFiltersOpen ? 'block' : 'hidden sm:block'}`}>
+          <div className={`pt-3.5 border-t border-white/[0.08] ${isMobileFiltersOpen ? 'block' : 'hidden'}`}>
             <GeoLocationFilter
               country={country}
               state={geoState}
@@ -473,10 +474,10 @@ export function ProfesionalesClientView() {
         </div>
 
         {/* Banner superior */}
-        {!loading && staffList.length > 0 && <AdSlot format="horizontal" />}
+        {staffList.length > 0 && <AdSlot format="horizontal" />}
 
         {/* Resultados */}
-        {loading ? (
+        {loading && staffList.length === 0 ? (
           <div className="w-full py-16 flex flex-col items-center justify-center text-center border border-white/[0.08] bg-[#121715]">
             <div className="w-9 h-9 border-2 border-white/[0.14] border-t-[#22C55E] rounded-full animate-spin mb-3" />
             <p className="text-sm font-semibold text-[#ECEAE4]">
@@ -518,7 +519,7 @@ export function ProfesionalesClientView() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {staffList.map((staff) => {
+            {staffList.map((staff, index) => {
               const deptConfig = translateStaffDepartment(
                 getStaffDepartmentConfig(staff.staff_department),
                 locale
@@ -531,8 +532,8 @@ export function ProfesionalesClientView() {
                 .filter(Boolean);
 
               return (
+                <React.Fragment key={staff.id}>
                 <div
-                  key={staff.id}
                   className="bg-[#121715] hover:bg-[#161D1A] border border-white/[0.09] hover:border-white/[0.22] rounded-none overflow-hidden transition-colors flex flex-col justify-between group"
                 >
                   <div className="p-6 space-y-4">
@@ -701,6 +702,13 @@ export function ProfesionalesClientView() {
                     </Link>
                   </div>
                 </div>
+                {(index + 1) % 6 === 0 && index < staffList.length - 1 && (
+                  <AdSlot
+                    format="in-feed"
+                    className="col-span-1 md:col-span-2 lg:col-span-3"
+                  />
+                )}
+                </React.Fragment>
               );
             })}
           </div>
@@ -759,7 +767,7 @@ export function ProfesionalesClientView() {
           </div>
         )}
 
-        {!loading && staffList.length > 0 && <AdSlot format="horizontal" />}
+        {staffList.length > 0 && <AdSlot format="horizontal" />}
       </div>
     </div>
   );
