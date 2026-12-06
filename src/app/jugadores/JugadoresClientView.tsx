@@ -598,10 +598,10 @@ export function JugadoresClientView() {
         </div>
 
         {/* Banner superior */}
-        {!loading && players.length > 0 && <AdSlot format="horizontal" />}
+        {players.length > 0 && <AdSlot format="horizontal" />}
 
         {/* Listado de Resultados */}
-        {loading ? (
+        {loading && players.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 border border-white/[0.08] bg-[#121715]">
             <div className="w-9 h-9 border-2 border-white/[0.14] border-t-[#22C55E] rounded-full animate-spin mb-3" />
             <p className="text-xs sm:text-[13px] text-[#A0A8A3]">
@@ -874,7 +874,7 @@ export function JugadoresClientView() {
           </div>
         )}
 
-        {!loading && players.length > 0 && <AdSlot format="horizontal" />}
+        {players.length > 0 && <AdSlot format="horizontal" />}
       </div>
     </div>
   );

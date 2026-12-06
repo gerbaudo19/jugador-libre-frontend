@@ -812,10 +812,10 @@ export function EmpleosExploradorClient({
         </div>
 
         {/* Banner superior */}
-        {!loading && jobs.length > 0 && <AdSlot format="horizontal" />}
+        {jobs.length > 0 && <AdSlot format="horizontal" />}
 
         {/* Jobs Feed */}
-        {loading ? (
+        {loading && jobs.length === 0 ? (
           <div className="py-16 text-center border border-white/[0.08] bg-[#121715]">
             <div className="w-9 h-9 border-2 border-white/[0.14] border-t-[#22C55E] rounded-full animate-spin mx-auto mb-3" />
             <p className="text-xs sm:text-[13px] text-[#A0A8A3]">
@@ -922,7 +922,7 @@ export function EmpleosExploradorClient({
           </div>
         )}
 
-        {!loading && jobs.length > 0 && <AdSlot format="horizontal" />}
+        {jobs.length > 0 && <AdSlot format="horizontal" />}
       </div>
 
       {selectedJobForShare && (

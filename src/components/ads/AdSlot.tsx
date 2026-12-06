@@ -68,7 +68,7 @@ function resolveAdsterraUnit(
   return null;
 }
 
-function AdsterraIframe({
+const AdsterraIframe = React.memo(function AdsterraIframe({
   adKey,
   width,
   height,
@@ -104,7 +104,7 @@ function AdsterraIframe({
       }}
     />
   );
-}
+});
 
 /**
  * Bloque publicitario nativo y discreto para Jugador Libre (Google AdSense + fallback Adsterra).
