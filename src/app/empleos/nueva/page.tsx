@@ -138,6 +138,72 @@ function NuevaConvocatoriaForm() {
   const [applicationUrl, setApplicationUrl] = useState('');
   const [flyerImageUrl, setFlyerImageUrl] = useState('');
 
+  // Extractor Inteligente de Flyer + Descripción (Instagram -> Convocatoria)
+  const [isExtractorOpen, setIsExtractorOpen] = useState(false);
+  const [extractFile, setExtractFile] = useState<File | null>(null);
+  const [extractCaption, setExtractCaption] = useState('');
+  const [extractSourceUrl, setExtractSourceUrl] = useState('');
+  const [extracting, setExtracting] = useState(false);
+  const [extractSuccessMsg, setExtractSuccessMsg] = useState<string | null>(null);
+
+  const handleExtractFromInstagram = async () => {
+    setErrorMessage(null);
+    setExtractSuccessMsg(null);
+    if (!extractFile && !extractCaption.trim()) {
+      setErrorMessage(
+        tx(
+          'Adjunta la imagen del flyer o pega la descripción de Instagram para extraer los datos.',
+          'Attach a flyer image or paste the Instagram caption to extract trial details.'
+        )
+      );
+      return;
+    }
+
+    setExtracting(true);
+    try {
+      const res = await jobApi.extractFromFlyer({
+        file: extractFile,
+        caption: extractCaption,
+        sourceUrl: extractSourceUrl.trim() || undefined,
+      });
+      if (res.data?.extracted) {
+        const d = res.data.extracted;
+        setOfferType(d.offerType);
+        setTitle(d.title || '');
+        setPositionSought(d.positionSought || 'Todas las posiciones (Prueba abierta)');
+        setMinAge(d.minAge || 15);
+        setMaxAge(d.maxAge || 23);
+        setPreferredFoot(d.preferredFoot || 'Cualquiera');
+        setCompensationType(d.compensationType || 'amateur');
+        setLocationCity(d.locationCity || '');
+        setLocationState(d.locationState || '');
+        setLocationCountry(d.locationCountry || 'Argentina');
+        setLocationAddress(d.locationAddress || '');
+        if (d.deadline) setDeadline(d.deadline);
+        setDescription(d.description || '');
+        if (d.contactPhone) setContactWhatsapp(d.contactPhone);
+        if (d.contactEmail) setContactEmail(d.contactEmail);
+        if (d.applicationUrl) setApplicationUrl(d.applicationUrl);
+        if (res.data.flyerUrl) setFlyerImageUrl(res.data.flyerUrl);
+        setExtractSuccessMsg(
+          d.extractionMode === 'gemini-vision'
+            ? tx(
+                '¡Datos leídos del flyer y descripción con IA! Revisa los campos abajo y publica.',
+                'Data extracted from flyer & caption with AI! Review the fields below and publish.'
+              )
+            : tx(
+                '¡Datos extraídos desde la descripción! Revisa los campos abajo y publica.',
+                'Data extracted from the caption! Review the fields below and publish.'
+              )
+        );
+      }
+    } catch (err: any) {
+      setErrorMessage(err?.message || tx('No se pudieron extraer los datos.', 'Failed to extract trial data.'));
+    } finally {
+      setExtracting(false);
+    }
+  };
+
   useEffect(() => {
     async function loadInitialData() {
       try {
@@ -543,6 +609,110 @@ function NuevaConvocatoriaForm() {
           <div className="p-4 rounded-none border border-rose-400/40 bg-[#121715] text-rose-400 flex items-center gap-3">
             <AlertCircle className="w-4 h-4 flex-shrink-0" />
             <p className="text-sm font-medium">{errorMessage}</p>
+          </div>
+        )}
+
+        {/* Asistente de Importación desde Instagram / Flyer */}
+        {!editId && (
+          <div className="bg-[#121715] border border-white/[0.12] rounded-none p-5 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <Sparkles className="w-4 h-4 text-[#22C55E] shrink-0" />
+                <div>
+                  <h2 className="text-sm font-bold text-[#ECEAE4]">
+                    {tx(
+                      'Importar desde Instagram o Flyer (Autocompletar)',
+                      'Import from Instagram or Flyer (Auto-fill)'
+                    )}
+                  </h2>
+                  <p className="text-xs text-[#A0A8A3]">
+                    {tx(
+                      'Sube la captura/foto del flyer y pega la descripción para armar la convocatoria automáticamente.',
+                      'Upload the flyer image and paste the caption to auto-fill the listing.'
+                    )}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsExtractorOpen((v) => !v)}
+                className="px-4 py-2 rounded-none border border-[#22C55E]/40 bg-[#0E1311] hover:bg-[#161D1A] text-[#22C55E] text-xs font-bold transition-colors shrink-0 cursor-pointer"
+              >
+                {isExtractorOpen
+                  ? tx('Cerrar importador', 'Close importer')
+                  : tx('Cargar desde foto / texto', 'Import from photo / text')}
+              </button>
+            </div>
+
+            {isExtractorOpen && (
+              <div className="pt-4 border-t border-white/[0.08] space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-medium text-[#A0A8A3] mb-1.5">
+                      {tx('Imagen del flyer (JPEG, PNG, WebP)', 'Flyer image (JPEG, PNG, WebP)')}
+                    </label>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      onChange={(e) => setExtractFile(e.target.files?.[0] || null)}
+                      className="block w-full text-xs text-[#A0A8A3] file:mr-3 file:py-2 file:px-3 file:rounded-none file:border-0 file:text-xs file:font-semibold file:bg-[#22C55E] file:text-[#0A0D0C] hover:file:bg-[#ECEAE4] bg-[#0E1311] border border-white/[0.12] p-1.5 cursor-pointer"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-[#A0A8A3] mb-1.5">
+                      {tx('Enlace del post (opcional)', 'Post URL (optional)')}
+                    </label>
+                    <input
+                      type="url"
+                      value={extractSourceUrl}
+                      onChange={(e) => setExtractSourceUrl(e.target.value)}
+                      placeholder="https://www.instagram.com/p/..."
+                      className="form-control w-full rounded-none bg-[#0E1311] border-white/[0.12] text-[#ECEAE4] text-xs"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-[#A0A8A3] mb-1.5">
+                    {tx('Descripción / texto del post de Instagram', 'Instagram caption / post description')}
+                  </label>
+                  <textarea
+                    rows={4}
+                    value={extractCaption}
+                    onChange={(e) => setExtractCaption(e.target.value)}
+                    placeholder={tx(
+                      'Pega aquí el texto completo de la publicación (categorías, predio, horarios, requisitos, WhatsApp)...',
+                      'Paste the full post caption here (age groups, venue, schedule, requirements, WhatsApp)...'
+                    )}
+                    className="form-control w-full rounded-none bg-[#0E1311] border-white/[0.12] text-[#ECEAE4] text-xs"
+                  />
+                </div>
+
+                {extractSuccessMsg && (
+                  <div className="p-3 rounded-none border border-[#22C55E]/40 bg-[#0E1311] text-[#22C55E] text-xs font-medium">
+                    {extractSuccessMsg}
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  disabled={extracting}
+                  onClick={handleExtractFromInstagram}
+                  className="px-5 py-2.5 rounded-none bg-[#22C55E] hover:bg-[#ECEAE4] text-[#0A0D0C] text-xs font-bold inline-flex items-center gap-2 transition-colors disabled:opacity-50 cursor-pointer"
+                >
+                  {extracting ? (
+                    <div className="w-3.5 h-3.5 border-2 border-[#0A0D0C]/30 border-t-[#0A0D0C] rounded-full animate-spin" />
+                  ) : (
+                    <Sparkles className="w-3.5 h-3.5" />
+                  )}
+                  <span>
+                    {extracting
+                      ? tx('Analizando flyer y descripción...', 'Extracting flyer & caption...')
+                      : tx('Extraer datos y rellenar formulario', 'Extract data & auto-fill form')}
+                  </span>
+                </button>
+              </div>
+            )}
           </div>
         )}
 

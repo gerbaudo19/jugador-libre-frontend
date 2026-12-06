@@ -425,6 +425,59 @@ export const jobApi = {
     return json;
   },
 
+  async extractFromFlyer(payload: {
+    file?: File | null;
+    caption?: string;
+    sourceUrl?: string;
+  }): Promise<
+    ApiResponse<{
+      extracted: {
+        title: string;
+        clubName: string;
+        offerType: 'prueba' | 'oferta_club' | 'staff';
+        positionSought: string;
+        minAge: number;
+        maxAge: number;
+        preferredFoot: 'Derecha' | 'Izquierda' | 'Ambidiestro' | 'Cualquiera';
+        compensationType: 'sueldo' | 'hospedaje' | 'viaticos' | 'amateur';
+        locationCity: string;
+        locationState: string;
+        locationCountry: string;
+        locationAddress: string;
+        deadline: string;
+        description: string;
+        contactPhone: string;
+        contactEmail: string;
+        applicationUrl: string;
+        extractionMode: 'gemini-vision' | 'deterministic';
+      };
+      flyerUrl: string | null;
+    }>
+  > {
+    const formData = new FormData();
+    if (payload.file) formData.append('flyer', payload.file);
+    if (payload.caption) formData.append('caption', payload.caption);
+    if (payload.sourceUrl) formData.append('sourceUrl', payload.sourceUrl);
+
+    const token = getStoredToken();
+    const headers: Record<string, string> = {};
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`;
+    }
+
+    const res = await fetch(`${API_BASE_URL}/jobs/extract-from-flyer`, {
+      method: 'POST',
+      headers,
+      credentials: 'include',
+      body: formData,
+    });
+    const json = await res.json();
+    if (!res.ok) {
+      throw new Error(json?.message || 'Error al extraer datos del flyer');
+    }
+    return json;
+  },
+
   async getMyJobs(status?: string): Promise<ApiResponse<import('../types/job').JobOffer[]>> {
     const endpoint = status ? `/jobs/my/offers?status=${status}` : '/jobs/my/offers';
     return request<import('../types/job').JobOffer[]>(endpoint, {
