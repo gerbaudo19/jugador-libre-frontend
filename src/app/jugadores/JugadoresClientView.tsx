@@ -597,6 +597,9 @@ export function JugadoresClientView() {
           )}
         </div>
 
+        {/* Banner superior */}
+        {!loading && players.length > 0 && <AdSlot format="horizontal" />}
+
         {/* Listado de Resultados */}
         {loading ? (
           <div className="flex flex-col items-center justify-center py-16 border border-white/[0.08] bg-[#121715]">
@@ -632,7 +635,7 @@ export function JugadoresClientView() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {players.map((p) => {
+            {players.map((p, index) => {
               const hasVideo = !!p.featured_video;
               const waUrl = p.phone_whatsapp
                 ? `https://wa.me/${p.phone_whatsapp.replace(/[^\d]/g, '')}?text=${encodeURIComponent(
@@ -644,8 +647,8 @@ export function JugadoresClientView() {
                 : null;
 
               return (
+                <React.Fragment key={p.id}>
                 <div
-                  key={p.id}
                   data-testid={`player-card-${p.id}`}
                   className="rounded-none border border-white/[0.09] bg-[#121715] p-6 hover:bg-[#161D1A] hover:border-white/[0.22] transition-colors flex flex-col justify-between group"
                 >
@@ -806,6 +809,13 @@ export function JugadoresClientView() {
                     )}
                   </div>
                 </div>
+                {(index + 1) % 6 === 0 && index < players.length - 1 && (
+                  <AdSlot
+                    format="in-feed"
+                    className="col-span-1 md:col-span-2 lg:col-span-3"
+                  />
+                )}
+                </React.Fragment>
               );
             })}
           </div>

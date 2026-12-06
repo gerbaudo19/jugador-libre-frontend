@@ -349,10 +349,9 @@ export function ArticleDetailClient({
       <section className="bg-[#0A0D0C] text-[#ECEAE4] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
         <article className="max-w-4xl mx-auto bg-[#121715] border border-white/[0.09] p-6 sm:p-12">
           <div className="max-w-[68ch] mx-auto">
+            <AdSlot format="horizontal" className="mb-8" />
             {renderMarkdownContent(displayContent)}
-            {displayContent.length > 1800 && (
-              <AdSlot format="in-article" className="mt-10 mb-2" />
-            )}
+            <AdSlot format="in-article" className="mt-10 mb-2" />
           </div>
         </article>
       </section>

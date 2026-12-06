@@ -122,6 +122,8 @@ export function ArticulosExplorerClient({ initialArticles }: ArticulosExplorerCl
         </div>
 
         {/* Grilla Editorial Oscura Unificada */}
+        {filteredArticles.length > 0 && <AdSlot format="horizontal" />}
+
         {filteredArticles.length === 0 ? (
           <div className="bg-[#121715] text-[#ECEAE4] rounded-none border border-white/[0.09] p-12 text-center space-y-4">
             <BookOpen className="w-10 h-10 text-[#9AA39E] mx-auto" />
@@ -152,7 +154,7 @@ export function ArticulosExplorerClient({ initialArticles }: ArticulosExplorerCl
               const displayTitle = enMeta?.title || art.title;
               const displayDescription = enMeta?.description || art.description;
               const showInFeedAd =
-                (index + 1) % 9 === 0 && index < filteredArticles.length - 1;
+                (index + 1) % 6 === 0 && index < filteredArticles.length - 1;
               return (
               <React.Fragment key={art.slug}>
               <article
@@ -194,13 +196,15 @@ export function ArticulosExplorerClient({ initialArticles }: ArticulosExplorerCl
                 </div>
               </article>
               {showInFeedAd && (
-                <AdSlot format="in-feed" className="col-span-1 md:col-span-1 lg:col-span-3" />
+                <AdSlot format="in-feed" className="col-span-1 md:col-span-2 lg:col-span-3" />
               )}
               </React.Fragment>
               );
             })}
           </div>
         )}
+
+        {filteredArticles.length > 0 && <AdSlot format="horizontal" />}
       </div>
 
       {/* Cierre Editorial */}

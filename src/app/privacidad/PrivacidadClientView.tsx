@@ -107,7 +107,7 @@ export function PrivacidadClientView() {
                   6. Advertising cookies & Google AdSense disclosure
                 </h2>
                 <p>
-                  To sustain free access to the platform, editorial guides and public directories may display non-intrusive ads served by <strong className="text-[#ECEAE4]">Google AdSense</strong>. Third-party vendors, including Google, use cookies to serve ads based on a visitor’s prior visits to this website or other websites on the Internet.
+                  To sustain free access to the platform, editorial guides and public directories may display non-intrusive ads served by <strong className="text-[#ECEAE4]">Google AdSense</strong> or partner advertising networks (such as <strong className="text-[#ECEAE4]">Adsterra</strong>). Third-party vendors, including Google, use cookies to serve ads based on a visitor’s prior visits to this website or other websites on the Internet.
                 </p>
                 <p>
                   Player profiles (<code className="text-[#ECEAE4] font-mono text-sm">/perfil/[id]</code>), club pages, and private account or youth registration flows remain strictly ad-free. Visitors in the European Economic Area, the UK, and Switzerland default to restricted ad storage under Google Consent Mode v2 until explicit consent is granted, and any user may opt out of personalized advertising at any time via{' '}
@@ -203,7 +203,7 @@ export function PrivacidadClientView() {
                   6. Cookies publicitarias y transparencia de Google AdSense
                 </h2>
                 <p>
-                  Con el fin de sostener la gratuidad de la plataforma para futbolistas y clubes, las guías editoriales y directorios públicos de exploración pueden exhibir bloques publicitarios discretos provistos por <strong className="text-[#ECEAE4]">Google AdSense</strong>. Proveedores externos, incluido Google, utilizan cookies para mostrar anuncios relevantes en función de las visitas previas del usuario a este u otros sitios web en Internet.
+                  Con el fin de sostener la gratuidad de la plataforma para futbolistas y clubes, las guías editoriales y directorios públicos de exploración pueden exhibir bloques publicitarios discretos provistos por <strong className="text-[#ECEAE4]">Google AdSense</strong> o redes publicitarias asociadas (como <strong className="text-[#ECEAE4]">Adsterra</strong>). Proveedores externos, incluido Google, utilizan cookies para mostrar anuncios relevantes en función de las visitas previas del usuario a este u otros sitios web en Internet.
                 </p>
                 <p>
                   Las fichas técnicas individuales (<code className="text-[#ECEAE4] font-mono text-sm">/perfil/[id]</code>), perfiles institucionales y flujos de registro o gestión de menores permanecen 100% libres de publicidad. En cumplimiento de la Ley 25.326 y Google Consent Mode v2 (RGPD/EEE), los visitantes pueden desactivar o gestionar la publicidad personalizada en cualquier momento desde la{' '}

@@ -811,6 +811,9 @@ export function EmpleosExploradorClient({
           )}
         </div>
 
+        {/* Banner superior */}
+        {!loading && jobs.length > 0 && <AdSlot format="horizontal" />}
+
         {/* Jobs Feed */}
         {loading ? (
           <div className="py-16 text-center border border-white/[0.08] bg-[#121715]">
@@ -847,13 +850,20 @@ export function EmpleosExploradorClient({
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {jobs.map((job) => (
-              <JobCard
-                key={job.id}
-                job={job}
-                onShare={(j) => setSelectedJobForShare(j)}
-                showActions={true}
-              />
+            {jobs.map((job, index) => (
+              <React.Fragment key={job.id}>
+                <JobCard
+                  job={job}
+                  onShare={(j) => setSelectedJobForShare(j)}
+                  showActions={true}
+                />
+                {(index + 1) % 6 === 0 && index < jobs.length - 1 && (
+                  <AdSlot
+                    format="in-feed"
+                    className="col-span-1 md:col-span-2 lg:col-span-3"
+                  />
+                )}
+              </React.Fragment>
             ))}
           </div>
         )}

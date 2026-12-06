@@ -120,3 +120,92 @@ export function getAdsenseConfig() {
     },
   };
 }
+
+export type AdProvider = 'adsense' | 'adsterra';
+
+const ADSTERRA_PLACEHOLDER_PATTERNS = [
+  /^x+$/i,
+  /^0+$/,
+  /^tu[_-]?key/i,
+  /^your[_-]?key/i,
+  /^placeholder/i,
+];
+
+/**
+ * Normaliza y valida una clave de bloque de Adsterra (por defecto hash hex de 32 caracteres).
+ * Devuelve `null` si está vacía o contiene un placeholder.
+ */
+export function normalizeAdsterraKey(raw?: string | null): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+
+  for (const pattern of ADSTERRA_PLACEHOLDER_PATTERNS) {
+    if (pattern.test(trimmed)) return null;
+  }
+
+  if (!/^[a-zA-Z0-9]{16,64}$/.test(trimmed)) {
+    return null;
+  }
+
+  return trimmed;
+}
+
+export function getAdsterraConfig() {
+  const rawHost = (process.env.NEXT_PUBLIC_ADSTERRA_SCRIPT_HOST || '').trim();
+  const scriptHost = rawHost.replace(/^https?:\/\//, '').replace(/^\/+|\/+$/g, '') || 'www.highperformanceformat.com';
+
+  return {
+    key728x90: normalizeAdsterraKey(process.env.NEXT_PUBLIC_ADSTERRA_KEY_728X90),
+    key320x50: normalizeAdsterraKey(process.env.NEXT_PUBLIC_ADSTERRA_KEY_320X50),
+    key300x250: normalizeAdsterraKey(process.env.NEXT_PUBLIC_ADSTERRA_KEY_300X250),
+    scriptHost,
+  };
+}
+
+/**
+ * Construye la URL final del script de Adsterra según el dominio asignado:
+ * - Dominio clásico `highperformanceformat.com`: `https://<host>/<key>/invoke.js`
+ * - Dominios anti-adblock con ruta (ej. `bauval.org/22`): `https://<host>/<key>`
+ */
+export function buildAdsterraScriptSrc(adKey: string, scriptHost: string): string {
+  const safeHost =
+    scriptHost
+      .replace(/^https?:\/\//, '')
+      .replace(/[^a-zA-Z0-9./-]/g, '')
+      .replace(/\.{2,}/g, '.')
+      .replace(/^\/+|\/+$/g, '') || 'www.highperformanceformat.com';
+
+  if (safeHost.includes('highperformanceformat.com')) {
+    return `https://${safeHost}/${adKey}/invoke.js`;
+  }
+  return `https://${safeHost}/${adKey}`;
+}
+
+export function hasAnyAdsterraKey(): boolean {
+  const cfg = getAdsterraConfig();
+  return Boolean(cfg.key728x90 || cfg.key320x50 || cfg.key300x250);
+}
+
+/**
+ * Determina el proveedor publicitario activo:
+ * - Si `NEXT_PUBLIC_AD_PROVIDER=adsterra`, fuerza Adsterra (útil para pruebas o transición).
+ * - Si `NEXT_PUBLIC_AD_PROVIDER=adsense`, fuerza AdSense.
+ * - En modo `auto` (por defecto): usa AdSense si ya está aprobado/configurado; de lo contrario usa Adsterra.
+ */
+export function resolveActiveAdProvider(): AdProvider | null {
+  const mode = (process.env.NEXT_PUBLIC_AD_PROVIDER || 'auto').trim().toLowerCase();
+  const { clientId } = getAdsenseConfig();
+  const adsterraReady = hasAnyAdsterraKey();
+
+  if (mode === 'adsterra') {
+    return adsterraReady ? 'adsterra' : null;
+  }
+  if (mode === 'adsense') {
+    return clientId ? 'adsense' : null;
+  }
+
+  if (clientId) return 'adsense';
+  if (adsterraReady) return 'adsterra';
+  return null;
+}

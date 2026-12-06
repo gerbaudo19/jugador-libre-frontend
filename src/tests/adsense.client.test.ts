@@ -7,6 +7,9 @@ import {
   extractPublisherId,
   buildAdsTxtContent,
   isAdAllowedOnPathname,
+  normalizeAdsterraKey,
+  resolveActiveAdProvider,
+  buildAdsterraScriptSrc,
 } from '../lib/adsense';
 import { getArticleBySlug } from '../data/articles';
 
@@ -133,6 +136,15 @@ describe('💰 MONETIZACIÓN NO INVASIVA — GOOGLE ADSENSE & ZERO-CLS SUITE', (
     assert.match(layoutSrc, /google-adsense-account/);
     assert.match(layoutSrc, /wait_for_update/);
 
+    assert.equal(
+      buildAdsterraScriptSrc('5f669787783fe5e2e3c2d73f01ed67f7', 'bauval.org/22'),
+      'https://bauval.org/22/5f669787783fe5e2e3c2d73f01ed67f7'
+    );
+    assert.equal(
+      buildAdsterraScriptSrc('5f669787783fe5e2e3c2d73f01ed67f7', 'www.highperformanceformat.com'),
+      'https://www.highperformanceformat.com/5f669787783fe5e2e3c2d73f01ed67f7/invoke.js'
+    );
+
     const adSlotSrc = fs.readFileSync(
       path.join(frontendRoot, 'src', 'components', 'ads', 'AdSlot.tsx'),
       'utf8'
@@ -176,6 +188,58 @@ describe('💰 MONETIZACIÓN NO INVASIVA — GOOGLE ADSENSE & ZERO-CLS SUITE', (
     )!;
     assert.match(comunicado_check(comunidadArt.content), /15 y el 25 de diciembre/);
     assert.match(comunidadArt.content, /jugadorlibre\.com\/donar/);
+  });
+
+  it('Valida claves de Adsterra, fallback automático y aislamiento srcDoc anti-CLS en AdSlot', () => {
+    assert.equal(normalizeAdsterraKey(undefined), null);
+    assert.equal(normalizeAdsterraKey(''), null);
+    assert.equal(normalizeAdsterraKey('tu_key_aqui'), null);
+    assert.equal(normalizeAdsterraKey('00000000000000000000000000000000'), null);
+    assert.equal(normalizeAdsterraKey('short'), null);
+    assert.equal(
+      normalizeAdsterraKey('  a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6  '),
+      'a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6'
+    );
+
+    const prevProvider = process.env.NEXT_PUBLIC_AD_PROVIDER;
+    const prevClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
+    const prevKey = process.env.NEXT_PUBLIC_ADSTERRA_KEY_728X90;
+
+    try {
+      delete process.env.NEXT_PUBLIC_AD_PROVIDER;
+      delete process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
+      process.env.NEXT_PUBLIC_ADSTERRA_KEY_728X90 = 'a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6';
+      assert.equal(resolveActiveAdProvider(), 'adsterra');
+
+      process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID = 'ca-pub-1234567890123456';
+      assert.equal(resolveActiveAdProvider(), 'adsense');
+
+      process.env.NEXT_PUBLIC_AD_PROVIDER = 'adsterra';
+      assert.equal(resolveActiveAdProvider(), 'adsterra');
+    } finally {
+      if (prevProvider === undefined) delete process.env.NEXT_PUBLIC_AD_PROVIDER;
+      else process.env.NEXT_PUBLIC_AD_PROVIDER = prevProvider;
+      if (prevClient === undefined) delete process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
+      else process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID = prevClient;
+      if (prevKey === undefined) delete process.env.NEXT_PUBLIC_ADSTERRA_KEY_728X90;
+      else process.env.NEXT_PUBLIC_ADSTERRA_KEY_728X90 = prevKey;
+    }
+
+    assert.equal(
+      buildAdsterraScriptSrc('5f669787783fe5e2e3c2d73f01ed67f7', 'bauval.org/22'),
+      'https://bauval.org/22/5f669787783fe5e2e3c2d73f01ed67f7'
+    );
+    assert.equal(
+      buildAdsterraScriptSrc('5f669787783fe5e2e3c2d73f01ed67f7', 'www.highperformanceformat.com'),
+      'https://www.highperformanceformat.com/5f669787783fe5e2e3c2d73f01ed67f7/invoke.js'
+    );
+
+    const adSlotSrc = fs.readFileSync(
+      path.join(frontendRoot, 'src', 'components', 'ads', 'AdSlot.tsx'),
+      'utf8'
+    );
+    assert.match(adSlotSrc, /srcDoc=/);
+    assert.match(adSlotSrc, /AdsterraIframe/);
   });
 });
 

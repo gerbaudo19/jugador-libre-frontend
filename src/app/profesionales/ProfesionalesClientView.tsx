@@ -472,6 +472,9 @@ export function ProfesionalesClientView() {
           )}
         </div>
 
+        {/* Banner superior */}
+        {!loading && staffList.length > 0 && <AdSlot format="horizontal" />}
+
         {/* Resultados */}
         {loading ? (
           <div className="w-full py-16 flex flex-col items-center justify-center text-center border border-white/[0.08] bg-[#121715]">

@@ -44,6 +44,7 @@ import {
 import { applicationApi, playerApi, adminApi } from '../../../lib/api';
 import { CompletePlayerProfile } from '../../../types/player';
 import { formatDateLongAR, formatDateTimeAR, sanitizeIsoDatesInText } from '@/utils/date';
+import { AdSlot } from '@/components/ads/AdSlot';
 
 const EXTRA_POSITION_EN: Record<string, string> = {
   'Defensor Central': 'Center-Back (CB)',
@@ -875,6 +876,10 @@ export function JobDetailClientView({ job }: JobDetailClientViewProps) {
             </>
           )}
         </div>
+      </div>
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 mt-6">
+        <AdSlot format="horizontal" />
       </div>
 
       {/* Modal de difusión viral */}
