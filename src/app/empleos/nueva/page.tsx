@@ -24,6 +24,7 @@ import {
 import { DEPARTAMENTOS_STAFF, ALL_STAFF_ROLES } from '../../../constants/staff-departments';
 import { JobShareModal } from '../../../components/jobs/JobShareModal';
 import { GeoLocationFilter } from '../../../components/common/GeoLocationFilter';
+import { getGeoCountries, getGeoStates, getGeoCities } from '../../../data/geo-locations';
 import {
   Trophy,
   AlertCircle,
@@ -168,22 +169,100 @@ function NuevaConvocatoriaForm() {
       });
       if (res.data?.extracted) {
         const d = res.data.extracted;
-        setOfferType(d.offerType);
+        const norm = (s: string) =>
+          (s || '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .trim();
+        const matchOption = (target: string | undefined, options: string[]): string | undefined => {
+          if (!target) return undefined;
+          const nt = norm(target);
+          return (
+            options.find((o) => norm(o) === nt) ||
+            options.find((o) => norm(o).includes(nt) || nt.includes(norm(o)))
+          );
+        };
+
+        const resolvedOfferType: JobOfferType =
+          d.offerType === 'prueba' || d.offerType === 'staff' || d.offerType === 'oferta_club'
+            ? d.offerType
+            : 'prueba';
+        setOfferType(resolvedOfferType);
+
+        let resolvedStaffDep = staffDepartment;
+        if (resolvedOfferType === 'staff') {
+          const matchedDep = matchOption(
+            d.staffDepartment,
+            DEPARTAMENTOS_STAFF.map((dep) => dep.name)
+          );
+          resolvedStaffDep = matchedDep || DEPARTAMENTOS_STAFF[0].name;
+          setStaffDepartment(resolvedStaffDep);
+        }
+
+        const positionOptions =
+          resolvedOfferType === 'staff'
+            ? DEPARTAMENTOS_STAFF.find((dep) => dep.name === resolvedStaffDep)?.roles || ALL_STAFF_ROLES
+            : POSICIONES_STANDARD;
+        const matchedPos =
+          matchOption(d.positionSought, positionOptions) ||
+          (resolvedOfferType === 'prueba' ? 'Todas las posiciones (Prueba abierta)' : positionOptions[0]);
+        setPositionSought(matchedPos);
+
         setTitle(d.title || '');
-        setPositionSought(d.positionSought || 'Todas las posiciones (Prueba abierta)');
-        setMinAge(d.minAge || 15);
-        setMaxAge(d.maxAge || 23);
-        setPreferredFoot(d.preferredFoot || 'Cualquiera');
-        setCompensationType(d.compensationType || 'amateur');
-        setLocationCity(d.locationCity || '');
-        setLocationState(d.locationState || '');
-        setLocationCountry(d.locationCountry || 'Argentina');
+        setMinAge(Number(d.minAge) || 15);
+        setMaxAge(Number(d.maxAge) || 23);
+
+        const resolvedFoot =
+          matchOption(d.preferredFoot, ['Cualquiera', 'Derecha', 'Izquierda', 'Ambidiestro']) || 'Cualquiera';
+        setPreferredFoot(resolvedFoot as any);
+
+        const resolvedComp: CompensationType =
+          d.compensationType === 'sueldo' ||
+          d.compensationType === 'hospedaje' ||
+          d.compensationType === 'viaticos' ||
+          d.compensationType === 'amateur'
+            ? d.compensationType
+            : 'amateur';
+        setCompensationType(resolvedComp);
+
+        // Normalizar País -> Provincia/Estado -> Localidad para que GeoLocationFilter seleccione los <select>
+        const countries = getGeoCountries().map((c) => c.name);
+        const matchedCountry = matchOption(d.locationCountry, countries) || 'Argentina';
+        const states = getGeoStates(matchedCountry).map((s) => s.name);
+        const matchedState = matchOption(d.locationState, states) || '';
+        const cities = matchedState ? getGeoCities(matchedCountry, matchedState) : [];
+        const matchedCity = matchOption(d.locationCity, cities) || '';
+
+        setLocationCountry(matchedCountry);
+        setLocationState(matchedState);
+        setLocationCity(matchedCity);
         setLocationAddress(d.locationAddress || '');
-        if (d.deadline) setDeadline(d.deadline);
+
+        // Seleccionar botón de recepción de postulaciones
+        const resolvedAppType: ApplicationActionType =
+          d.applicationType === 'whatsapp' ||
+          d.applicationType === 'email' ||
+          d.applicationType === 'google_form' ||
+          d.applicationType === 'in_person' ||
+          d.applicationType === 'in_app'
+            ? d.applicationType
+            : d.contactPhone
+            ? 'whatsapp'
+            : d.contactEmail
+            ? 'email'
+            : d.applicationUrl
+            ? 'google_form'
+            : resolvedOfferType === 'prueba'
+            ? 'in_person'
+            : 'in_app';
+        setApplicationType(resolvedAppType);
+
+        setDeadline(d.deadline || '');
         setDescription(d.description || '');
-        if (d.contactPhone) setContactWhatsapp(d.contactPhone);
-        if (d.contactEmail) setContactEmail(d.contactEmail);
-        if (d.applicationUrl) setApplicationUrl(d.applicationUrl);
+        setContactWhatsapp(d.contactPhone || '');
+        setContactEmail(d.contactEmail || '');
+        setApplicationUrl(d.applicationUrl || '');
         if (res.data.flyerUrl) setFlyerImageUrl(res.data.flyerUrl);
         setExtractSuccessMsg(
           d.extractionMode === 'gemini-vision'

@@ -435,11 +435,13 @@ export const jobApi = {
         title: string;
         clubName: string;
         offerType: 'prueba' | 'oferta_club' | 'staff';
+        staffDepartment?: string;
         positionSought: string;
         minAge: number;
         maxAge: number;
         preferredFoot: 'Derecha' | 'Izquierda' | 'Ambidiestro' | 'Cualquiera';
         compensationType: 'sueldo' | 'hospedaje' | 'viaticos' | 'amateur';
+        applicationType?: 'in_app' | 'whatsapp' | 'email' | 'google_form' | 'in_person';
         locationCity: string;
         locationState: string;
         locationCountry: string;
