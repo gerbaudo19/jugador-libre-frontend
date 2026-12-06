@@ -154,19 +154,23 @@ export function normalizeAdsterraKey(raw?: string | null): string | null {
 export function getAdsterraConfig() {
   const rawHost = (process.env.NEXT_PUBLIC_ADSTERRA_SCRIPT_HOST || '').trim();
   const scriptHost = rawHost.replace(/^https?:\/\//, '').replace(/^\/+|\/+$/g, '') || 'www.highperformanceformat.com';
+  const rawNativeHost = (process.env.NEXT_PUBLIC_ADSTERRA_NATIVE_HOST || '').trim();
+  const nativeHost = rawNativeHost.replace(/^https?:\/\//, '').replace(/^\/+|\/+$/g, '') || 'bauval.org/21';
 
   return {
     key728x90: normalizeAdsterraKey(process.env.NEXT_PUBLIC_ADSTERRA_KEY_728X90),
     key320x50: normalizeAdsterraKey(process.env.NEXT_PUBLIC_ADSTERRA_KEY_320X50),
     key300x250: normalizeAdsterraKey(process.env.NEXT_PUBLIC_ADSTERRA_KEY_300X250),
+    nativeKey: normalizeAdsterraKey(process.env.NEXT_PUBLIC_ADSTERRA_NATIVE_KEY),
     scriptHost,
+    nativeHost,
   };
 }
 
 /**
  * Construye la URL final del script de Adsterra según el dominio asignado:
  * - Dominio clásico `highperformanceformat.com`: `https://<host>/<key>/invoke.js`
- * - Dominios anti-adblock con ruta (ej. `bauval.org/22`): `https://<host>/<key>`
+ * - Dominios anti-adblock con ruta (ej. `bauval.org/22` o `bauval.org/21`): `https://<host>/<key>`
  */
 export function buildAdsterraScriptSrc(adKey: string, scriptHost: string): string {
   const safeHost =
@@ -184,7 +188,7 @@ export function buildAdsterraScriptSrc(adKey: string, scriptHost: string): strin
 
 export function hasAnyAdsterraKey(): boolean {
   const cfg = getAdsterraConfig();
-  return Boolean(cfg.key728x90 || cfg.key320x50 || cfg.key300x250);
+  return Boolean(cfg.key728x90 || cfg.key320x50 || cfg.key300x250 || cfg.nativeKey);
 }
 
 /**

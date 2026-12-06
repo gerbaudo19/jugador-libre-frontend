@@ -68,6 +68,36 @@ function resolveAdsterraUnit(
   return null;
 }
 
+const AdsterraNativeIframe = React.memo(function AdsterraNativeIframe({
+  nativeKey,
+  nativeHost,
+  title,
+}: {
+  nativeKey: string;
+  nativeHost: string;
+  title: string;
+}) {
+  const scriptSrc = buildAdsterraScriptSrc(nativeKey, nativeHost);
+  const srcDoc = `<!DOCTYPE html><html><head><meta charset="utf-8" /><base target="_blank" /></head><body style="margin:0;padding:0;background:transparent;color:#ECEAE4;font-family:system-ui,-apple-system,sans-serif;"><div id="container-${nativeKey}"></div><script async fetchpriority="high" data-cfasync="false" src="${scriptSrc}"></script></body></html>`;
+
+  return (
+    <iframe
+      title={title}
+      srcDoc={srcDoc}
+      scrolling="no"
+      frameBorder={0}
+      loading="lazy"
+      sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation allow-same-origin"
+      style={{
+        border: 0,
+        width: '100%',
+        minHeight: '220px',
+        display: 'block',
+      }}
+    />
+  );
+});
+
 const AdsterraIframe = React.memo(function AdsterraIframe({
   adKey,
   width,
@@ -159,9 +189,11 @@ export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
   }
 
   if (shouldRenderAdsterra) {
-    const { scriptHost } = getAdsterraConfig();
-    const unit = isDesktop !== null ? resolveAdsterraUnit(format, isDesktop) : null;
-    if (isDesktop !== null && !unit) {
+    const { scriptHost, nativeKey, nativeHost } = getAdsterraConfig();
+    const useNative = (format === 'in-feed' || format === 'in-article') && Boolean(nativeKey);
+    const unit =
+      !useNative && isDesktop !== null ? resolveAdsterraUnit(format, isDesktop) : null;
+    if (!useNative && isDesktop !== null && !unit) {
       return null;
     }
 
@@ -183,14 +215,22 @@ export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
           </div>
 
           <div className="my-auto py-3 w-full overflow-hidden min-h-[250px] flex items-center justify-center">
-            {unit && (
-              <AdsterraIframe
-                adKey={unit.key}
-                width={unit.width}
-                height={unit.height}
-                scriptHost={scriptHost}
+            {useNative && nativeKey ? (
+              <AdsterraNativeIframe
+                nativeKey={nativeKey}
+                nativeHost={nativeHost}
                 title={tx('Anuncio patrocinado', 'Sponsored advertisement')}
               />
+            ) : (
+              unit && (
+                <AdsterraIframe
+                  adKey={unit.key}
+                  width={unit.width}
+                  height={unit.height}
+                  scriptHost={scriptHost}
+                  title={tx('Anuncio patrocinado', 'Sponsored advertisement')}
+                />
+              )
             )}
           </div>
         </aside>
@@ -211,14 +251,22 @@ export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
             </span>
           </div>
           <div className="w-full overflow-hidden min-h-[250px] flex items-center justify-center">
-            {unit && (
-              <AdsterraIframe
-                adKey={unit.key}
-                width={unit.width}
-                height={unit.height}
-                scriptHost={scriptHost}
+            {useNative && nativeKey ? (
+              <AdsterraNativeIframe
+                nativeKey={nativeKey}
+                nativeHost={nativeHost}
                 title={tx('Anuncio en artículo', 'In-article advertisement')}
               />
+            ) : (
+              unit && (
+                <AdsterraIframe
+                  adKey={unit.key}
+                  width={unit.width}
+                  height={unit.height}
+                  scriptHost={scriptHost}
+                  title={tx('Anuncio en artículo', 'In-article advertisement')}
+                />
+              )
             )}
           </div>
         </aside>

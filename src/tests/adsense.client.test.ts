@@ -234,12 +234,18 @@ describe('💰 MONETIZACIÓN NO INVASIVA — GOOGLE ADSENSE & ZERO-CLS SUITE', (
       'https://www.highperformanceformat.com/5f669787783fe5e2e3c2d73f01ed67f7/invoke.js'
     );
 
+    assert.equal(
+      buildAdsterraScriptSrc('954e4470a821be88f0a686ba0bf9a25b', 'bauval.org/21'),
+      'https://bauval.org/21/954e4470a821be88f0a686ba0bf9a25b'
+    );
+
     const adSlotSrc = fs.readFileSync(
       path.join(frontendRoot, 'src', 'components', 'ads', 'AdSlot.tsx'),
       'utf8'
     );
     assert.match(adSlotSrc, /srcDoc=/);
     assert.match(adSlotSrc, /AdsterraIframe/);
+    assert.match(adSlotSrc, /AdsterraNativeIframe/);
   });
 });
 
