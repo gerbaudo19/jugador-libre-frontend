@@ -60,9 +60,8 @@ describe('💰 MONETIZACIÓN NO INVASIVA — GOOGLE ADSENSE & ZERO-CLS SUITE', (
     assert.match(robotsSrc, /Mediapartners-Google/);
   });
 
-  it('Bloquea anuncios en Home (/), fichas QR (/perfil, /club), formularios y paneles privados', () => {
+  it('Bloquea anuncios en fichas QR (/perfil, /club), formularios y paneles privados', () => {
     const forbiddenPaths = [
-      '/',
       '/perfil/jugador-123',
       '/club/club-456',
       '/wizard/ficha-tecnica',
@@ -87,6 +86,8 @@ describe('💰 MONETIZACIÓN NO INVASIVA — GOOGLE ADSENSE & ZERO-CLS SUITE', (
     }
 
     const allowedPaths = [
+      '/',
+      '/ayuda',
       '/articulos',
       '/articulos/como-armar-cv-futbolista',
       '/empleos',

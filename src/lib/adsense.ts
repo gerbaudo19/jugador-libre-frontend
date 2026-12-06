@@ -84,17 +84,19 @@ export const ALLOWED_AD_ROUTE_PREFIXES = [
   '/empleos',
   '/jugadores',
   '/profesionales',
+  '/ayuda',
 ] as const;
 
 /**
  * Defensa en profundidad: verifica si un pathname permite renderizar anuncios.
- * Nunca permite anuncios en la Home (`/`) ni en rutas privadas o de fichas QR.
+ * Permite la Landing Page (`/`) en su bloque discreto inferior y rutas informativas/directorios,
+ * bloqueando estrictamente fichas QR (`/perfil/*`, `/club/*`), formularios y paneles privados.
  */
 export function isAdAllowedOnPathname(pathname?: string | null): boolean {
-  if (!pathname || pathname === '/') return false;
+  if (!pathname) return false;
 
   const cleanPath = pathname.split('?')[0].split('#')[0] || '/';
-  if (cleanPath === '/') return false;
+  if (cleanPath === '/') return true;
 
   // Excluir `/empleos/nueva` (formulario de creación de convocatoria de club)
   if (cleanPath.startsWith('/empleos/nueva')) return false;

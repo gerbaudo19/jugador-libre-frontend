@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
+import { AdSlot } from '@/components/ads/AdSlot';
 
 const COUNTRIES = [
   { query: 'Argentina', es: 'Argentina', en: 'Argentina' },
@@ -323,6 +324,11 @@ export function EditorialIndexAndFaq() {
                 );
               })}
             </div>
+          </div>
+
+          {/* Bloque publicitario nativo discreto debajo del FAQ */}
+          <div className="mt-16">
+            <AdSlot format="in-feed" />
           </div>
 
           {/* Cierre Monumental con Wordmark a ancho completo primero y llamada a la acción debajo */}

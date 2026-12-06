@@ -312,6 +312,8 @@ export function JobDetailClientView({ job }: JobDetailClientViewProps) {
           </div>
         )}
 
+        <AdSlot format="horizontal" className="mb-6" />
+
         {/* Main Job Detail Card */}
         <div className="rounded-none border border-white/[0.09] bg-[#121715] text-[#ECEAE4] p-6 sm:p-10 space-y-8">
           <div>
@@ -879,7 +881,7 @@ export function JobDetailClientView({ job }: JobDetailClientViewProps) {
       </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 mt-6">
-        <AdSlot format="horizontal" />
+        <AdSlot format="in-article" />
       </div>
 
       {/* Modal de difusión viral */}

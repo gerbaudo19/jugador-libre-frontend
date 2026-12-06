@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
+import { AdSlot } from '@/components/ads/AdSlot';
 import {
   BookOpen,
   User,
@@ -379,6 +380,8 @@ export function AyudaClientView() {
           </div>
         </div>
 
+        <AdSlot format="horizontal" />
+
         {/* Secciones del Manual */}
         <div className="space-y-px bg-white/10 border border-white/10">
           {filteredSections.length === 0 ? (
@@ -531,6 +534,8 @@ export function AyudaClientView() {
             </div>
           </div>
         </div>
+
+        <AdSlot format="in-article" />
       </div>
     </div>
   );
