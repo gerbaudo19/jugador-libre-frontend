@@ -40,6 +40,36 @@ const SECTION_LABELS: Record<AdTargetSection, string> = {
   all: 'Las 4 Secciones Juntas',
 };
 
+const DEFAULT_FEED_ALL_PRICES: Record<AdPlanDurationId, number> = {
+  '30d': 25000,
+  '90d': 65000,
+  '180d': 115000,
+  '365d': 200000,
+};
+
+function resolvePlanPrice(
+  plan:
+    | {
+        planId: AdPlanDurationId;
+        pricesArs?: { feed_native?: number; feed_native_all?: number; banner_premium?: number };
+      }
+    | undefined,
+  tier: AdPlacementTier,
+  section: AdTargetSection
+): number {
+  if (!plan?.pricesArs) return 0;
+  if (tier === 'banner_premium') return Number(plan.pricesArs.banner_premium || 0);
+  if (section === 'all') {
+    return Number(
+      plan.pricesArs.feed_native_all ??
+        DEFAULT_FEED_ALL_PRICES[plan.planId] ??
+        plan.pricesArs.feed_native ??
+        0
+    );
+  }
+  return Number(plan.pricesArs.feed_native || 0);
+}
+
 function readImageDimensions(file: File): Promise<{ width: number; height: number }> {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
@@ -277,13 +307,10 @@ function PublicitarSuiteContent() {
   );
 
   const selectedPlan = plansData?.plans.find((p) => p.planId === planId);
-  const selectedPrice = useMemo(() => {
-    if (!selectedPlan) return 0;
-    if (placementTier === 'banner_premium') return selectedPlan.pricesArs.banner_premium;
-    return targetSection === 'all'
-      ? selectedPlan.pricesArs.feed_native_all
-      : selectedPlan.pricesArs.feed_native;
-  }, [selectedPlan, placementTier, targetSection]);
+  const selectedPrice = useMemo(
+    () => resolvePlanPrice(selectedPlan, placementTier, targetSection),
+    [selectedPlan, placementTier, targetSection]
+  );
 
   const activeSlotAvailability = useMemo(() => {
     if (!plansData) return { availableSlots: 1, maxSlots: 4 };
@@ -571,7 +598,7 @@ function PublicitarSuiteContent() {
                           </p>
                         </div>
                         <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs">
-                          <span className="text-[#8A948E]">Desde \$15.000 ARS (1 sección)</span>
+                          <span className="text-[#8A948E]">Desde $15.000 ARS (1 sección)</span>
                           <span className="font-semibold text-[#22C55E]">Elegir sección</span>
                         </div>
                       </button>
@@ -606,7 +633,7 @@ function PublicitarSuiteContent() {
                           </p>
                         </div>
                         <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs">
-                          <span className="text-[#8A948E]">Desde \$35.000 ARS</span>
+                          <span className="text-[#8A948E]">Desde $35.000 ARS</span>
                           <span className="font-mono text-[#ECEAE4]">
                             {plansData?.placements.banner_premium.availableSlots}/
                             {plansData?.placements.banner_premium.maxSlots} libres
@@ -674,12 +701,7 @@ function PublicitarSuiteContent() {
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                       {plansData?.plans.map((p) => {
                         const active = planId === p.planId;
-                        const price =
-                          placementTier === 'banner_premium'
-                            ? p.pricesArs.banner_premium
-                            : targetSection === 'all'
-                            ? p.pricesArs.feed_native_all
-                            : p.pricesArs.feed_native;
+                        const price = resolvePlanPrice(p, placementTier, targetSection);
                         return (
                           <button
                             type="button"
@@ -700,7 +722,7 @@ function PublicitarSuiteContent() {
                               )}
                             </div>
                             <div className="text-lg font-bold text-[#ECEAE4] mt-1.5 tabular-nums">
-                              \${price.toLocaleString('es-AR')}
+                              ${Number(price || 0).toLocaleString('es-AR')}
                             </div>
                             <div className="text-[10px] text-[#8A948E]">ARS final</div>
                           </button>
@@ -802,7 +824,7 @@ function PublicitarSuiteContent() {
                       Duración: {selectedPlan?.label} · Pago único
                     </p>
                     <div className="pt-2 text-3xl font-bold text-[#ECEAE4] tabular-nums">
-                      \${selectedPrice.toLocaleString('es-AR')}{' '}
+                      ${Number(selectedPrice || 0).toLocaleString('es-AR')}{' '}
                       <span className="text-xs font-normal text-[#8A948E]">ARS</span>
                     </div>
                   </div>
