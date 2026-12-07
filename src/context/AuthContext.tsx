@@ -11,7 +11,7 @@ interface AuthContextType {
   isLoading: boolean;
   login: (email: string, password: string) => Promise<{ redirectTo: string }>;
   register: (payload: {
-    role: 'player' | 'scout' | 'staff';
+    role: 'player' | 'scout' | 'staff' | 'advertiser';
     email: string;
     password: string;
     firstName?: string;
@@ -91,7 +91,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const register = async (payload: {
-    role: 'player' | 'scout' | 'staff';
+    role: 'player' | 'scout' | 'staff' | 'advertiser';
     email: string;
     password: string;
     firstName?: string;

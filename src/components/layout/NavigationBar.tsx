@@ -228,6 +228,21 @@ export function NavigationBar() {
                 </div>
               )}
 
+              {user?.role === 'advertiser' && (
+                <div className="flex items-center gap-2 shrink-0">
+                  <Link
+                    href="/publicitar?tab=panel"
+                    className={`px-3.5 py-2 whitespace-nowrap text-[13px] font-semibold transition-colors ${
+                      isLightBar
+                        ? 'bg-[#111614] text-[#F4F2EC] hover:bg-[#16A34A]'
+                        : 'bg-[#22C55E] text-[#0A0D0C] hover:bg-[#ECEAE4]'
+                    }`}
+                  >
+                    {tx('Mi panel publicitario', 'My Ad Dashboard')}
+                  </Link>
+                </div>
+              )}
+
               {user?.role === 'staff' && (
                 <div className="flex items-center gap-2 shrink-0">
                   <Link
@@ -706,6 +721,17 @@ export function NavigationBar() {
                     </Link>
                   </>
                 )}
+                {user?.role === 'advertiser' && (
+                  <Link
+                    href="/publicitar?tab=panel"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="flex items-center justify-between py-2.5 text-sm font-semibold text-[#22C55E]"
+                  >
+                    <span>{tx('Mi panel publicitario', 'My Ad Dashboard')}</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </Link>
+                )}
+
                 {user?.role === 'staff' && (
                   <>
                     <Link

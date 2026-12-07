@@ -3,8 +3,22 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
-import { adsApi, AdPlacementTier, AdPlanDurationId, DirectAdCampaignItem } from '@/lib/api';
+import {
+  adsApi,
+  AdPlacementTier,
+  AdPlanDurationId,
+  AdTargetSection,
+  DirectAdCampaignItem,
+} from '@/lib/api';
 import { ArrowLeft, CheckCircle2, PauseCircle, PlayCircle, XCircle, PlusCircle } from 'lucide-react';
+
+const SECTION_LABELS: Record<AdTargetSection, string> = {
+  all: '4 Secciones (Global)',
+  empleos: 'Convocatorias',
+  jugadores: 'Jugadores',
+  profesionales: 'Cuerpo Técnico',
+  articulos: 'Editorial',
+};
 
 export default function AdminPublicidadPage() {
   const { user, isAuthenticated, isLoading } = useAuth();
@@ -17,6 +31,7 @@ export default function AdminPublicidadPage() {
   const [manualName, setManualName] = useState('');
   const [manualEmail, setManualEmail] = useState('');
   const [manualTier, setManualTier] = useState<AdPlacementTier>('feed_native');
+  const [manualSection, setManualSection] = useState<AdTargetSection>('empleos');
   const [manualPlan, setManualPlan] = useState<AdPlanDurationId>('30d');
 
   const loadList = async () => {
@@ -72,10 +87,13 @@ export default function AdminPublicidadPage() {
         advertiserName: manualName.trim(),
         advertiserEmail: manualEmail.trim(),
         placementTier: manualTier,
+        targetSection: manualTier === 'banner_premium' ? 'all' : manualSection,
         planId: manualPlan,
       });
       if (res.data) {
-        setFeedback(`Campaña manual creada. Código: ${res.data.accessCode}`);
+        setFeedback(
+          `Campaña manual habilitada para ${res.data.advertiserEmail} (${res.data.accessCode}). Ya aparece en su panel al iniciar sesión.`
+        );
         setManualName('');
         setManualEmail('');
         await loadList();
@@ -137,7 +155,7 @@ export default function AdminPublicidadPage() {
         {/* Alta manual (por transferencia / cortesía) */}
         <form
           onSubmit={handleManualCreate}
-          className="bg-[#121715] border border-white/[0.1] p-5 grid grid-cols-1 sm:grid-cols-5 gap-3 items-end"
+          className="bg-[#121715] border border-white/[0.1] p-5 grid grid-cols-1 sm:grid-cols-6 gap-3 items-end"
         >
           <div>
             <label className="block text-[10px] font-mono uppercase text-[#A0A8A3] mb-1">Marca</label>
@@ -168,8 +186,23 @@ export default function AdminPublicidadPage() {
               onChange={(e) => setManualTier(e.target.value as AdPlacementTier)}
               className="form-control rounded-none bg-[#0A0D0C] border-white/[0.14] text-xs text-[#ECEAE4]"
             >
-              <option value="feed_native">Pack B (Listados cada 6)</option>
-              <option value="banner_premium">Pack A (Banner Arriba+Abajo)</option>
+              <option value="feed_native">Pack B (Cada 6)</option>
+              <option value="banner_premium">Pack A (Arriba+Pie)</option>
+            </select>
+          </div>
+          <div>
+            <label className="block text-[10px] font-mono uppercase text-[#A0A8A3] mb-1">Sección</label>
+            <select
+              value={manualTier === 'banner_premium' ? 'all' : manualSection}
+              disabled={manualTier === 'banner_premium'}
+              onChange={(e) => setManualSection(e.target.value as AdTargetSection)}
+              className="form-control rounded-none bg-[#0A0D0C] border-white/[0.14] text-xs text-[#ECEAE4] disabled:opacity-50"
+            >
+              <option value="empleos">Convocatorias</option>
+              <option value="jugadores">Jugadores</option>
+              <option value="profesionales">Cuerpo Técnico</option>
+              <option value="articulos">Editorial</option>
+              <option value="all">4 Secciones</option>
             </select>
           </div>
           <div>
@@ -211,8 +244,12 @@ export default function AdminPublicidadPage() {
                     <span className="px-2 py-0.5 bg-[#0A0D0C] border border-white/[0.1] font-mono text-[10px] uppercase">
                       {c.status}
                     </span>
+                    <span className="px-2 py-0.5 bg-[#16211B] border border-[#22C55E]/30 text-[#22C55E] text-[11px] font-semibold">
+                      {c.placementTier === 'banner_premium'
+                        ? 'Pack A · Cartelera Arriba+Pie'
+                        : `Pack B · ${SECTION_LABELS[c.targetSection || 'all']}`}
+                    </span>
                     <span className="text-[#A0A8A3]">
-                      {c.placementTier === 'banner_premium' ? 'Pack A (Arriba+Abajo)' : 'Pack B (Cada 6)'} ·{' '}
                       {c.durationDays}d · \${c.amountArs.toLocaleString('es-AR')} ARS
                     </span>
                   </div>

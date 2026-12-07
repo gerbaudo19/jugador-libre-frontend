@@ -4,7 +4,8 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
-import { API_BASE_URL, PublicServeAdItem } from '@/lib/api';
+import { API_BASE_URL, AdTargetSection, PublicServeAdItem } from '@/lib/api';
+import { stripLocaleFromPathname } from '@/i18n/types';
 import {
   buildAdsterraScriptSrc,
   getAdsenseConfig,
@@ -13,23 +14,51 @@ import {
   resolveActiveAdProvider,
 } from '@/lib/adsense';
 
-let cachedServePromise: Promise<{ banner_premium: PublicServeAdItem[]; feed_native: PublicServeAdItem[] }> | null = null;
-let cachedServeAt = 0;
+const cachedServeBySection = new Map<
+  string,
+  { at: number; promise: Promise<{ banner_premium: PublicServeAdItem[]; feed_native: PublicServeAdItem[] }> }
+>();
 
-function getDirectAdsCached(): Promise<{ banner_premium: PublicServeAdItem[]; feed_native: PublicServeAdItem[] }> {
-  const now = Date.now();
-  if (cachedServePromise && now - cachedServeAt < 60_000) {
-    return cachedServePromise;
+function resolveSectionFromPathname(pathname?: string | null): {
+  section: AdTargetSection;
+  labelEs: string;
+  labelEn: string;
+} {
+  if (!pathname) return { section: 'all', labelEs: 'Toda la plataforma', labelEn: 'Platform-wide' };
+  const { pathname: clean } = stripLocaleFromPathname(pathname);
+  if (clean.startsWith('/empleos')) {
+    return { section: 'empleos', labelEs: 'Convocatorias y Pruebas', labelEn: 'Trials & Listings' };
   }
-  cachedServeAt = now;
-  cachedServePromise = fetch(`${API_BASE_URL}/ads/serve`)
+  if (clean.startsWith('/jugadores')) {
+    return { section: 'jugadores', labelEs: 'Directorio de Futbolistas', labelEn: 'Player Directory' };
+  }
+  if (clean.startsWith('/profesionales')) {
+    return { section: 'profesionales', labelEs: 'Cuerpo Técnico y Staff', labelEn: 'Coaching Staff' };
+  }
+  if (clean.startsWith('/articulos')) {
+    return { section: 'articulos', labelEs: 'Editorial y Guías', labelEn: 'Editorial & Guides' };
+  }
+  return { section: 'all', labelEs: 'Jugador Libre', labelEn: 'Jugador Libre' };
+}
+
+function getDirectAdsCached(
+  section: AdTargetSection
+): Promise<{ banner_premium: PublicServeAdItem[]; feed_native: PublicServeAdItem[] }> {
+  const key = section || 'all';
+  const now = Date.now();
+  const entry = cachedServeBySection.get(key);
+  if (entry && now - entry.at < 60_000) {
+    return entry.promise;
+  }
+  const promise = fetch(`${API_BASE_URL}/ads/serve?section=${encodeURIComponent(key)}`)
     .then((r) => (r.ok ? r.json() : null))
     .then((json) => ({
       banner_premium: Array.isArray(json?.data?.banner_premium) ? json.data.banner_premium : [],
       feed_native: Array.isArray(json?.data?.feed_native) ? json.data.feed_native : [],
     }))
     .catch(() => ({ banner_premium: [], feed_native: [] }));
-  return cachedServePromise;
+  cachedServeBySection.set(key, { at: now, promise });
+  return promise;
 }
 
 export type AdSlotFormat = 'in-article' | 'in-feed' | 'horizontal';
@@ -176,6 +205,13 @@ export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
   const [directAdsLoaded, setDirectAdsLoaded] = useState(false);
 
   const isRouteAllowed = isAdAllowedOnPathname(pathname);
+  const sectionInfo = resolveSectionFromPathname(pathname);
+  const contextualUrl =
+    format === 'horizontal'
+      ? `/publicitar?tier=banner_premium&from=${encodeURIComponent(sectionInfo.section)}`
+      : `/publicitar?tier=feed_native&section=${encodeURIComponent(
+          sectionInfo.section === 'all' ? 'empleos' : sectionInfo.section
+        )}`;
   const provider = isRouteAllowed ? resolveActiveAdProvider() : null;
 
   const { clientId } = getAdsenseConfig();
@@ -189,7 +225,7 @@ export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
   useEffect(() => {
     if (!isRouteAllowed || typeof window === 'undefined') return;
     let mounted = true;
-    getDirectAdsCached().then((pool) => {
+    getDirectAdsCached(sectionInfo.section).then((pool) => {
       if (!mounted) return;
       const list = format === 'horizontal' ? pool.banner_premium : pool.feed_native;
       if (list.length > 0) {
@@ -203,7 +239,7 @@ export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
     return () => {
       mounted = false;
     };
-  }, [isRouteAllowed, format, reactId]);
+  }, [isRouteAllowed, format, reactId, sectionInfo.section]);
 
   useEffect(() => {
     if (!directAd || typeof window === 'undefined') return;
@@ -272,14 +308,14 @@ export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
           data-ad-provider="direct"
           className={`mt-6 bg-[#121715] border border-white/[0.12] rounded-none p-3 sm:p-4 [contain:layout_style] ${className}`.trim()}
         >
-          <div className="flex items-center justify-between mb-2 pb-1.5 border-b border-white/[0.06] text-[10px] font-mono uppercase tracking-[0.12em] text-[#8A948E]">
-            <span>{tx('Patrocinado', 'Sponsored')} · {directAd.advertiserName}</span>
-            <Link href="/publicitar" className="text-[#22C55E] hover:underline">
-              {tx('Publicitá acá', 'Advertise here')}
+          <div className="flex items-center justify-between mb-2 pb-1.5 border-b border-white/[0.06] text-[11px] text-[#8A948E]">
+            <span>{tx('Patrocinado por', 'Sponsored by')} <strong className="text-[#ECEAE4] font-semibold">{directAd.advertiserName}</strong></span>
+            <Link href={contextualUrl} className="text-[#22C55E] hover:underline font-medium">
+              {tx('Anunciar en esta cartelera', 'Book this banner')}
             </Link>
           </div>
           <a
-            href={directAd.adTargetUrl || '/publicitar'}
+            href={directAd.adTargetUrl || contextualUrl}
             target="_blank"
             rel="sponsored noopener noreferrer"
             onClick={() => handleDirectAdClick(directAd.id)}
@@ -312,17 +348,17 @@ export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
         data-ad-provider="direct"
         className={`bg-[#121715] text-[#ECEAE4] border border-white/[0.12] rounded-none p-5 sm:p-6 flex flex-col justify-between min-h-[260px] [contain:layout_style] ${className}`.trim()}
       >
-        <div className="flex items-center justify-between text-[10px] font-mono border-b border-white/[0.08] pb-2.5 text-[#8A948E]">
-          <span className="uppercase tracking-[0.12em]">
-            {tx('Patrocinado', 'Sponsored')} · {directAd.advertiserName}
+        <div className="flex items-center justify-between text-[11px] border-b border-white/[0.08] pb-2.5 text-[#8A948E]">
+          <span>
+            {tx('Patrocinado por', 'Sponsored by')} <strong className="text-[#ECEAE4] font-semibold">{directAd.advertiserName}</strong>
           </span>
-          <Link href="/publicitar" className="text-[#22C55E] hover:underline uppercase">
-            {tx('Publicitar', 'Advertise')}
+          <Link href={contextualUrl} className="text-[#22C55E] hover:underline font-medium">
+            {tx('Anunciar en esta sección', 'Advertise in this section')}
           </Link>
         </div>
 
         <a
-          href={directAd.adTargetUrl || '/publicitar'}
+          href={directAd.adTargetUrl || contextualUrl}
           target="_blank"
           rel="sponsored noopener noreferrer"
           onClick={() => handleDirectAdClick(directAd.id)}
@@ -341,7 +377,7 @@ export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
             </h3>
             <p className="text-xs text-[#A0A8A3] leading-relaxed">{directAd.adDescription}</p>
             <span className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#22C55E] text-[#0A0D0C] text-xs font-bold">
-              {directAd.adCtaLabel || tx('Ver más', 'Learn more')} →
+              {directAd.adCtaLabel || tx('Conocer más', 'Learn more')}
             </span>
           </div>
         </a>
@@ -357,24 +393,54 @@ export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
           aria-label={tx('Espacio publicitario disponible', 'Available ad space')}
           data-testid="ad-slot-horizontal"
           data-ad-provider="self-promo"
-          className={`mt-6 bg-[#121715] border border-dashed border-white/[0.14] rounded-none p-4 flex flex-col sm:flex-row items-center justify-between gap-3 [contain:layout_style] ${className}`.trim()}
+          className={`mt-6 bg-gradient-to-r from-[#111915] via-[#15211B] to-[#111915] border border-[#22C55E]/30 rounded-none p-4 sm:p-5 [contain:layout_style] ${className}`.trim()}
         >
-          <div className="text-center sm:text-left">
-            <span className="block text-[10px] font-mono uppercase tracking-[0.14em] text-[#22C55E]">
-              {tx('Espacio publicitario disponible · Pack Banner Principal + Pie', 'Ad space available · Top & Footer Banner')}
-            </span>
-            <p className="text-xs text-[#A0A8A3] mt-0.5">
-              {tx(
-                'Promocioná tu marca, academia, indumentaria o servicio frente a miles de futbolistas y clubes.',
-                'Promote your brand, academy or football service in front of thousands of players and clubs.'
-              )}
-            </p>
-          </div>
           <Link
-            href="/publicitar"
-            className="px-4 py-2 bg-[#22C55E] hover:bg-[#ECEAE4] text-[#0A0D0C] text-xs font-bold whitespace-nowrap transition-colors"
+            href={contextualUrl}
+            className="flex flex-col md:flex-row items-center justify-between gap-4 group"
           >
-            {tx('Publicitar desde 30 días →', 'Advertise from 30 days →')}
+            <div className="flex items-center gap-4 w-full md:w-auto">
+              {/* Miniatura visual de Cartelera Superior + Pie */}
+              <div
+                aria-hidden="true"
+                className="hidden sm:flex flex-col justify-between w-20 h-14 p-1.5 bg-[#0A0D0C] border border-white/[0.14] shrink-0"
+              >
+                <div className="h-2.5 w-full bg-[#22C55E]" />
+                <div className="grid grid-cols-3 gap-1 my-1">
+                  <div className="h-3 bg-white/[0.08]" />
+                  <div className="h-3 bg-white/[0.08]" />
+                  <div className="h-3 bg-white/[0.08]" />
+                </div>
+                <div className="h-2 w-full bg-[#22C55E]/80" />
+              </div>
+
+              <div className="space-y-1 text-left">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2 py-0.5 bg-[#22C55E]/15 border border-[#22C55E]/40 text-[#22C55E] text-[11px] font-semibold">
+                    {tx('Cartelera Principal + Pie', 'Top & Footer Billboard')}
+                  </span>
+                  <span className="text-[11px] font-mono text-[#8A948E]">
+                    728×90 PC · 320×100 Móvil
+                  </span>
+                </div>
+                <h3 className="text-sm sm:text-base font-bold text-[#ECEAE4] group-hover:text-[#22C55E] transition-colors">
+                  {tx(
+                    `Destacá tu marca arriba y abajo en ${sectionInfo.labelEs}`,
+                    `Feature your brand at the top & footer of ${sectionInfo.labelEn}`
+                  )}
+                </h3>
+                <p className="text-xs text-[#A0A8A3]">
+                  {tx(
+                    'Doble ubicación simultánea · Pago único por 30, 90, 180 o 365 días con estadísticas en vivo.',
+                    'Dual placement · One-time payment for 30, 90, 180 or 365 days with live analytics.'
+                  )}
+                </p>
+              </div>
+            </div>
+
+            <span className="w-full md:w-auto text-center px-4 py-2.5 bg-[#22C55E] group-hover:bg-[#ECEAE4] text-[#0A0D0C] text-xs font-bold whitespace-nowrap transition-colors shrink-0">
+              {tx('Simular y reservar cartelera', 'Preview & book billboard')}
+            </span>
           </Link>
         </aside>
       );
@@ -385,30 +451,52 @@ export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
         aria-label={tx('Espacio publicitario disponible', 'Available ad space')}
         data-testid={format === 'in-feed' ? 'ad-slot-in-feed' : 'ad-slot-in-article'}
         data-ad-provider="self-promo"
-        className={`bg-[#121715] text-[#ECEAE4] border border-dashed border-white/[0.14] rounded-none p-6 flex flex-col justify-between min-h-[220px] [contain:layout_style] ${className}`.trim()}
+        className={`bg-gradient-to-br from-[#131C18] via-[#111714] to-[#0E1311] text-[#ECEAE4] border border-[#22C55E]/35 rounded-none p-5 sm:p-6 flex flex-col justify-between min-h-[250px] [contain:layout_style] ${className}`.trim()}
       >
-        <div className="flex items-center justify-between text-[10px] font-mono border-b border-white/[0.08] pb-2.5 text-[#8A948E]">
-          <span className="uppercase tracking-[0.12em]">
-            {tx('Espacio publicitario disponible', 'Ad space available')}
+        <div className="flex items-center justify-between text-[11px] border-b border-white/[0.08] pb-2.5">
+          <span className="font-semibold text-[#22C55E]">
+            {tx(`Espacio en ${sectionInfo.labelEs}`, `Ad spot in ${sectionInfo.labelEn}`)}
           </span>
-          <span className="text-[#22C55E] uppercase">Jugador Libre Ads</span>
+          <span className="font-mono text-[#8A948E]">300 × 250 px</span>
         </div>
-        <div className="my-auto py-4 space-y-2">
-          <h3 className="text-sm font-bold text-[#ECEAE4]">
-            {tx('¿Querés anunciar tu negocio acá?', 'Want to advertise your business here?')}
-          </h3>
-          <p className="text-xs text-[#A0A8A3] leading-relaxed">
-            {tx(
-              'Mostrá tu banner (300x250) entre convocatorias y perfiles por 30, 90, 180 o 365 días con pago único vía Mercado Pago.',
-              'Display your banner (300x250) across trials and profiles for 30, 90, 180 or 365 days.'
-            )}
-          </p>
-        </div>
+
+        <Link href={contextualUrl} className="my-auto py-4 flex flex-col sm:flex-row items-center gap-4 group">
+          {/* Diagrama visual de tarjeta intercalada cada 6 */}
+          <div
+            aria-hidden="true"
+            className="w-full sm:w-28 h-24 p-2 bg-[#0A0D0C] border border-white/[0.12] grid grid-cols-2 gap-1.5 shrink-0"
+          >
+            <div className="bg-white/[0.07]" />
+            <div className="bg-white/[0.07]" />
+            <div className="col-span-2 bg-[#22C55E]/25 border border-[#22C55E] flex items-center justify-center text-[10px] font-bold text-[#22C55E]">
+              TU MARCA
+            </div>
+          </div>
+
+          <div className="space-y-1.5 text-left flex-1">
+            <h3 className="text-base font-bold text-[#ECEAE4] group-hover:text-[#22C55E] transition-colors">
+              {tx(
+                `Promocioná tu negocio acá en ${sectionInfo.labelEs}`,
+                `Promote your business right here in ${sectionInfo.labelEn}`
+              )}
+            </h3>
+            <p className="text-xs text-[#A0A8A3] leading-relaxed">
+              {tx(
+                'Aparecé cada 6 resultados frente a jugadores, familias y clubes. Tocá para simular cómo queda tu imagen y elegir 30, 90, 180 o 365 días.',
+                'Appear every 6 results in front of players and clubs. Click to preview your banner and book 30 to 365 days.'
+              )}
+            </p>
+          </div>
+        </Link>
+
         <Link
-          href="/publicitar"
-          className="inline-flex items-center justify-center px-4 py-2.5 bg-[#161D1A] hover:bg-[#22C55E] border border-[#22C55E]/40 text-[#22C55E] hover:text-[#0A0D0C] text-xs font-bold transition-colors"
+          href={contextualUrl}
+          className="inline-flex items-center justify-center px-4 py-2.5 bg-[#22C55E] hover:bg-[#ECEAE4] text-[#0A0D0C] text-xs font-bold transition-colors"
         >
-          {tx('Contratar espacio con Mercado Pago →', 'Book this space →')}
+          {tx(
+            `Reservar este espacio en ${sectionInfo.labelEs}`,
+            `Book this spot in ${sectionInfo.labelEn}`
+          )}
         </Link>
       </aside>
     );

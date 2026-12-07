@@ -70,7 +70,7 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
 
 export const authApi = {
   async register(payload: {
-    role: 'player' | 'scout' | 'staff';
+    role: 'player' | 'scout' | 'staff' | 'advertiser';
     email: string;
     password: string;
     firstName?: string;
@@ -744,14 +744,17 @@ export const alertApi = {
 };
 
 export type AdPlacementTier = 'banner_premium' | 'feed_native';
+export type AdTargetSection = 'all' | 'empleos' | 'jugadores' | 'profesionales' | 'articulos';
 export type AdPlanDurationId = '30d' | '90d' | '180d' | '365d';
 
 export interface DirectAdCampaignItem {
   id: string;
+  userId?: string | null;
   accessCode: string;
   advertiserEmail: string;
   advertiserName: string;
   placementTier: AdPlacementTier;
+  targetSection: AdTargetSection;
   planId: AdPlanDurationId;
   durationDays: 30 | 90 | 180 | 365;
   amountArs: number;
@@ -775,12 +778,20 @@ export interface PublicServeAdItem {
   id: string;
   advertiserName: string;
   placementTier: AdPlacementTier;
+  targetSection?: AdTargetSection;
   adTitle: string | null;
   adDescription: string | null;
   adCtaLabel: string;
   adTargetUrl: string | null;
   adImageDesktopUrl: string | null;
   adImageMobileUrl: string | null;
+}
+
+export interface SectionSlotAvailability {
+  maxSlots: number;
+  occupiedSlots: number;
+  availableSlots: number;
+  nextAvailableAt: string | null;
 }
 
 export const adsApi = {
@@ -792,29 +803,48 @@ export const adsApi = {
         durationDays: 30 | 90 | 180 | 365;
         label: string;
         discountBadge?: string;
-        pricesArs: Record<AdPlacementTier, number>;
+        pricesArs: {
+          feed_native: number;
+          feed_native_all: number;
+          banner_premium: number;
+        };
       }>;
       imageSpecs: Record<
         'banner_desktop' | 'banner_mobile' | 'feed_native',
         { allowedSizes: Array<{ width: number; height: number }>; label: string }
       >;
-      placements: Record<
-        AdPlacementTier,
-        {
-          id: AdPlacementTier;
+      sections: Record<
+        AdTargetSection,
+        { id: AdTargetSection; label: string; shortLabel: string; audienceHint: string }
+      >;
+      placements: {
+        banner_premium: {
+          id: 'banner_premium';
           title: string;
           description: string;
           maxSlots: number;
           occupiedSlots: number;
           availableSlots: number;
           nextAvailableAt: string | null;
-        }
-      >;
+        };
+        feed_native: {
+          id: 'feed_native';
+          title: string;
+          description: string;
+          maxSlots: number;
+          occupiedSlots: number;
+          availableSlots: number;
+          nextAvailableAt: string | null;
+          bySection?: Record<AdTargetSection, SectionSlotAvailability>;
+        };
+      };
       audienceStats: {
         totalPlayers: number;
         totalClubsAndScouts: number;
         activeOpportunities: number;
         totalProfileViews: number;
+        totalAdImpressions?: number;
+        activeSponsorCampaigns?: number;
       };
     }>
   > {
@@ -822,9 +852,9 @@ export const adsApi = {
   },
 
   async createCheckout(payload: {
-    advertiserEmail: string;
     advertiserName: string;
     placementTier: AdPlacementTier;
+    targetSection?: AdTargetSection;
     planId: AdPlanDurationId;
   }): Promise<
     ApiResponse<{
@@ -839,6 +869,53 @@ export const adsApi = {
       method: 'POST',
       body: JSON.stringify(payload),
     });
+  },
+
+  async getMyCampaigns(params?: {
+    paymentId?: string;
+    campaignId?: string;
+  }): Promise<
+    ApiResponse<{
+      campaigns: DirectAdCampaignItem[];
+      summary: {
+        totalImpressions: number;
+        totalClicks: number;
+        ctr: number;
+        activeCount: number;
+        totalCampaigns: number;
+      };
+      imageSpecs: Record<
+        'banner_desktop' | 'banner_mobile' | 'feed_native',
+        { allowedSizes: Array<{ width: number; height: number }>; label: string }
+      >;
+    }>
+  > {
+    const qs = new URLSearchParams();
+    if (params?.paymentId) qs.set('payment_id', params.paymentId);
+    if (params?.campaignId) qs.set('campaign_id', params.campaignId);
+    const suffix = qs.toString() ? `?${qs.toString()}` : '';
+    return request(`/ads/my-campaigns${suffix}`, { method: 'GET' });
+  },
+
+  async uploadMyCreative(
+    campaignId: string,
+    formData: FormData
+  ): Promise<ApiResponse<DirectAdCampaignItem>> {
+    const token = getStoredToken();
+    const headers: Record<string, string> = {};
+    if (token) headers['Authorization'] = `Bearer ${token}`;
+
+    const res = await fetch(`${API_BASE_URL}/ads/my-campaigns/${campaignId}/creative`, {
+      method: 'POST',
+      headers,
+      credentials: 'include',
+      body: formData,
+    });
+    const json = await res.json();
+    if (!res.ok) {
+      throw new Error(json?.message || 'Error al guardar el anuncio');
+    }
+    return json;
   },
 
   async verifyPayment(params: {
@@ -880,13 +957,14 @@ export const adsApi = {
     return json;
   },
 
-  async getActiveServe(): Promise<
+  async getActiveServe(section?: AdTargetSection): Promise<
     ApiResponse<{
       banner_premium: PublicServeAdItem[];
       feed_native: PublicServeAdItem[];
     }>
   > {
-    return request('/ads/serve', { method: 'GET' });
+    const suffix = section ? `?section=${encodeURIComponent(section)}` : '';
+    return request(`/ads/serve${suffix}`, { method: 'GET' });
   },
 
   async adminList(): Promise<
@@ -910,6 +988,7 @@ export const adsApi = {
     advertiserEmail: string;
     advertiserName: string;
     placementTier: AdPlacementTier;
+    targetSection?: AdTargetSection;
     planId: AdPlanDurationId;
   }): Promise<ApiResponse<DirectAdCampaignItem>> {
     return request('/ads/admin/manual', {
