@@ -369,23 +369,23 @@ export function AdSlot({ format, slotId, className = '', singleSlotIndex }: AdSl
     <Link
       key={key}
       href={contextualUrl}
-      className="bg-[#0E1311] border border-dashed border-[#22C55E]/35 hover:border-[#22C55E] p-3 flex flex-col justify-between gap-2.5 group transition-colors min-h-[220px]"
+      className="bg-[#16110D] border border-dashed border-[#F97316]/60 hover:border-[#FB923C] p-3 flex flex-col justify-between gap-2.5 group transition-colors min-h-[220px]"
     >
-      <div className="w-full aspect-[6/5] bg-[#131C18] border border-white/[0.06] flex flex-col items-center justify-center text-center p-2">
-        <span className="text-xs font-bold text-[#22C55E]">300 × 250 px</span>
-        <span className="text-[10px] text-[#8A948E] mt-1">
+      <div className="w-full aspect-[6/5] bg-[#21150D] border border-[#F97316]/25 flex flex-col items-center justify-center text-center p-2">
+        <span className="text-xs font-bold text-[#FB923C]">300 × 250 px</span>
+        <span className="text-[10px] text-[#FDBA74]/85 mt-1">
           {tx('Espacio disponible', 'Available spot')}
         </span>
       </div>
       <div className="space-y-1">
-        <div className="text-xs font-bold text-[#ECEAE4] group-hover:text-[#22C55E]">
+        <div className="text-xs font-bold text-[#ECEAE4] group-hover:text-[#FB923C]">
           {tx('Tu marca acá', 'Your brand here')}
         </div>
-        <p className="text-[11px] text-[#8A948E] leading-snug">
+        <p className="text-[11px] text-[#A0A8A3] leading-snug">
           {tx(`Visible en ${sectionInfo.labelEs}`, `Shown in ${sectionInfo.labelEn}`)}
         </p>
       </div>
-      <span className="inline-flex items-center justify-center w-full py-2 px-3 bg-[#16211B] border border-[#22C55E]/40 text-[#22C55E] group-hover:bg-[#22C55E] group-hover:text-[#0A0D0C] text-[11px] font-bold transition-colors">
+      <span className="inline-flex items-center justify-center w-full py-2 px-3 bg-[#F97316] group-hover:bg-[#FB923C] text-[#0A0D0C] text-[11px] font-bold transition-colors">
         {tx('Reservar espacio', 'Book spot')}
       </span>
     </Link>
@@ -423,13 +423,13 @@ export function AdSlot({ format, slotId, className = '', singleSlotIndex }: AdSl
           aria-label={tx('Espacio publicitario disponible', 'Available ad space')}
           data-testid={format === 'in-feed' ? 'ad-slot-in-feed' : 'ad-slot-in-article'}
           data-ad-provider="self-promo"
-          className={`bg-[#121715] text-[#ECEAE4] border border-white/[0.12] rounded-none p-4 flex flex-col justify-between min-h-[250px] [contain:layout_style] ${className}`.trim()}
+          className={`bg-[#17120F] text-[#ECEAE4] border border-[#F97316]/45 rounded-none p-4 flex flex-col justify-between min-h-[250px] [contain:layout_style] ${className}`.trim()}
         >
-          <div className="flex items-center justify-between text-[11px] border-b border-white/[0.08] pb-2 mb-3 text-[#8A948E]">
-            <span className="font-semibold text-[#22C55E]">
+          <div className="flex items-center justify-between text-[11px] border-b border-[#F97316]/20 pb-2 mb-3 text-[#8A948E]">
+            <span className="font-semibold text-[#FB923C]">
               {tx(`Espacio en ${sectionInfo.labelEs}`, `Ad spot in ${sectionInfo.labelEn}`)}
             </span>
-            <span className="font-mono">300 × 250 px</span>
+            <span className="font-mono text-[#FDBA74]/80">300 × 250 px</span>
           </div>
           {renderOpenSpotCard(`single-open-${singleSlotIndex}`)}
         </aside>
@@ -520,7 +520,7 @@ export function AdSlot({ format, slotId, className = '', singleSlotIndex }: AdSl
           aria-label={tx('Espacio publicitario disponible', 'Available ad space')}
           data-testid="ad-slot-horizontal"
           data-ad-provider="self-promo"
-          className={`mt-6 bg-gradient-to-r from-[#111915] via-[#15211B] to-[#111915] border border-[#22C55E]/30 rounded-none p-4 sm:p-5 [contain:layout_style] ${className}`.trim()}
+          className={`mt-6 bg-gradient-to-r from-[#1A120C] via-[#21150D] to-[#1A120C] border border-[#F97316]/45 rounded-none p-4 sm:p-5 [contain:layout_style] ${className}`.trim()}
         >
           <Link
             href={contextualUrl}
@@ -530,27 +530,27 @@ export function AdSlot({ format, slotId, className = '', singleSlotIndex }: AdSl
               {/* Miniatura visual de Cartelera Superior + Pie */}
               <div
                 aria-hidden="true"
-                className="hidden sm:flex flex-col justify-between w-20 h-14 p-1.5 bg-[#0A0D0C] border border-white/[0.14] shrink-0"
+                className="hidden sm:flex flex-col justify-between w-20 h-14 p-1.5 bg-[#0A0D0C] border border-[#F97316]/30 shrink-0"
               >
-                <div className="h-2.5 w-full bg-[#22C55E]" />
+                <div className="h-2.5 w-full bg-[#F97316]" />
                 <div className="grid grid-cols-3 gap-1 my-1">
                   <div className="h-3 bg-white/[0.08]" />
                   <div className="h-3 bg-white/[0.08]" />
                   <div className="h-3 bg-white/[0.08]" />
                 </div>
-                <div className="h-2 w-full bg-[#22C55E]/80" />
+                <div className="h-2 w-full bg-[#F97316]/80" />
               </div>
 
               <div className="space-y-1 text-left">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2 py-0.5 bg-[#22C55E]/15 border border-[#22C55E]/40 text-[#22C55E] text-[11px] font-semibold">
+                  <span className="px-2 py-0.5 bg-[#F97316]/15 border border-[#F97316]/50 text-[#FB923C] text-[11px] font-semibold">
                     {tx('Cartelera Principal + Pie', 'Top & Footer Billboard')}
                   </span>
-                  <span className="text-[11px] font-mono text-[#8A948E]">
+                  <span className="text-[11px] font-mono text-[#FDBA74]/80">
                     728×90 PC · 320×100 Móvil
                   </span>
                 </div>
-                <h3 className="text-sm sm:text-base font-bold text-[#ECEAE4] group-hover:text-[#22C55E] transition-colors">
+                <h3 className="text-sm sm:text-base font-bold text-[#ECEAE4] group-hover:text-[#FB923C] transition-colors">
                   {tx(
                     `Destacá tu marca arriba y abajo en ${sectionInfo.labelEs}`,
                     `Feature your brand at the top & footer of ${sectionInfo.labelEn}`
@@ -565,7 +565,7 @@ export function AdSlot({ format, slotId, className = '', singleSlotIndex }: AdSl
               </div>
             </div>
 
-            <span className="w-full md:w-auto text-center px-4 py-2.5 bg-[#22C55E] group-hover:bg-[#ECEAE4] text-[#0A0D0C] text-xs font-bold whitespace-nowrap transition-colors shrink-0">
+            <span className="w-full md:w-auto text-center px-4 py-2.5 bg-[#F97316] group-hover:bg-[#FB923C] text-[#0A0D0C] text-xs font-bold whitespace-nowrap transition-colors shrink-0">
               {tx('Simular y reservar cartelera', 'Preview & book billboard')}
             </span>
           </Link>
@@ -578,30 +578,30 @@ export function AdSlot({ format, slotId, className = '', singleSlotIndex }: AdSl
         aria-label={tx('Espacio publicitario disponible', 'Available ad space')}
         data-testid={format === 'in-feed' ? 'ad-slot-in-feed' : 'ad-slot-in-article'}
         data-ad-provider="self-promo"
-        className={`bg-gradient-to-br from-[#131C18] via-[#111714] to-[#0E1311] text-[#ECEAE4] border border-[#22C55E]/35 rounded-none p-5 sm:p-6 flex flex-col justify-between min-h-[250px] [contain:layout_style] ${className}`.trim()}
+        className={`bg-gradient-to-br from-[#21150D] via-[#17120F] to-[#0E1311] text-[#ECEAE4] border border-[#F97316]/45 rounded-none p-5 sm:p-6 flex flex-col justify-between min-h-[250px] [contain:layout_style] ${className}`.trim()}
       >
-        <div className="flex items-center justify-between text-[11px] border-b border-white/[0.08] pb-2.5">
-          <span className="font-semibold text-[#22C55E]">
+        <div className="flex items-center justify-between text-[11px] border-b border-[#F97316]/20 pb-2.5">
+          <span className="font-semibold text-[#FB923C]">
             {tx(`Espacio en ${sectionInfo.labelEs}`, `Ad spot in ${sectionInfo.labelEn}`)}
           </span>
-          <span className="font-mono text-[#8A948E]">300 × 250 px</span>
+          <span className="font-mono text-[#FDBA74]/80">300 × 250 px</span>
         </div>
 
         <Link href={contextualUrl} className="my-auto py-4 flex flex-col sm:flex-row items-center gap-4 group">
           {/* Diagrama visual de tarjeta intercalada cada 6 */}
           <div
             aria-hidden="true"
-            className="w-full sm:w-28 h-24 p-2 bg-[#0A0D0C] border border-white/[0.12] grid grid-cols-2 gap-1.5 shrink-0"
+            className="w-full sm:w-28 h-24 p-2 bg-[#0A0D0C] border border-[#F97316]/30 grid grid-cols-2 gap-1.5 shrink-0"
           >
             <div className="bg-white/[0.07]" />
             <div className="bg-white/[0.07]" />
-            <div className="col-span-2 bg-[#22C55E]/25 border border-[#22C55E] flex items-center justify-center text-[10px] font-bold text-[#22C55E]">
+            <div className="col-span-2 bg-[#F97316]/25 border border-[#F97316] flex items-center justify-center text-[10px] font-bold text-[#FB923C]">
               TU MARCA
             </div>
           </div>
 
           <div className="space-y-1.5 text-left flex-1">
-            <h3 className="text-base font-bold text-[#ECEAE4] group-hover:text-[#22C55E] transition-colors">
+            <h3 className="text-base font-bold text-[#ECEAE4] group-hover:text-[#FB923C] transition-colors">
               {tx(
                 `Promocioná tu negocio acá en ${sectionInfo.labelEs}`,
                 `Promote your business right here in ${sectionInfo.labelEn}`
@@ -618,7 +618,7 @@ export function AdSlot({ format, slotId, className = '', singleSlotIndex }: AdSl
 
         <Link
           href={contextualUrl}
-          className="inline-flex items-center justify-center px-4 py-2.5 bg-[#22C55E] hover:bg-[#ECEAE4] text-[#0A0D0C] text-xs font-bold transition-colors"
+          className="inline-flex items-center justify-center px-4 py-2.5 bg-[#F97316] hover:bg-[#FB923C] text-[#0A0D0C] text-xs font-bold transition-colors"
         >
           {tx(
             `Reservar este espacio en ${sectionInfo.labelEs}`,
