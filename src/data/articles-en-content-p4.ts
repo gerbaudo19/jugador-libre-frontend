@@ -413,6 +413,75 @@ Replace generic letters with a crisp 8-slide commercial deck showing:
 > Showcase your commercial track record in the **[Jugador Libre Professionals Directory](https://jugadorlibre.com/profesionales)** and browse club roles at **[jugadorlibre.com/empleos](https://jugadorlibre.com/empleos)**.
 `,
 
+  'publicidad-para-marcas-deportivas-como-anunciar-en-jugador-libre': `# How to advertise your football brand, store, or service on Jugador Libre and reach players & clubs directly
+
+If you sell football boots, sportswear, supplements, training gear, highlight-video editing, personal conditioning, physiotherapy, or run a player-development academy, you know how much budget generic social ads waste on people outside competitive football.
+
+On **[Jugador Libre](https://jugadorlibre.com/publicitar)** we opened a **direct ad-placement platform with zero middlemen** so brands, businesses, academies, and professionals can showcase their products or services right where players, families, coaches, and scouts are actively browsing.
+
+---
+
+## 1. What ad placements can you book today?
+
+We built two clean placements integrated into the site’s layout (no intrusive pop-ups), bookable online in minutes at **[jugadorlibre.com/publicitar](https://jugadorlibre.com/publicitar)**:
+
+| Placement | Position & dimensions | Best for |
+| :--- | :--- | :--- |
+| **Pack A · Top & Footer Billboard** | Top and footer across all enabled public sections (\`728 × 90 px\` desktop · \`320 × 100 px\` mobile) | Maximum brand awareness, product launches, sports stores, and institutional sponsors. |
+| **Pack B · Native Cards (4×1 desktop / interleaved mobile)** | Integrated inside the reading flow (\`300 × 250 px\`), targeted by section or all 4 combined | Academies, football boots, supplements, sports physios, video editors, and targeted services. |
+
+You can target the exact section where your audience is active:
+- **Open Trials & Listings (\`/empleos\`)**: free-agent players and families searching for trials.
+- **Player Directory (\`/jugadores\`)**: clubs, scouts, agents, and coaching staffs.
+- **Coaches & Staff (\`/profesionales\`)**: head coaches, fitness coaches, analysts, and physios.
+- **Editorial Guides (\`/articulos\`)**: organic search traffic reading trial, nutrition, and regulation guides.
+- **Full Pack (All 4 Sections)**: simultaneous presence across the entire public platform.
+
+---
+
+## 2. Live simulator, verified stats, and one-time Mercado Pago checkout
+
+Before booking, you can preview everything transparently at **[jugadorlibre.com/publicitar](https://jugadorlibre.com/publicitar)**:
+
+1. **Live visual simulator**: upload your creative (\`728×90\`, \`320×100\`, or \`300×250\`), add your title, description, and direct destination link, and preview desktop + mobile layouts instantly.
+2. **Verified live audience**: check 30-day **Google Analytics 4 (GA4)** traffic alongside active players, clubs, and open trials.
+3. **Fixed-term plans with zero recurring surprises**: pick **30, 90, 180, or 365 days** with a single payment processed securely via **Mercado Pago**.
+4. **Real-time metrics**: track **live impressions and clicks** in your Advertiser Panel and update your creative or link whenever needed.
+
+> 📣 **Ready to book your ad spot today?**  
+> Open the official simulator, pick your section and duration, and launch your campaign at **[jugadorlibre.com/publicitar](https://jugadorlibre.com/publicitar)**.
+`,
+
+  'sponsors-y-servicios-futbol-formativo-guia-comercial-2027': `# Sponsors and services in youth & grassroots football: how to showcase your brand for the 2027 season
+
+Between December and March, youth and lower-division football sees its highest activity of the year: thousands of players search for open trials, build digital scouting profiles with highlight videos, and prepare physically for pre-season while clubs assemble squads and staff.
+
+For any sports brand or specialist, **showing up at the exact moment of intent** outperforms scattered generic impressions.
+
+---
+
+## 1. Brands and services that perform best on Jugador Libre
+
+**[Jugador Libre](https://jugadorlibre.com)** brings together a 100% football-focused audience:
+
+- **Apparel, boots, and gear**: sports stores, goalkeeper gloves, shin guards, training bibs, and kit bags.
+- **Health, fitness, and recovery**: sports supplements, nutritionists, physiotherapists, performance labs, and medical clearances.
+- **Video & scouting tech**: highlight-reel editors, match filming services, and tactical analysis tools.
+- **Academies & training**: individual skill centers, goalkeeper schools, seasonal camps, and international scholarship advisors.
+- **Club services**: teamwear sublimation, sports insurance, team travel, and sports legal advisory.
+
+---
+
+## 2. Full transparency: placement and measurement
+
+- **Clear, visible placements**: native \`300 × 250 px\` cards (4×1 row on desktop and interleaved every 3 listings on mobile) plus top & footer billboards (\`728 × 90 px\` / \`320 × 100 px\`).
+- **Direct destination links**: every click sends visitors straight to your store, booking page, Instagram, or WhatsApp.
+- **Active days start only after approval**: your 30, 90, 180, or 365-day counter begins once your creative is approved and live.
+
+> 🚀 **Put your brand or service in front of the football community**  
+> Explore pricing, open spots, and verified audience metrics at **[jugadorlibre.com/publicitar](https://jugadorlibre.com/publicitar)**.
+`,
+
   'abogado-deportivo-contratos-derechos-de-formacion-y-litigios-fifa': `# Football Sports Lawyer: FIFA training compensation, solidarity mechanism, and player contracts
 
 Global football transfers move billions annually—yet hundreds of grassroots clubs and regional academies across South America forfeit substantial legal revenue simply because their player passports aren’t audited or statutory claim deadlines expire unnoticed.

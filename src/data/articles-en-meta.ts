@@ -315,6 +315,16 @@ export const ARTICLES_EN_META: Record<string, ArticleEnMeta> = {
     description: 'How to value kit, stadium, and digital sponsorship inventory and pitch measurable ROI tiers to local and national brands.',
     author: 'Jugador Libre Editorial Desk',
   },
+  'publicidad-para-marcas-deportivas-como-anunciar-en-jugador-libre': {
+    title: 'How to advertise your football brand, store, or service on Jugador Libre and reach players & clubs directly',
+    description: 'Learn how to book direct ad placements on Jugador Libre to showcase your sports brand, academy, store, or service in front of players, families, coaches, and clubs with live metrics.',
+    author: 'Jugador Libre Editorial Desk',
+  },
+  'sponsors-y-servicios-futbol-formativo-guia-comercial-2027': {
+    title: 'Sponsors and services in youth & grassroots football: how to showcase your brand for the 2027 season',
+    description: 'Practical guide for sports brands, training academies, physios, nutritionists, and football stores looking to reach players, parents, and clubs ahead of the 2027 season.',
+    author: 'Jugador Libre Editorial Desk',
+  },
   'abogado-deportivo-contratos-derechos-de-formacion-y-litigios-fifa': {
     title: 'Sports Lawyer in Football: training compensation, solidarity mechanism, and FIFA Clearing House',
     description: 'Legal protection for clubs and players: FIFA RSTP 5% solidarity mechanism, training compensation, Clearing House audits, and contract drafting.',
