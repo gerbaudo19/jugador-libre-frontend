@@ -822,44 +822,49 @@ function PublicitarSuiteContent() {
                 </div>
 
                 {/* Columna Derecha (4 cols): Registro Obligatorio + Resumen Mercado Pago */}
-                <div className="lg:col-span-4 bg-[#121715] border border-white/[0.14] p-6 space-y-5 sticky top-6">
-                  <div className="border-b border-white/[0.08] pb-4 space-y-1">
-                    <div className="text-xs font-semibold text-[#22C55E]">Resumen de tu espacio</div>
-                    <h3 className="text-base font-bold text-[#ECEAE4]">
+                <div className="lg:col-span-4 bg-gradient-to-b from-[#0D1A26] via-[#0F1821] to-[#0C131A] border border-[#009EE3]/55 p-6 space-y-5 sticky top-6 shadow-[0_0_30px_rgba(0,158,227,0.12)]">
+                  <div className="border-b border-[#009EE3]/25 pb-4 space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-[#38BDF8]">Resumen de tu espacio</span>
+                      <span className="px-2 py-0.5 bg-[#009EE3]/20 border border-[#009EE3]/50 text-[#38BDF8] text-[10px] font-bold tracking-wide">
+                        Mercado Pago
+                      </span>
+                    </div>
+                    <h3 className="text-base font-bold text-white">
                       {placementTier === 'banner_premium'
                         ? 'Cartelera Principal + Pie'
                         : `Tarjetas cada 6 · ${SECTION_LABELS[targetSection]}`}
                     </h3>
-                    <p className="text-xs text-[#8A948E]">
+                    <p className="text-xs text-[#94B8CE]">
                       Duración: {selectedPlan?.label} · Pago único
                     </p>
-                    <div className="pt-2 text-3xl font-bold text-[#ECEAE4] tabular-nums">
+                    <div className="pt-2 text-3xl font-bold text-white tabular-nums">
                       ${Number(selectedPrice || 0).toLocaleString('es-AR')}{' '}
-                      <span className="text-xs font-normal text-[#8A948E]">ARS</span>
+                      <span className="text-xs font-normal text-[#7DD3FC]">ARS</span>
                     </div>
                   </div>
 
                   {!authLoading && !isAuthenticated ? (
                     <form onSubmit={handleAuthSubmit} className="space-y-3.5">
-                      <div className="flex items-center gap-2 text-xs font-bold text-[#ECEAE4]">
-                        <Lock className="w-3.5 h-3.5 text-[#22C55E]" />
+                      <div className="flex items-center gap-2 text-xs font-bold text-white">
+                        <Lock className="w-3.5 h-3.5 text-[#009EE3]" />
                         <span>Cuenta de anunciante requerida</span>
                       </div>
-                      <p className="text-xs text-[#8A948E] leading-relaxed">
+                      <p className="text-xs text-[#94B8CE] leading-relaxed">
                         Registrate o iniciá sesión para asociar tu compra, subir tus diseños y ver tus métricas en cualquier momento.
                       </p>
 
-                      <div className="grid grid-cols-2 border border-white/[0.12] bg-[#0A0D0C]">
+                      <div className="grid grid-cols-2 border border-[#009EE3]/35 bg-[#081018]">
                         <button
                           type="button"
                           onClick={() => {
                             setAuthMode('register');
                             setAuthError(null);
                           }}
-                          className={`py-2 text-xs font-bold cursor-pointer ${
+                          className={`py-2 text-xs font-bold cursor-pointer transition-colors ${
                             authMode === 'register'
-                              ? 'bg-[#22C55E] text-[#0A0D0C]'
-                              : 'text-[#A0A8A3]'
+                              ? 'bg-[#009EE3] text-white'
+                              : 'text-[#94B8CE] hover:text-white'
                           }`}
                         >
                           Crear cuenta
@@ -870,10 +875,10 @@ function PublicitarSuiteContent() {
                             setAuthMode('login');
                             setAuthError(null);
                           }}
-                          className={`py-2 text-xs font-bold cursor-pointer ${
+                          className={`py-2 text-xs font-bold cursor-pointer transition-colors ${
                             authMode === 'login'
-                              ? 'bg-[#22C55E] text-[#0A0D0C]'
-                              : 'text-[#A0A8A3]'
+                              ? 'bg-[#009EE3] text-white'
+                              : 'text-[#94B8CE] hover:text-white'
                           }`}
                         >
                           Ya tengo cuenta
@@ -933,7 +938,7 @@ function PublicitarSuiteContent() {
                       <button
                         type="submit"
                         disabled={authSubmitting}
-                        className="w-full py-3 bg-[#ECEAE4] hover:bg-[#22C55E] text-[#0A0D0C] font-bold text-xs transition-colors cursor-pointer"
+                        className="w-full py-3 bg-[#009EE3] hover:bg-[#00B1EA] text-white font-bold text-xs transition-colors cursor-pointer"
                       >
                         {authSubmitting
                           ? 'Procesando...'
@@ -951,7 +956,7 @@ function PublicitarSuiteContent() {
                       )}
 
                       <div>
-                        <label className="block text-xs text-[#A0A8A3] mb-1">
+                        <label className="block text-xs text-[#94B8CE] mb-1">
                           Nombre comercial a mostrar *
                         </label>
                         <input
@@ -962,29 +967,29 @@ function PublicitarSuiteContent() {
                           value={brandName}
                           onChange={(e) => setBrandName(e.target.value)}
                           placeholder="Ej: Botines Sur Oficial"
-                          className="form-control rounded-none bg-[#0A0D0C] border-white/[0.14] text-sm text-[#ECEAE4]"
+                          className="form-control rounded-none bg-[#081018] border-[#009EE3]/35 focus:border-[#009EE3] text-sm text-white"
                         />
                       </div>
 
-                      <div className="space-y-1.5 text-xs text-[#A0A8A3]">
+                      <div className="space-y-1.5 text-xs text-[#B8D4E6]">
                         <div className="flex items-center gap-2">
-                          <Check className="w-3.5 h-3.5 text-[#22C55E] shrink-0" />
+                          <Check className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
                           <span>Tus días corren recién desde que se aprueba el banner</span>
                         </div>
                         <div className="flex items-center gap-2">
-                          <Check className="w-3.5 h-3.5 text-[#22C55E] shrink-0" />
+                          <Check className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
                           <span>Estadísticas de impresiones y clics en vivo</span>
                         </div>
                         <div className="flex items-center gap-2">
-                          <ShieldCheck className="w-3.5 h-3.5 text-[#22C55E] shrink-0" />
-                          <span>Cobro seguro procesado por Mercado Pago</span>
+                          <ShieldCheck className="w-3.5 h-3.5 text-[#009EE3] shrink-0" />
+                          <span className="text-white font-medium">Cobro seguro procesado por Mercado Pago</span>
                         </div>
                       </div>
 
                       <button
                         type="submit"
                         disabled={checkoutSubmitting || !plansData?.isCheckoutEnabled}
-                        className="w-full py-3.5 px-4 bg-[#22C55E] hover:bg-[#ECEAE4] text-[#0A0D0C] font-bold text-sm transition-colors disabled:opacity-50 cursor-pointer"
+                        className="w-full py-3.5 px-4 bg-[#009EE3] hover:bg-[#00B1EA] text-white font-bold text-sm transition-colors disabled:opacity-50 cursor-pointer shadow-[0_0_20px_rgba(0,158,227,0.3)]"
                       >
                         {!plansData?.isCheckoutEnabled
                           ? 'Checkout en mantenimiento'
