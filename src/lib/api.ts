@@ -858,6 +858,12 @@ export const adsApi = {
           profesionales: number;
           articulos: number;
         };
+        dailySeries14d?: Array<{
+          date: string;
+          label: string;
+          activeUsers: number;
+          pageViews: number;
+        }>;
         updatedAt: string;
       } | null;
     }>

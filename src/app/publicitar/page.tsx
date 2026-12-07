@@ -182,6 +182,12 @@ function PublicitarSuiteContent() {
         profesionales: number;
         articulos: number;
       };
+      dailySeries14d?: Array<{
+        date: string;
+        label: string;
+        activeUsers: number;
+        pageViews: number;
+      }>;
       updatedAt: string;
     } | null;
   } | null>(null);
@@ -1037,7 +1043,7 @@ function PublicitarSuiteContent() {
 
                 <div className="p-6 space-y-1">
                   <div className="flex items-center gap-2 text-xs text-[#8A948E]">
-                    <Eye className="w-4 h-4 text-[#22C55E]" /> aperturas registradas de fichas
+                    <Eye className="w-4 h-4 text-[#22C55E]" /> Aperturas registradas de fichas
                   </div>
                   <div className="jl-display text-3xl font-bold tabular-nums">
                     {(plansData?.audienceStats.totalProfileViews || 0).toLocaleString('es-AR')}
@@ -1099,6 +1105,111 @@ function PublicitarSuiteContent() {
                     <span className="jl-display text-3xl font-bold tabular-nums text-[#ECEAE4]">
                       {plansData.ga4Stats.pageViews30d.toLocaleString('es-AR')}
                     </span>
+                  </div>
+                </div>
+
+                {/* Gráficos visuales de tráfico GA4 */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  {/* Gráfico 1: Evolución diaria últimos 14 días */}
+                  {plansData.ga4Stats.dailySeries14d && plansData.ga4Stats.dailySeries14d.length > 0 && (
+                    <div className="bg-[#121715] border border-white/[0.1] p-5 space-y-4">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <h3 className="text-sm font-bold text-[#ECEAE4]">
+                            Evolución diaria (últimos 14 días)
+                          </h3>
+                          <p className="text-[11px] text-[#8A948E]">
+                            Páginas vistas y usuarios por día en el sitio
+                          </p>
+                        </div>
+                        <span className="text-[11px] font-mono text-[#22C55E]">GA4 Live</span>
+                      </div>
+
+                      {(() => {
+                        const series = plansData.ga4Stats!.dailySeries14d!;
+                        const maxViews = Math.max(1, ...series.map((d) => d.pageViews));
+                        return (
+                          <div className="space-y-2">
+                            <div className="h-44 flex items-end gap-1.5 pt-4 border-b border-white/[0.1] pb-1">
+                              {series.map((pt) => {
+                                const heightPct = Math.max(6, Math.round((pt.pageViews / maxViews) * 100));
+                                return (
+                                  <div
+                                    key={pt.date}
+                                    title={`${pt.label}: ${pt.pageViews} vistas · ${pt.activeUsers} usuarios`}
+                                    className="flex-1 h-full flex flex-col justify-end items-center group"
+                                  >
+                                    <span className="text-[9px] font-mono text-[#22C55E] opacity-0 group-hover:opacity-100 transition-opacity mb-1 tabular-nums">
+                                      {pt.pageViews}
+                                    </span>
+                                    <div
+                                      style={{ height: `${heightPct}%` }}
+                                      className="w-full bg-[#22C55E]/75 group-hover:bg-[#22C55E] transition-colors"
+                                    />
+                                  </div>
+                                );
+                              })}
+                            </div>
+                            <div className="flex items-center justify-between text-[10px] font-mono text-[#6D7671]">
+                              <span>{series[0]?.label}</span>
+                              <span>{series[Math.floor(series.length / 2)]?.label}</span>
+                              <span>{series[series.length - 1]?.label}</span>
+                            </div>
+                          </div>
+                        );
+                      })()}
+                    </div>
+                  )}
+
+                  {/* Gráfico 2: Distribución de vistas por sección */}
+                  <div className="bg-[#121715] border border-white/[0.1] p-5 space-y-4">
+                    <div>
+                      <h3 className="text-sm font-bold text-[#ECEAE4]">
+                        Distribución de vistas por sección (30d)
+                      </h3>
+                      <p className="text-[11px] text-[#8A948E]">
+                        Comparativa real para elegir dónde concentrar tu pauta
+                      </p>
+                    </div>
+
+                    {(() => {
+                      const sv = plansData.ga4Stats!.sectionViews30d;
+                      const rows = [
+                        { id: 'empleos', label: 'Convocatorias y Pruebas', value: sv.empleos },
+                        { id: 'jugadores', label: 'Directorio de Futbolistas', value: sv.jugadores },
+                        { id: 'articulos', label: 'Editorial y Guías', value: sv.articulos },
+                        { id: 'profesionales', label: 'Cuerpo Técnico y Staff', value: sv.profesionales },
+                      ];
+                      const maxSec = Math.max(1, ...rows.map((r) => r.value));
+                      const totalSec = Math.max(
+                        1,
+                        rows.reduce((sum, r) => sum + r.value, 0)
+                      );
+                      return (
+                        <div className="space-y-3 pt-1">
+                          {rows.map((r) => {
+                            const widthPct = Math.max(4, Math.round((r.value / maxSec) * 100));
+                            const sharePct = Math.round((r.value / totalSec) * 100);
+                            return (
+                              <div key={r.id} className="space-y-1">
+                                <div className="flex items-center justify-between text-xs">
+                                  <span className="text-[#ECEAE4] font-medium">{r.label}</span>
+                                  <span className="font-mono text-[#22C55E] tabular-nums">
+                                    {r.value.toLocaleString('es-AR')} ({sharePct}%)
+                                  </span>
+                                </div>
+                                <div className="h-2.5 w-full bg-[#0A0D0C] border border-white/[0.08]">
+                                  <div
+                                    style={{ width: `${widthPct}%` }}
+                                    className="h-full bg-[#22C55E]"
+                                  />
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      );
+                    })()}
                   </div>
                 </div>
               </section>
