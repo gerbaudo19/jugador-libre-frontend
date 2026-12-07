@@ -163,9 +163,11 @@ function PublicitarSuiteContent() {
       };
     };
     audienceStats: {
+      totalUsers?: number;
       totalPlayers: number;
       totalClubsAndScouts: number;
       activeOpportunities: number;
+      totalApplications?: number;
       totalProfileViews: number;
       totalAdImpressions?: number;
       activeSponsorCampaigns?: number;
@@ -1003,74 +1005,7 @@ function PublicitarSuiteContent() {
            ================================================================= */}
         {activeTab === 'estadisticas' && (
           <div className="space-y-8">
-            <section className="space-y-4">
-              <div>
-                <h2 className="text-lg font-bold text-[#ECEAE4]">
-                  Registros reales de audiencia en Jugador Libre
-                </h2>
-                <p className="text-xs text-[#8A948E]">
-                  Datos consultados en tiempo real sobre nuestra base activa de futbolistas, clubes y convocatorias.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 lg:grid-cols-3 border border-white/[0.1] bg-[#121715] divide-y divide-x divide-white/[0.08]">
-                <div className="p-6 space-y-1">
-                  <div className="flex items-center gap-2 text-xs text-[#8A948E]">
-                    <Users className="w-4 h-4 text-[#22C55E]" /> Futbolistas con ficha digital
-                  </div>
-                  <div className="jl-display text-3xl font-bold tabular-nums">
-                    {(plansData?.audienceStats.totalPlayers || 0).toLocaleString('es-AR')}
-                  </div>
-                </div>
-
-                <div className="p-6 space-y-1">
-                  <div className="flex items-center gap-2 text-xs text-[#8A948E]">
-                    <Trophy className="w-4 h-4 text-[#22C55E]" /> Clubes, academias y scouts
-                  </div>
-                  <div className="jl-display text-3xl font-bold tabular-nums">
-                    {(plansData?.audienceStats.totalClubsAndScouts || 0).toLocaleString('es-AR')}
-                  </div>
-                </div>
-
-                <div className="p-6 space-y-1">
-                  <div className="flex items-center gap-2 text-xs text-[#8A948E]">
-                    <Briefcase className="w-4 h-4 text-[#22C55E]" /> Convocatorias activas hoy
-                  </div>
-                  <div className="jl-display text-3xl font-bold tabular-nums text-[#22C55E]">
-                    {(plansData?.audienceStats.activeOpportunities || 0).toLocaleString('es-AR')}
-                  </div>
-                </div>
-
-                <div className="p-6 space-y-1">
-                  <div className="flex items-center gap-2 text-xs text-[#8A948E]">
-                    <Eye className="w-4 h-4 text-[#22C55E]" /> Aperturas registradas de fichas
-                  </div>
-                  <div className="jl-display text-3xl font-bold tabular-nums">
-                    {(plansData?.audienceStats.totalProfileViews || 0).toLocaleString('es-AR')}
-                  </div>
-                </div>
-
-                <div className="p-6 space-y-1">
-                  <div className="flex items-center gap-2 text-xs text-[#8A948E]">
-                    <BarChart3 className="w-4 h-4 text-[#22C55E]" /> Impresiones servidas a sponsors
-                  </div>
-                  <div className="jl-display text-3xl font-bold tabular-nums">
-                    {(plansData?.audienceStats.totalAdImpressions || 0).toLocaleString('es-AR')}
-                  </div>
-                </div>
-
-                <div className="p-6 space-y-1">
-                  <div className="flex items-center gap-2 text-xs text-[#8A948E]">
-                    <Sparkles className="w-4 h-4 text-[#22C55E]" /> Campañas patrocinadas activas
-                  </div>
-                  <div className="jl-display text-3xl font-bold tabular-nums">
-                    {(plansData?.audienceStats.activeSponsorCampaigns || 0).toLocaleString('es-AR')}
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Tráfico verificado por Google Analytics (GA4) */}
+            {/* Tráfico verificado por Google Analytics (GA4) arriba de todo */}
             {plansData?.ga4Stats && (
               <section className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1214,6 +1149,87 @@ function PublicitarSuiteContent() {
                 </div>
               </section>
             )}
+
+            <section className="space-y-4">
+              <div>
+                <h2 className="text-lg font-bold text-[#ECEAE4]">
+                  Base activa en Jugador Libre
+                </h2>
+                <p className="text-xs text-[#8A948E]">
+                  Datos consultados en tiempo real sobre nuestra comunidad de futbolistas, clubes y convocatorias.
+                </p>
+              </div>
+
+              {(() => {
+                const st = plansData?.audienceStats;
+                const cards: Array<{ label: string; value: number; icon: React.ReactNode; highlight?: boolean }> = [
+                  {
+                    label: 'Futbolistas con ficha digital',
+                    value: st?.totalPlayers || 0,
+                    icon: <Users className="w-4 h-4 text-[#22C55E]" />,
+                  },
+                  {
+                    label: 'Convocatorias activas hoy',
+                    value: st?.activeOpportunities || 0,
+                    icon: <Briefcase className="w-4 h-4 text-[#22C55E]" />,
+                    highlight: true,
+                  },
+                  {
+                    label: 'Clubes, academias y scouts',
+                    value: st?.totalClubsAndScouts || 0,
+                    icon: <Trophy className="w-4 h-4 text-[#22C55E]" />,
+                  },
+                ];
+
+                if ((st?.totalUsers || 0) > 0) {
+                  cards.push({
+                    label: 'Cuentas registradas en la comunidad',
+                    value: st!.totalUsers!,
+                    icon: <CheckCircle2 className="w-4 h-4 text-[#22C55E]" />,
+                  });
+                }
+                if ((st?.totalApplications || 0) > 0) {
+                  cards.push({
+                    label: 'Postulaciones enviadas a clubes',
+                    value: st!.totalApplications!,
+                    icon: <Sparkles className="w-4 h-4 text-[#22C55E]" />,
+                  });
+                }
+                if ((st?.totalProfileViews || 0) > 0) {
+                  cards.push({
+                    label: 'Aperturas registradas de fichas',
+                    value: st!.totalProfileViews!,
+                    icon: <Eye className="w-4 h-4 text-[#22C55E]" />,
+                  });
+                }
+                if ((st?.totalAdImpressions || 0) > 0) {
+                  cards.push({
+                    label: 'Impresiones servidas a sponsors',
+                    value: st!.totalAdImpressions!,
+                    icon: <BarChart3 className="w-4 h-4 text-[#22C55E]" />,
+                  });
+                }
+
+                return (
+                  <div className="grid grid-cols-2 lg:grid-cols-3 border border-white/[0.1] bg-[#121715] divide-y divide-x divide-white/[0.08]">
+                    {cards.map((card) => (
+                      <div key={card.label} className="p-6 space-y-1">
+                        <div className="flex items-center gap-2 text-xs text-[#8A948E]">
+                          {card.icon} {card.label}
+                        </div>
+                        <div
+                          className={`jl-display text-3xl font-bold tabular-nums ${
+                            card.highlight ? 'text-[#22C55E]' : 'text-[#ECEAE4]'
+                          }`}
+                        >
+                          {card.value.toLocaleString('es-AR')}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                );
+              })()}
+            </section>
 
             {/* Desglose por sección */}
             <section className="space-y-4">

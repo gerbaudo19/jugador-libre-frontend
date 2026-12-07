@@ -839,9 +839,11 @@ export const adsApi = {
         };
       };
       audienceStats: {
+        totalUsers?: number;
         totalPlayers: number;
         totalClubsAndScouts: number;
         activeOpportunities: number;
+        totalApplications?: number;
         totalProfileViews: number;
         totalAdImpressions?: number;
         activeSponsorCampaigns?: number;
