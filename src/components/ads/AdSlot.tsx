@@ -365,16 +365,19 @@ export function AdSlot({ format, slotId, className = '', singleSlotIndex }: AdSl
     </a>
   );
 
-  const renderOpenSpotCard = (key: string) => (
+  const renderOpenSpotCard = (key: string, slotNumber: number) => (
     <Link
       key={key}
       href={contextualUrl}
       className="bg-[#16110D] border border-dashed border-[#F97316]/60 hover:border-[#FB923C] p-3 flex flex-col justify-between gap-2.5 group transition-colors min-h-[220px]"
     >
       <div className="w-full aspect-[6/5] bg-[#21150D] border border-[#F97316]/25 flex flex-col items-center justify-center text-center p-2">
+        <span className="text-[10px] font-mono uppercase tracking-wider text-[#FDBA74] mb-1">
+          {tx(`Espacio ${slotNumber} de 4`, `Slot ${slotNumber} of 4`)}
+        </span>
         <span className="text-xs font-bold text-[#FB923C]">300 × 250 px</span>
         <span className="text-[10px] text-[#FDBA74]/85 mt-1">
-          {tx('Espacio disponible', 'Available spot')}
+          {tx('Disponible', 'Available')}
         </span>
       </div>
       <div className="space-y-1">
@@ -427,11 +430,14 @@ export function AdSlot({ format, slotId, className = '', singleSlotIndex }: AdSl
         >
           <div className="flex items-center justify-between text-[11px] border-b border-[#F97316]/20 pb-2 mb-3 text-[#8A948E]">
             <span className="font-semibold text-[#FB923C]">
-              {tx(`Espacio en ${sectionInfo.labelEs}`, `Ad spot in ${sectionInfo.labelEn}`)}
+              {tx(
+                `Espacio ${singleSlotIndex + 1}/4 en ${sectionInfo.labelEs}`,
+                `Ad spot ${singleSlotIndex + 1}/4 in ${sectionInfo.labelEn}`
+              )}
             </span>
             <span className="font-mono text-[#FDBA74]/80">300 × 250 px</span>
           </div>
-          {renderOpenSpotCard(`single-open-${singleSlotIndex}`)}
+          {renderOpenSpotCard(`single-open-${singleSlotIndex}`, singleSlotIndex + 1)}
         </aside>
       );
     }
@@ -505,7 +511,7 @@ export function AdSlot({ format, slotId, className = '', singleSlotIndex }: AdSl
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {feedAds.map((ad) => renderNativeAdCard(ad))}
           {Array.from({ length: emptySlotsCount }).map((_, idx) =>
-            renderOpenSpotCard(`open-${idx}`)
+            renderOpenSpotCard(`open-${idx}`, feedAds.length + idx + 1)
           )}
         </div>
       </aside>
@@ -575,56 +581,28 @@ export function AdSlot({ format, slotId, className = '', singleSlotIndex }: AdSl
 
     return (
       <aside
-        aria-label={tx('Espacio publicitario disponible', 'Available ad space')}
+        aria-label={tx('Espacios publicitarios disponibles', 'Available ad spaces')}
         data-testid={format === 'in-feed' ? 'ad-slot-in-feed' : 'ad-slot-in-article'}
         data-ad-provider="self-promo"
-        className={`bg-gradient-to-br from-[#21150D] via-[#17120F] to-[#0E1311] text-[#ECEAE4] border border-[#F97316]/45 rounded-none p-5 sm:p-6 flex flex-col justify-between min-h-[250px] [contain:layout_style] ${className}`.trim()}
+        className={`bg-[#17120F] text-[#ECEAE4] border border-[#F97316]/45 rounded-none p-4 sm:p-5 flex flex-col justify-between min-h-[250px] [contain:layout_style] ${className}`.trim()}
       >
-        <div className="flex items-center justify-between text-[11px] border-b border-[#F97316]/20 pb-2.5">
+        <div className="flex items-center justify-between text-[11px] border-b border-[#F97316]/20 pb-2.5 mb-3.5">
           <span className="font-semibold text-[#FB923C]">
-            {tx(`Espacio en ${sectionInfo.labelEs}`, `Ad spot in ${sectionInfo.labelEn}`)}
+            {tx(
+              `4 espacios disponibles en ${sectionInfo.labelEs}`,
+              `4 available spots in ${sectionInfo.labelEn}`
+            )}
           </span>
-          <span className="font-mono text-[#FDBA74]/80">300 × 250 px</span>
+          <Link href={contextualUrl} className="text-[#FB923C] hover:underline font-medium">
+            {tx('Anunciar en esta sección', 'Advertise in this section')}
+          </Link>
         </div>
 
-        <Link href={contextualUrl} className="my-auto py-4 flex flex-col sm:flex-row items-center gap-4 group">
-          {/* Diagrama visual de tarjeta intercalada cada 6 */}
-          <div
-            aria-hidden="true"
-            className="w-full sm:w-28 h-24 p-2 bg-[#0A0D0C] border border-[#F97316]/30 grid grid-cols-2 gap-1.5 shrink-0"
-          >
-            <div className="bg-white/[0.07]" />
-            <div className="bg-white/[0.07]" />
-            <div className="col-span-2 bg-[#F97316]/25 border border-[#F97316] flex items-center justify-center text-[10px] font-bold text-[#FB923C]">
-              TU MARCA
-            </div>
-          </div>
-
-          <div className="space-y-1.5 text-left flex-1">
-            <h3 className="text-base font-bold text-[#ECEAE4] group-hover:text-[#FB923C] transition-colors">
-              {tx(
-                `Promocioná tu negocio acá en ${sectionInfo.labelEs}`,
-                `Promote your business right here in ${sectionInfo.labelEn}`
-              )}
-            </h3>
-            <p className="text-xs text-[#A0A8A3] leading-relaxed">
-              {tx(
-                'Aparecé cada 6 resultados frente a jugadores, familias y clubes. Tocá para simular cómo queda tu imagen y elegir 30, 90, 180 o 365 días.',
-                'Appear every 6 results in front of players and clubs. Click to preview your banner and book 30 to 365 days.'
-              )}
-            </p>
-          </div>
-        </Link>
-
-        <Link
-          href={contextualUrl}
-          className="inline-flex items-center justify-center px-4 py-2.5 bg-[#F97316] hover:bg-[#FB923C] text-[#0A0D0C] text-xs font-bold transition-colors"
-        >
-          {tx(
-            `Reservar este espacio en ${sectionInfo.labelEs}`,
-            `Book this spot in ${sectionInfo.labelEn}`
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {Array.from({ length: 4 }).map((_, idx) =>
+            renderOpenSpotCard(`self-open-${idx}`, idx + 1)
           )}
-        </Link>
+        </div>
       </aside>
     );
   }
