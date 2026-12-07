@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ALL_STAFF_ROLES } from '../../../constants/staff-departments';
 import { safeJsonLd } from '../../../lib/json-ld';
 import { parseVideoUrl } from '../../../lib/videoParser';
+import { buildLanguageAlternates, getOgLocale, getServerLocale } from '../../../i18n/seo';
 import { PublicProfileShellClient } from './PublicProfileShellClient';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
@@ -75,26 +76,23 @@ export async function generateMetadata({
     ? `Ficha profesional de ${fullName} (${profile.primary_position}). Licencias, trayectoria en clubes y contacto directo en Jugador Libre.`
     : `Ficha técnica de ${fullName}: ${profile.primary_position}, altura ${profile.height_cm || '---'} cm, pie ${profile.preferred_foot || 'hábil'}. Trayectoria y videos en Jugador Libre.`;
 
-  const url = `${baseUrl}/perfil/${params.id}`;
+  const locale = getServerLocale();
+  const alternates = buildLanguageAlternates(`/perfil/${params.id}`, locale, baseUrl);
+  const url = alternates.canonical;
 
   return {
     title: { absolute: cleanTitle },
     description: description.slice(0, 158),
     alternates: {
-      canonical: url,
-      languages: {
-        'es-AR': url,
-        es: url,
-        en: `${url}?lang=en`,
-        'x-default': url,
-      },
+      canonical: alternates.canonical,
+      languages: alternates.languages,
     },
     openGraph: {
       title: cleanTitle,
       description: description.slice(0, 158),
       url,
       siteName: 'Jugador Libre',
-      locale: 'es_AR',
+      locale: getOgLocale(locale),
       type: 'profile',
       images: [
         {

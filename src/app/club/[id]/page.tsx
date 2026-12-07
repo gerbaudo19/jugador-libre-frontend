@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ScoutProfile } from '../../../types/scout';
 import { safeJsonLd } from '../../../lib/json-ld';
+import { buildLanguageAlternates, getOgLocale, getServerLocale } from '../../../i18n/seo';
 import { PublicClubShellClient } from './PublicClubShellClient';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
@@ -57,26 +58,23 @@ export async function generateMetadata({
   const cleanTitle = `${rawBody.length > maxBody ? rawBody.slice(0, maxBody).trim() : rawBody}${suffix}`;
 
   const description = `${profile.organizationName} — ${profile.city}, ${profile.country}. Perfil institucional, convocatorias y membrete oficial de captación en Jugador Libre.`;
-  const url = `${baseUrl}/club/${params.id}`;
+  const locale = getServerLocale();
+  const alternates = buildLanguageAlternates(`/club/${params.id}`, locale, baseUrl);
+  const url = alternates.canonical;
 
   return {
     title: { absolute: cleanTitle },
     description: description.slice(0, 158),
     alternates: {
-      canonical: url,
-      languages: {
-        'es-AR': url,
-        es: url,
-        en: `${url}?lang=en`,
-        'x-default': url,
-      },
+      canonical: alternates.canonical,
+      languages: alternates.languages,
     },
     openGraph: {
       title: cleanTitle,
       description: description.slice(0, 158),
       url,
       siteName: 'Jugador Libre',
-      locale: 'es_AR',
+      locale: getOgLocale(locale),
       type: 'profile',
       images: [
         {

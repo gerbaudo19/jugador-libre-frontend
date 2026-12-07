@@ -129,4 +129,25 @@ describe('🔍 SEO & GOOGLE SEARCH CONSOLE REMEDIATION SUITE', () => {
     assert.equal(isAdAllowedOnPathname('/en/perfil/123'), false);
     assert.equal(isAdAllowedOnPathname('/en/admin'), false);
   });
+
+  it('Elimina referencias legacy ?lang=en en alternates y consolida ?lang= via 301 en middleware.ts', () => {
+    const publicRoutes = [
+      path.join(appDir, 'club', '[id]', 'page.tsx'),
+      path.join(appDir, 'perfil', '[id]', 'page.tsx'),
+      path.join(appDir, 'donar', 'page.tsx'),
+      path.join(appDir, 'terminos', 'page.tsx'),
+      path.join(appDir, 'privacidad', 'page.tsx'),
+      path.join(appDir, 'empleos', '[id]', 'page.tsx'),
+      path.join(appDir, 'articulos', '[slug]', 'page.tsx'),
+    ];
+
+    for (const file of publicRoutes) {
+      const src = fs.readFileSync(file, 'utf8');
+      assert.doesNotMatch(src, /\?lang=/, `Referencia legacy ?lang= detectada en ${file}`);
+      assert.match(src, /buildLanguageAlternates/, `Falta buildLanguageAlternates en ${file}`);
+    }
+
+    const middlewareSrc = fs.readFileSync(path.join(frontendRoot, 'src', 'middleware.ts'), 'utf8');
+    assert.match(middlewareSrc, /NextResponse\.redirect\(redirectUrl,\s*301\)/);
+  });
 });
