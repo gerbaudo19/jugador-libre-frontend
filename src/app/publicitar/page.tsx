@@ -170,6 +170,20 @@ function PublicitarSuiteContent() {
       totalAdImpressions?: number;
       activeSponsorCampaigns?: number;
     };
+    ga4Stats?: {
+      propertyId: string;
+      periodLabel: string;
+      activeUsers30d: number;
+      sessions30d: number;
+      pageViews30d: number;
+      sectionViews30d: {
+        empleos: number;
+        jugadores: number;
+        profesionales: number;
+        articulos: number;
+      };
+      updatedAt: string;
+    } | null;
   } | null>(null);
 
   // Estado de Simulador en Pestaña 1
@@ -1050,6 +1064,46 @@ function PublicitarSuiteContent() {
               </div>
             </section>
 
+            {/* Tráfico verificado por Google Analytics (GA4) */}
+            {plansData?.ga4Stats && (
+              <section className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 className="text-lg font-bold text-[#ECEAE4]">
+                      Tráfico web verificado por Google Analytics
+                    </h2>
+                    <p className="text-xs text-[#8A948E]">
+                      Medición oficial de {plansData.ga4Stats.periodLabel.toLowerCase()} en jugadorlibre.com
+                    </p>
+                  </div>
+                  <span className="px-2.5 py-1 bg-[#15221B] border border-[#22C55E]/40 text-[#22C55E] text-[11px] font-mono">
+                    GA4 · {plansData.ga4Stats.periodLabel}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 border border-[#22C55E]/30 bg-[#121715] divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
+                  <div className="p-6 space-y-1">
+                    <span className="text-xs text-[#8A948E] block">Usuarios únicos (30 días)</span>
+                    <span className="jl-display text-3xl font-bold tabular-nums text-[#22C55E]">
+                      {plansData.ga4Stats.activeUsers30d.toLocaleString('es-AR')}
+                    </span>
+                  </div>
+                  <div className="p-6 space-y-1">
+                    <span className="text-xs text-[#8A948E] block">Sesiones totales (30 días)</span>
+                    <span className="jl-display text-3xl font-bold tabular-nums text-[#ECEAE4]">
+                      {plansData.ga4Stats.sessions30d.toLocaleString('es-AR')}
+                    </span>
+                  </div>
+                  <div className="p-6 space-y-1">
+                    <span className="text-xs text-[#8A948E] block">Páginas vistas (30 días)</span>
+                    <span className="jl-display text-3xl font-bold tabular-nums text-[#ECEAE4]">
+                      {plansData.ga4Stats.pageViews30d.toLocaleString('es-AR')}
+                    </span>
+                  </div>
+                </div>
+              </section>
+            )}
+
             {/* Desglose por sección */}
             <section className="space-y-4">
               <h2 className="text-lg font-bold text-[#ECEAE4]">
@@ -1059,20 +1113,21 @@ function PublicitarSuiteContent() {
                 {(['empleos', 'jugadores', 'profesionales', 'articulos'] as AdTargetSection[]).map(
                   (sec) => {
                     const meta = plansData?.sections?.[sec];
-                    const slot = plansData?.placements.feed_native.bySection?.[sec];
+                    const gaViews =
+                      sec !== 'all' ? plansData?.ga4Stats?.sectionViews30d?.[sec] : undefined;
                     return (
                       <div
                         key={sec}
                         className="bg-[#121715] border border-white/[0.1] p-5 flex flex-col justify-between gap-4"
                       >
                         <div className="space-y-1.5">
-                          <div className="flex items-center justify-between">
+                          <div className="flex items-center justify-between gap-2">
                             <h3 className="text-base font-bold text-[#ECEAE4]">
                               {meta?.label || SECTION_LABELS[sec]}
                             </h3>
-                            {slot && (
+                            {typeof gaViews === 'number' && gaViews > 0 && (
                               <span className="text-xs font-mono text-[#22C55E]">
-                                {slot.availableSlots}/{slot.maxSlots} disponibles
+                                {gaViews.toLocaleString('es-AR')} vistas / 30d
                               </span>
                             )}
                           </div>

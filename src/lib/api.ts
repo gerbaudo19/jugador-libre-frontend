@@ -846,6 +846,20 @@ export const adsApi = {
         totalAdImpressions?: number;
         activeSponsorCampaigns?: number;
       };
+      ga4Stats?: {
+        propertyId: string;
+        periodLabel: string;
+        activeUsers30d: number;
+        sessions30d: number;
+        pageViews30d: number;
+        sectionViews30d: {
+          empleos: number;
+          jugadores: number;
+          profesionales: number;
+          articulos: number;
+        };
+        updatedAt: string;
+      } | null;
     }>
   > {
     return request('/ads/plans', { method: 'GET' });
