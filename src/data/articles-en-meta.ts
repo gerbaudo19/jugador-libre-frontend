@@ -5,6 +5,31 @@ export interface ArticleEnMeta {
 }
 
 export const ARTICLES_EN_META: Record<string, ArticleEnMeta> = {
+  'pruebas-futbol-mexico-2027-visorias-liga-mx-expansion-tdp': {
+    title: 'Football tryouts in Mexico 2027: Liga MX, Expansion & TDP guide',
+    description: 'Complete guide to football tryouts (visorias) in Mexico for 2027: Liga MX youth academies, Expansion MX, and TDP requirements, age brackets, and how to apply free.',
+    author: 'Jugador Libre Editorial Desk',
+  },
+  'pruebas-y-empleo-futbol-espana-2027-clubes-academias-rfef': {
+    title: 'Football trials & jobs in Spain 2027: RFEF clubs & academies guide',
+    description: 'How to access player trials and coaching jobs in Spain for 2027: Primera, Segunda and Tercera RFEF, regional leagues, EU passport rules, and academy opportunities.',
+    author: 'Jugador Libre Editorial Desk',
+  },
+  'pruebas-futbol-chile-peru-colombia-2027-captacion-sudamerica': {
+    title: 'Football trials in Chile, Peru & Colombia 2027: regional guide',
+    description: 'How to find open football trials and club opportunities across Chile, Peru, Colombia, Ecuador, and Venezuela in 2027: youth leagues, Copa Federacion, and requirements.',
+    author: 'Jugador Libre Editorial Desk',
+  },
+  'como-conseguir-club-futbol-exterior-pasaporte-cv-video-2027': {
+    title: 'How to sign for a football club abroad in 2027: CV & highlight video',
+    description: 'Step-by-step guide for free-agent footballers looking to play abroad in 2027: bilingual sports CV, highlight reel structure, EU passport, and safe club applications.',
+    author: 'Jugador Libre Editorial Desk',
+  },
+  'trabajo-entrenadores-preparadores-fisicos-cuerpo-tecnico-latam-espana-2027': {
+    title: 'Football coaching & staff job board 2027: Latam & Spain',
+    description: 'Job openings and career guide for football head coaches, fitness coaches, goalkeeper coaches, video analysts, and kit managers across Latin America and Spain.',
+    author: 'Jugador Libre Editorial Desk',
+  },
   'como-encontrar-jugadores-libres-2027-guia-clubes-captacion': {
     title: 'How to find free-agent football players for the 2027 season: official guide for clubs, coaches, and scouts',
     description: 'Discover how to recruit free-agent players with verified biometrics, highlight reels, and free-agency clearance for the 2027 pre-season. Register your club free on Jugador Libre to unlock direct contact.',

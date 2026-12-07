@@ -3,6 +3,186 @@ import { ARTICLES_EN_CONTENT_P3 } from './articles-en-content-p3';
 import { ARTICLES_EN_CONTENT_P4 } from './articles-en-content-p4';
 
 export const ARTICLES_EN_CONTENT: Record<string, string> = {
+  'pruebas-futbol-mexico-2027-visorias-liga-mx-expansion-tdp': `# Football tryouts in Mexico 2027: Liga MX, Expansion & TDP guide
+
+Every season, thousands of young footballers across Mexico look for a real shot at official tryouts (**visorias**) in **Liga MX, Liga de Expansión MX, Liga Premier, and Liga TDP (Third Professional Division)**. However, between fake social media posts, expired dates, and lack of scout follow-up, many talented players miss out before stepping onto the pitch.
+
+In this guide we cover everything you need to prepare for **2027 tryouts in Mexico**, which age brackets clubs evaluate, and how to keep your scouting profile visible year-round.
+
+---
+
+## 1. League structure and where to find real tryouts in Mexico
+
+Depending on your age and playing background, your path in Mexican football typically starts in one of these tiers:
+
+- **Liga MX Youth Academies (U14, U16, U18 & U23)**: official trials hosted by top-flight clubs at their training complexes or regional scouting tours.
+- **Liga de Expansión MX & Liga Premier (Serie A & B)**: prime showcase for players aged 18 to 24 with academy pedigree seeking a professional contract.
+- **Liga TDP (Third Professional Division)**: Mexico’s largest federal youth pipeline, with hundreds of clubs nationwide opening tryouts in December, January, and July.
+
+---
+
+## 2. Required documents and matchday checklist
+
+To avoid being turned away over paperwork on trial day, always bring:
+
+1. **Official ID and CURP / birth certificate** (signed parental waiver required for minors).
+2. **Recent medical clearance** certifying fitness for high-performance football.
+3. **Neutral training kit**: plain white or black shirt with no rival club crests, dark shorts, long socks, shin guards, and cleats for grass/turf.
+4. **Digital Technical Profile with highlight video**: scouts watch hundreds of trialists in short 20-minute scrimmages; sharing a QR code or link with your match highlights speeds up callbacks.
+
+> 💡 **Looking for active clubs or tryouts in Mexico?**  
+> Create your free **Digital Sports Profile with QR code & highlight video** on **[Jugador Libre](https://jugadorlibre.com/registro)** so clubs and scouts across Mexico can find you by position, age, and state.
+
+---
+
+## 3. Red flags: spotting real tryouts vs. scams
+
+Official club trials **never guarantee contracts in exchange for upfront fees**. Stay away from personal bank transfer requests with no club backing, missing training ground addresses, or promises of direct European signings without an on-pitch evaluation.
+
+> ⚽ **Browse verified openings and clubs**:  
+> Check active trials for players and coaching staff at **[jugadorlibre.com/empleos](https://jugadorlibre.com/empleos)** and apply in one click.
+`,
+  'pruebas-y-empleo-futbol-espana-2027-clubes-academias-rfef': `# Football trials & jobs in Spain 2027: RFEF clubs & academies guide
+
+Spain remains one of the world’s top destinations for both **free-agent footballers** and **head coaches, fitness coaches, and analysts**. From Primera, Segunda, and Tercera Federación (RFEF) to regional tiers (Preferente and Autonómica) and international academies in Madrid, Barcelona, Valencia, or Andalusia, Spanish football offers competitive opportunities year-round.
+
+If you plan to play or work in Spanish football during the **2026/2027 season**, here is what clubs actually look for.
+
+---
+
+## 1. Key tiers in Spanish football to trial or sign
+
+- **Primera, Segunda & Tercera RFEF**: semi-pro and professional football with high tactical demands; squads are mostly built between June and August, with targeted winter window additions in January.
+- **Regional & Youth Divisions (División de Honor / Liga Nacional)**: strong entry points for U19 and senior players seeking immediate competitive minutes.
+- **High-performance academies & grassroots clubs**: regularly hire licensed coaches (UEFA / RFEF), goalkeeper coaches, and rehab specialists.
+
+---
+
+## 2. EU passport, visas, and international clearance
+
+One of the top filters Spanish clubs check on **[Jugador Libre](https://jugadorlibre.com/jugadores)** is eligibility:
+
+1. **European Union (EU) passport** or legal work residency: allows club registration without using a non-EU quota spot in RFEF competitions.
+2. **Free-agency release & FIFA ITC (International Transfer Certificate)**: if you last played federated football abroad, keep your previous club records ready to process international clearance.
+3. **Student visa pathway**: many young players combine university or sports management studies in Spain with federated regional league play.
+
+> 🌍 **Highlight your EU passport on your profile**  
+> On **[Jugador Libre](https://jugadorlibre.com/registro)** you can flag **EU passport availability and willingness to relocate**, the exact filter European scouts check first.
+
+---
+
+## 3. Building a profile that stands out to Spanish sporting directors
+
+Spanish sporting directors value **decision-making, tactical positioning, and ball retention** over isolated tricks:
+
+- Edit a **2 to 4 minute highlight video** showing complete actions (first touch under pressure, defensive body shape, cover, and clean build-up passes).
+- List your exact biometrics and last 3 clubs clearly in both Spanish and English.
+
+> ⚽ **Connect with clubs across Spain and Latin America**:  
+> Build your free profile or check active openings at **[jugadorlibre.com/empleos](https://jugadorlibre.com/empleos)**.
+`,
+  'pruebas-futbol-chile-peru-colombia-2027-captacion-sudamerica': `# Football trials in Chile, Peru & Colombia 2027: regional guide
+
+South American talent spans the entire continent. Every week thousands of players and coaches from **Chile, Peru, Colombia, Ecuador, Venezuela, Uruguay, and Paraguay** search for open club tryouts, youth academy intake dates, and coaching staff vacancies ahead of the **2027 season**.
+
+Here is how recruitment works across these key markets and how to apply directly without relying on informal middlemen.
+
+---
+
+## 1. Where the real opportunities are by country
+
+- **Chile (Fútbol Joven ANFP, Segunda División & Tercera A/B)**: between December and March, clubs hold open trials for Proyección, U18, U16, and Tercera División squads.
+- **Peru (Copa Federación, Liga 2, Liga 3 & Copa Perú)**: intense recruiting between January and April for youth players as well as grassroots coaches, fitness coaches, and goalkeeper coaches holding FPF/CONMEBOL licenses.
+- **Colombia, Ecuador & Venezuela (National U17/U20 leagues, Second Division & academies)**: feeder clubs constantly scout pacey wingers, tall center-backs, and box-to-box midfielders with updated match footage.
+
+---
+
+## 2. What South American scouts look for in 2027
+
+Beyond technical skill, academy directors and head coaches prioritize:
+
+1. **Off-the-ball intensity**: counter-pressing work rate and tactical discipline over 90 minutes.
+2. **Verified physical profile**: accurate height, weight, and athleticism for your position.
+3. **Relocation readiness**: regional clubs value players ready to train immediately.
+
+> 💡 **Publish your free technical profile from any country**  
+> On **[Jugador Libre](https://jugadorlibre.com/registro)** you can enter your country, city, age group, club history, and YouTube/Vimeo highlights in under 5 minutes.
+
+---
+
+## 3. Finding active trials in your country
+
+Inside the **[Jugador Libre Opportunity Explorer](https://jugadorlibre.com/empleos)**, clubs and academies from **Argentina, Uruguay, Peru, Venezuela, Colombia, Chile, Mexico, and Spain** publish both **player trials** and **coaching staff jobs**.
+
+1. Filter by country, position, and opportunity type (*Open Trial*, *Club Offer*, or *Coaching Staff*).
+2. Apply in one click using your Digital Technical Profile.
+3. If you represent a club or academy, post your trials free at **[jugadorlibre.com/empleos/nueva](https://jugadorlibre.com/empleos/nueva)**.
+`,
+  'como-conseguir-club-futbol-exterior-pasaporte-cv-video-2027': `# How to sign for a football club abroad in 2027: CV & highlight video
+
+Landing a contract abroad—whether across Latin America, the United States, Europe, or emerging leagues—is the goal of thousands of free-agent footballers. When a foreign sporting director receives dozens of messages every day, **how you package your profile decides whether you get watched or skipped**.
+
+---
+
+## 1. The 4 details foreign clubs check in the first 30 seconds
+
+1. **Bilingual profile (Spanish / English)**: if your sports CV is only in Spanish, clubs in the US, Europe, or Asia often skip it.
+2. **Clear contract status**: state your **free-agency clearance**, last official match date, and whether you hold an **EU passport** or dual citizenship.
+3. **Sharp highlight reel (3–4 minutes max)**:
+   - Put your most decisive actions in the first 40 seconds.
+   - Use wide-angle match footage showing tactical positioning.
+   - Include defensive recovery and off-ball work if you are a defender or midfielder.
+4. **Verified biometrics**: exact age, height in cm, weight, and preferred foot.
+
+---
+
+## 2. Your automatic bilingual profile on Jugador Libre
+
+On **[Jugador Libre](https://jugadorlibre.com)** your public profile is automatically available in **Spanish (\`/perfil/...\`) and English (\`/en/perfil/...\`)**, ready to share via WhatsApp, email, or LinkedIn with any club worldwide.
+
+You also get a **Digital Sports Credential with QR code** so scouts can pull up your stats and videos on the spot.
+
+> 🌐 **Build your international profile in minutes**  
+> Sign up free at **[jugadorlibre.com/registro](https://jugadorlibre.com/registro)**, add your YouTube highlights, and turn on **willingness to relocate abroad**.
+
+---
+
+## 3. Stay safe from fake overseas agents
+
+- Never wire upfront money for "guaranteed contracts" abroad without verifying the club’s official website and federation registration.
+- Prioritize direct applications to verified clubs inside the **[Opportunity Explorer](https://jugadorlibre.com/empleos)**.
+`,
+  'trabajo-entrenadores-preparadores-fisicos-cuerpo-tecnico-latam-espana-2027': `# Football coaching & staff job board 2027: Latam & Spain
+
+Football recruitment isn’t only for players. Ahead of every season, clubs and academies across **Argentina, Uruguay, Peru, Venezuela, Colombia, Chile, Mexico, and Spain** need qualified coaching and backroom professionals.
+
+Today, the most in-demand staff roles on **[Jugador Libre](https://jugadorlibre.com/profesionales)** include:
+- **Head Coaches** (grassroots, youth academies, and senior squads)
+- **Fitness & Conditioning Coaches** and injury rehab specialists
+- **Goalkeeper Coaches**
+- **Tactical Video Analysts & Scouts**
+- **Physiotherapists, Sports Nutritionists & Kit Managers**
+
+---
+
+## 1. What clubs and academies require when hiring staff
+
+1. **Valid coaching license**: CONMEBOL / ATFA licenses (C, B, A, PRO) in South America, FMF / ENDIT in Mexico, or UEFA / RFEF badges in Spain.
+2. **Clear track record by age group**: specify whether you coached U13–U18 academies, reserve squads, or senior divisions.
+3. **Modern methodology**: video analysis software, workload tracking, and structured session planning.
+
+---
+
+## 2. Apply directly without closed networks
+
+In the **[Coaching & Staff Directory](https://jugadorlibre.com/profesionales)** you can build a dedicated profile listing your department, licenses, years of experience, and former clubs.
+
+- Whenever a club posts a vacancy in **[Job Opportunities](https://jugadorlibre.com/empleos)**, you can apply in one click with your sports CV.
+- Verified clubs and academies also search the directory directly by specialty, country, and city.
+
+> 📋 **Are you a Coach, Fitness Coach, Goalkeeper Coach, or Analyst?**  
+> Create your free professional profile at **[jugadorlibre.com/registro](https://jugadorlibre.com/registro)** and browse active staff openings at **[jugadorlibre.com/empleos](https://jugadorlibre.com/empleos)**.
+`,
   'como-encontrar-jugadores-libres-2027-guia-clubes-captacion': `# How to find free-agent football players for the 2027 season: official guide for clubs, coaches, and scouts
 
 Building a competitive squad ahead of the **2027 pre-season and official league calendar** is one of the toughest challenges facing sporting directors, head coaches, academy coordinators, and club boards. Every off-season brings the same bottleneck: hundreds of scattered social media messages, incomplete player details, broken video links, and tight deadlines to fill key tactical roles before pre-season camp begins.
