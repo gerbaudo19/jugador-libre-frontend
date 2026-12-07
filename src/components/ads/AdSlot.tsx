@@ -67,6 +67,11 @@ export interface AdSlotProps {
   format: AdSlotFormat;
   slotId?: string;
   className?: string;
+  /**
+   * Cuando se indica (0..3), renderiza una única tarjeta (anuncio o espacio libre)
+   * en lugar de la grilla 4x1. Ideal para intercalar de a 1 anuncio en móvil.
+   */
+  singleSlotIndex?: number;
 }
 
 declare global {
@@ -193,7 +198,7 @@ const AdsterraIframe = React.memo(function AdsterraIframe({
  * - Reserva altura mínima fija (`min-h`) y contención CSS (`contain: layout style`) para garantizar CLS = 0.
  * - Para Adsterra aísla cada bloque en un iframe `srcDoc` evitando colisiones de `atOptions` en navegación SPA.
  */
-export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
+export function AdSlot({ format, slotId, className = '', singleSlotIndex }: AdSlotProps) {
   const pathname = usePathname();
   const { tx } = useLanguage();
   const reactId = useId();
@@ -261,6 +266,10 @@ export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
         ? directAd
           ? [directAd.id]
           : []
+        : singleSlotIndex !== undefined
+        ? feedAds[singleSlotIndex]
+          ? [feedAds[singleSlotIndex].id]
+          : []
         : feedAds.map((a) => a.id);
 
     if (activeIds.length === 0 || typeof window === 'undefined') return;
@@ -270,6 +279,7 @@ export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
 
     const observer = new IntersectionObserver(
       (entries) => {
+        if (el.offsetParent === null) return;
         if (entries.some((e) => e.isIntersecting)) {
           impressionTrackedRef.current = trackingKey;
           for (const adId of activeIds) {
@@ -285,7 +295,7 @@ export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [directAd, feedAds, format]);
+  }, [directAd, feedAds, format, singleSlotIndex]);
 
   useEffect(() => {
     if (!shouldRenderAdsterra || typeof window === 'undefined') return;
@@ -321,6 +331,115 @@ export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
       keepalive: true,
     }).catch(() => {});
   };
+
+  const renderNativeAdCard = (ad: PublicServeAdItem) => (
+    <a
+      key={ad.id}
+      href={ad.adTargetUrl || contextualUrl}
+      target="_blank"
+      rel="sponsored noopener noreferrer"
+      onClick={() => handleDirectAdClick(ad.id)}
+      className="bg-[#0E1311] border border-white/[0.1] hover:border-[#22C55E]/60 p-3 flex flex-col justify-between gap-2.5 group transition-colors"
+    >
+      <div className="space-y-2">
+        {ad.adImageDesktopUrl && (
+          <img
+            src={ad.adImageDesktopUrl}
+            alt={ad.adTitle || ad.advertiserName}
+            className="w-full aspect-[6/5] object-cover border border-white/[0.08]"
+          />
+        )}
+        <div className="text-[10px] font-mono text-[#8A948E] truncate">
+          {ad.advertiserName}
+        </div>
+        <h3 className="text-xs sm:text-sm font-bold text-[#ECEAE4] group-hover:text-[#22C55E] transition-colors line-clamp-2">
+          {ad.adTitle}
+        </h3>
+        <p className="text-[11px] text-[#A0A8A3] leading-snug line-clamp-2">
+          {ad.adDescription}
+        </p>
+      </div>
+      <span className="inline-flex items-center justify-center w-full py-2 px-3 bg-[#22C55E] text-[#0A0D0C] text-[11px] font-bold">
+        {ad.adCtaLabel || tx('Conocer más', 'Learn more')}
+      </span>
+    </a>
+  );
+
+  const renderOpenSpotCard = (key: string) => (
+    <Link
+      key={key}
+      href={contextualUrl}
+      className="bg-[#0E1311] border border-dashed border-[#22C55E]/35 hover:border-[#22C55E] p-3 flex flex-col justify-between gap-2.5 group transition-colors min-h-[220px]"
+    >
+      <div className="w-full aspect-[6/5] bg-[#131C18] border border-white/[0.06] flex flex-col items-center justify-center text-center p-2">
+        <span className="text-xs font-bold text-[#22C55E]">300 × 250 px</span>
+        <span className="text-[10px] text-[#8A948E] mt-1">
+          {tx('Espacio disponible', 'Available spot')}
+        </span>
+      </div>
+      <div className="space-y-1">
+        <div className="text-xs font-bold text-[#ECEAE4] group-hover:text-[#22C55E]">
+          {tx('Tu marca acá', 'Your brand here')}
+        </div>
+        <p className="text-[11px] text-[#8A948E] leading-snug">
+          {tx(`Visible en ${sectionInfo.labelEs}`, `Shown in ${sectionInfo.labelEn}`)}
+        </p>
+      </div>
+      <span className="inline-flex items-center justify-center w-full py-2 px-3 bg-[#16211B] border border-[#22C55E]/40 text-[#22C55E] group-hover:bg-[#22C55E] group-hover:text-[#0A0D0C] text-[11px] font-bold transition-colors">
+        {tx('Reservar espacio', 'Book spot')}
+      </span>
+    </Link>
+  );
+
+  // Modo tarjeta individual (móvil): muestra 1 solo anuncio o 1 espacio libre en la posición indicada
+  if (format !== 'horizontal' && singleSlotIndex !== undefined) {
+    const singleAd = feedAds[singleSlotIndex];
+    if (singleAd) {
+      return (
+        <aside
+          ref={directBoxRef}
+          aria-label={tx('Espacio publicitario', 'Advertisement')}
+          data-testid={format === 'in-feed' ? 'ad-slot-in-feed' : 'ad-slot-in-article'}
+          data-ad-provider="direct"
+          className={`bg-[#121715] text-[#ECEAE4] border border-white/[0.12] rounded-none p-4 flex flex-col justify-between min-h-[250px] [contain:layout_style] ${className}`.trim()}
+        >
+          <div className="flex items-center justify-between text-[11px] border-b border-white/[0.08] pb-2 mb-3 text-[#8A948E]">
+            <span>{tx('Patrocinado', 'Sponsored')}</span>
+            <Link href={contextualUrl} className="text-[#22C55E] hover:underline font-medium">
+              {tx('Anunciar acá', 'Advertise here')}
+            </Link>
+          </div>
+          {renderNativeAdCard(singleAd)}
+        </aside>
+      );
+    }
+
+    if (
+      directAdsLoaded &&
+      (feedAds.length > 0 || (!shouldRenderAdsense && !shouldRenderAdsterra))
+    ) {
+      return (
+        <aside
+          aria-label={tx('Espacio publicitario disponible', 'Available ad space')}
+          data-testid={format === 'in-feed' ? 'ad-slot-in-feed' : 'ad-slot-in-article'}
+          data-ad-provider="self-promo"
+          className={`bg-[#121715] text-[#ECEAE4] border border-white/[0.12] rounded-none p-4 flex flex-col justify-between min-h-[250px] [contain:layout_style] ${className}`.trim()}
+        >
+          <div className="flex items-center justify-between text-[11px] border-b border-white/[0.08] pb-2 mb-3 text-[#8A948E]">
+            <span className="font-semibold text-[#22C55E]">
+              {tx(`Espacio en ${sectionInfo.labelEs}`, `Ad spot in ${sectionInfo.labelEn}`)}
+            </span>
+            <span className="font-mono">300 × 250 px</span>
+          </div>
+          {renderOpenSpotCard(`single-open-${singleSlotIndex}`)}
+        </aside>
+      );
+    }
+
+    if (singleSlotIndex > 0) {
+      return null;
+    }
+  }
 
   if (directAd) {
     if (format === 'horizontal') {
@@ -384,64 +503,10 @@ export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {feedAds.map((ad) => (
-            <a
-              key={ad.id}
-              href={ad.adTargetUrl || contextualUrl}
-              target="_blank"
-              rel="sponsored noopener noreferrer"
-              onClick={() => handleDirectAdClick(ad.id)}
-              className="bg-[#0E1311] border border-white/[0.1] hover:border-[#22C55E]/60 p-3 flex flex-col justify-between gap-2.5 group transition-colors"
-            >
-              <div className="space-y-2">
-                {ad.adImageDesktopUrl && (
-                  <img
-                    src={ad.adImageDesktopUrl}
-                    alt={ad.adTitle || ad.advertiserName}
-                    className="w-full aspect-[6/5] object-cover border border-white/[0.08]"
-                  />
-                )}
-                <div className="text-[10px] font-mono text-[#8A948E] truncate">
-                  {ad.advertiserName}
-                </div>
-                <h3 className="text-xs sm:text-sm font-bold text-[#ECEAE4] group-hover:text-[#22C55E] transition-colors line-clamp-2">
-                  {ad.adTitle}
-                </h3>
-                <p className="text-[11px] text-[#A0A8A3] leading-snug line-clamp-2">
-                  {ad.adDescription}
-                </p>
-              </div>
-              <span className="inline-flex items-center justify-center w-full py-2 px-3 bg-[#22C55E] text-[#0A0D0C] text-[11px] font-bold">
-                {ad.adCtaLabel || tx('Conocer más', 'Learn more')}
-              </span>
-            </a>
-          ))}
-
-          {Array.from({ length: emptySlotsCount }).map((_, idx) => (
-            <Link
-              key={`open-${idx}`}
-              href={contextualUrl}
-              className="bg-[#0E1311] border border-dashed border-[#22C55E]/35 hover:border-[#22C55E] p-3 flex flex-col justify-between gap-2.5 group transition-colors min-h-[220px]"
-            >
-              <div className="w-full aspect-[6/5] bg-[#131C18] border border-white/[0.06] flex flex-col items-center justify-center text-center p-2">
-                <span className="text-xs font-bold text-[#22C55E]">300 × 250 px</span>
-                <span className="text-[10px] text-[#8A948E] mt-1">
-                  {tx('Espacio disponible', 'Available spot')}
-                </span>
-              </div>
-              <div className="space-y-1">
-                <div className="text-xs font-bold text-[#ECEAE4] group-hover:text-[#22C55E]">
-                  {tx('Tu marca acá', 'Your brand here')}
-                </div>
-                <p className="text-[11px] text-[#8A948E] leading-snug">
-                  {tx(`Visible en ${sectionInfo.labelEs}`, `Shown in ${sectionInfo.labelEn}`)}
-                </p>
-              </div>
-              <span className="inline-flex items-center justify-center w-full py-2 px-3 bg-[#16211B] border border-[#22C55E]/40 text-[#22C55E] group-hover:bg-[#22C55E] group-hover:text-[#0A0D0C] text-[11px] font-bold transition-colors">
-                {tx('Reservar espacio', 'Book spot')}
-              </span>
-            </Link>
-          ))}
+          {feedAds.map((ad) => renderNativeAdCard(ad))}
+          {Array.from({ length: emptySlotsCount }).map((_, idx) =>
+            renderOpenSpotCard(`open-${idx}`)
+          )}
         </div>
       </aside>
     );

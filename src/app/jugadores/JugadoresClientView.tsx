@@ -810,11 +810,18 @@ export function JugadoresClientView() {
                     )}
                   </div>
                 </div>
+                {(index + 1) % 3 === 0 && index < players.length - 1 && (
+                  <div className="col-span-1 md:hidden">
+                    <AdSlot
+                      format="in-feed"
+                      singleSlotIndex={Math.floor(index / 3) % 4}
+                    />
+                  </div>
+                )}
                 {(index + 1) % 6 === 0 && index < players.length - 1 && (
-                  <AdSlot
-                    format="in-feed"
-                    className="col-span-1 md:col-span-2 lg:col-span-3"
-                  />
+                  <div className="hidden md:block col-span-1 md:col-span-2 lg:col-span-3">
+                    <AdSlot format="in-feed" />
+                  </div>
                 )}
                 </React.Fragment>
               );
