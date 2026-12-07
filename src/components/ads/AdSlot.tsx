@@ -202,6 +202,7 @@ export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
   const impressionTrackedRef = useRef<string | null>(null);
   const [isDesktop, setIsDesktop] = useState<boolean | null>(null);
   const [directAd, setDirectAd] = useState<PublicServeAdItem | null>(null);
+  const [feedAds, setFeedAds] = useState<PublicServeAdItem[]>([]);
   const [directAdsLoaded, setDirectAdsLoaded] = useState(false);
 
   const isRouteAllowed = isAdAllowedOnPathname(pathname);
@@ -227,12 +228,25 @@ export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
     let mounted = true;
     getDirectAdsCached(sectionInfo.section).then((pool) => {
       if (!mounted) return;
-      const list = format === 'horizontal' ? pool.banner_premium : pool.feed_native;
-      if (list.length > 0) {
-        const hash = Array.from(reactId).reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-        setDirectAd(list[hash % list.length]);
+      const hash = Array.from(reactId).reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+      if (format === 'horizontal') {
+        const list = pool.banner_premium;
+        setDirectAd(list.length > 0 ? list[hash % list.length] : null);
+        setFeedAds([]);
       } else {
-        setDirectAd(null);
+        const list = pool.feed_native;
+        if (list.length > 0) {
+          // Mostrar hasta 4 anuncios juntos en formato 4x1 (rotando si hay más de 4)
+          const rotated =
+            list.length > 4
+              ? Array.from({ length: 4 }, (_, idx) => list[(hash + idx) % list.length])
+              : list.slice(0, 4);
+          setFeedAds(rotated);
+          setDirectAd(rotated[0] || null);
+        } else {
+          setFeedAds([]);
+          setDirectAd(null);
+        }
       }
       setDirectAdsLoaded(true);
     });
@@ -242,18 +256,28 @@ export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
   }, [isRouteAllowed, format, reactId, sectionInfo.section]);
 
   useEffect(() => {
-    if (!directAd || typeof window === 'undefined') return;
+    const activeIds =
+      format === 'horizontal'
+        ? directAd
+          ? [directAd.id]
+          : []
+        : feedAds.map((a) => a.id);
+
+    if (activeIds.length === 0 || typeof window === 'undefined') return;
     const el = directBoxRef.current;
-    if (!el || impressionTrackedRef.current === directAd.id) return;
+    const trackingKey = activeIds.join(',');
+    if (!el || impressionTrackedRef.current === trackingKey) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          impressionTrackedRef.current = directAd.id;
-          fetch(`${API_BASE_URL}/ads/${directAd.id}/impression`, {
-            method: 'POST',
-            keepalive: true,
-          }).catch(() => {});
+          impressionTrackedRef.current = trackingKey;
+          for (const adId of activeIds) {
+            fetch(`${API_BASE_URL}/ads/${adId}/impression`, {
+              method: 'POST',
+              keepalive: true,
+            }).catch(() => {});
+          }
           observer.disconnect();
         }
       },
@@ -261,7 +285,7 @@ export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [directAd]);
+  }, [directAd, feedAds, format]);
 
   useEffect(() => {
     if (!shouldRenderAdsterra || typeof window === 'undefined') return;
@@ -340,47 +364,85 @@ export function AdSlot({ format, slotId, className = '' }: AdSlotProps) {
       );
     }
 
+    // Grilla 4x1 de anuncios nativos en listados y artículos (4 juntos en fila)
+    const emptySlotsCount = Math.max(0, 4 - feedAds.length);
     return (
       <aside
         ref={directBoxRef}
         aria-label={tx('Espacio publicitario', 'Advertisement')}
         data-testid={format === 'in-feed' ? 'ad-slot-in-feed' : 'ad-slot-in-article'}
         data-ad-provider="direct"
-        className={`bg-[#121715] text-[#ECEAE4] border border-white/[0.12] rounded-none p-5 sm:p-6 flex flex-col justify-between min-h-[260px] [contain:layout_style] ${className}`.trim()}
+        className={`bg-[#121715] text-[#ECEAE4] border border-white/[0.12] rounded-none p-4 sm:p-5 flex flex-col justify-between min-h-[260px] [contain:layout_style] ${className}`.trim()}
       >
-        <div className="flex items-center justify-between text-[11px] border-b border-white/[0.08] pb-2.5 text-[#8A948E]">
+        <div className="flex items-center justify-between text-[11px] border-b border-white/[0.08] pb-2.5 mb-3.5 text-[#8A948E]">
           <span>
-            {tx('Patrocinado por', 'Sponsored by')} <strong className="text-[#ECEAE4] font-semibold">{directAd.advertiserName}</strong>
+            {tx(`Patrocinados en ${sectionInfo.labelEs}`, `Sponsored in ${sectionInfo.labelEn}`)}
           </span>
           <Link href={contextualUrl} className="text-[#22C55E] hover:underline font-medium">
             {tx('Anunciar en esta sección', 'Advertise in this section')}
           </Link>
         </div>
 
-        <a
-          href={directAd.adTargetUrl || contextualUrl}
-          target="_blank"
-          rel="sponsored noopener noreferrer"
-          onClick={() => handleDirectAdClick(directAd.id)}
-          className="mt-3 flex flex-col sm:flex-row items-center gap-4 group"
-        >
-          {directAd.adImageDesktopUrl && (
-            <img
-              src={directAd.adImageDesktopUrl}
-              alt={directAd.adTitle || directAd.advertiserName}
-              className="w-[300px] max-w-full h-[250px] object-cover border border-white/[0.08] shrink-0"
-            />
-          )}
-          <div className="space-y-2 text-left flex-1">
-            <h3 className="text-base font-bold text-[#ECEAE4] group-hover:text-[#22C55E] transition-colors">
-              {directAd.adTitle}
-            </h3>
-            <p className="text-xs text-[#A0A8A3] leading-relaxed">{directAd.adDescription}</p>
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#22C55E] text-[#0A0D0C] text-xs font-bold">
-              {directAd.adCtaLabel || tx('Conocer más', 'Learn more')}
-            </span>
-          </div>
-        </a>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {feedAds.map((ad) => (
+            <a
+              key={ad.id}
+              href={ad.adTargetUrl || contextualUrl}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              onClick={() => handleDirectAdClick(ad.id)}
+              className="bg-[#0E1311] border border-white/[0.1] hover:border-[#22C55E]/60 p-3 flex flex-col justify-between gap-2.5 group transition-colors"
+            >
+              <div className="space-y-2">
+                {ad.adImageDesktopUrl && (
+                  <img
+                    src={ad.adImageDesktopUrl}
+                    alt={ad.adTitle || ad.advertiserName}
+                    className="w-full aspect-[6/5] object-cover border border-white/[0.08]"
+                  />
+                )}
+                <div className="text-[10px] font-mono text-[#8A948E] truncate">
+                  {ad.advertiserName}
+                </div>
+                <h3 className="text-xs sm:text-sm font-bold text-[#ECEAE4] group-hover:text-[#22C55E] transition-colors line-clamp-2">
+                  {ad.adTitle}
+                </h3>
+                <p className="text-[11px] text-[#A0A8A3] leading-snug line-clamp-2">
+                  {ad.adDescription}
+                </p>
+              </div>
+              <span className="inline-flex items-center justify-center w-full py-2 px-3 bg-[#22C55E] text-[#0A0D0C] text-[11px] font-bold">
+                {ad.adCtaLabel || tx('Conocer más', 'Learn more')}
+              </span>
+            </a>
+          ))}
+
+          {Array.from({ length: emptySlotsCount }).map((_, idx) => (
+            <Link
+              key={`open-${idx}`}
+              href={contextualUrl}
+              className="bg-[#0E1311] border border-dashed border-[#22C55E]/35 hover:border-[#22C55E] p-3 flex flex-col justify-between gap-2.5 group transition-colors min-h-[220px]"
+            >
+              <div className="w-full aspect-[6/5] bg-[#131C18] border border-white/[0.06] flex flex-col items-center justify-center text-center p-2">
+                <span className="text-xs font-bold text-[#22C55E]">300 × 250 px</span>
+                <span className="text-[10px] text-[#8A948E] mt-1">
+                  {tx('Espacio disponible', 'Available spot')}
+                </span>
+              </div>
+              <div className="space-y-1">
+                <div className="text-xs font-bold text-[#ECEAE4] group-hover:text-[#22C55E]">
+                  {tx('Tu marca acá', 'Your brand here')}
+                </div>
+                <p className="text-[11px] text-[#8A948E] leading-snug">
+                  {tx(`Visible en ${sectionInfo.labelEs}`, `Shown in ${sectionInfo.labelEn}`)}
+                </p>
+              </div>
+              <span className="inline-flex items-center justify-center w-full py-2 px-3 bg-[#16211B] border border-[#22C55E]/40 text-[#22C55E] group-hover:bg-[#22C55E] group-hover:text-[#0A0D0C] text-[11px] font-bold transition-colors">
+                {tx('Reservar espacio', 'Book spot')}
+              </span>
+            </Link>
+          ))}
+        </div>
       </aside>
     );
   }
