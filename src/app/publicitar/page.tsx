@@ -312,17 +312,6 @@ function PublicitarSuiteContent() {
     [selectedPlan, placementTier, targetSection]
   );
 
-  const activeSlotAvailability = useMemo(() => {
-    if (!plansData) return { availableSlots: 1, maxSlots: 4 };
-    if (placementTier === 'banner_premium') {
-      return plansData.placements.banner_premium;
-    }
-    const secMap = plansData.placements.feed_native.bySection;
-    return secMap?.[targetSection] || plansData.placements.feed_native;
-  }, [plansData, placementTier, targetSection]);
-
-  const isSoldOut = activeSlotAvailability.availableSlots <= 0;
-
   const switchTab = (tab: PublicitarTab) => {
     setActiveTab(tab);
     const qs = new URLSearchParams(searchParams.toString());
@@ -634,10 +623,7 @@ function PublicitarSuiteContent() {
                         </div>
                         <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs">
                           <span className="text-[#8A948E]">Desde $35.000 ARS</span>
-                          <span className="font-mono text-[#ECEAE4]">
-                            {plansData?.placements.banner_premium.availableSlots}/
-                            {plansData?.placements.banner_premium.maxSlots} libres
-                          </span>
+                          <span className="font-mono text-[#22C55E]">Disponible</span>
                         </div>
                       </button>
                     </div>
@@ -680,7 +666,9 @@ function PublicitarSuiteContent() {
                                   </span>
                                   {secSlot && (
                                     <span className="text-[11px] font-mono text-[#22C55E]">
-                                      {secSlot.availableSlots}/{secSlot.maxSlots} cupos
+                                      {secSlot.occupiedSlots > 0
+                                        ? `${secSlot.occupiedSlots} activos`
+                                        : 'Disponible'}
                                     </span>
                                   )}
                                 </div>
@@ -973,12 +961,10 @@ function PublicitarSuiteContent() {
 
                       <button
                         type="submit"
-                        disabled={checkoutSubmitting || isSoldOut || !plansData?.isCheckoutEnabled}
+                        disabled={checkoutSubmitting || !plansData?.isCheckoutEnabled}
                         className="w-full py-3.5 px-4 bg-[#22C55E] hover:bg-[#ECEAE4] text-[#0A0D0C] font-bold text-sm transition-colors disabled:opacity-50 cursor-pointer"
                       >
-                        {isSoldOut
-                          ? 'Sin cupos disponibles en esta sección'
-                          : !plansData?.isCheckoutEnabled
+                        {!plansData?.isCheckoutEnabled
                           ? 'Checkout en mantenimiento'
                           : checkoutSubmitting
                           ? 'Redirigiendo a Mercado Pago...'
