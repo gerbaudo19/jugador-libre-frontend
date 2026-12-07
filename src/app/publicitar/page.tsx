@@ -1210,10 +1210,21 @@ function PublicitarSuiteContent() {
                   });
                 }
 
+                if (cards.length < 6) {
+                  cards.push({
+                    label: 'Secciones activas para anunciar',
+                    value: 4,
+                    icon: <LayoutTemplate className="w-4 h-4 text-[#22C55E]" />,
+                  });
+                }
+
                 return (
-                  <div className="grid grid-cols-2 lg:grid-cols-3 border border-white/[0.1] bg-[#121715] divide-y divide-x divide-white/[0.08]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {cards.map((card) => (
-                      <div key={card.label} className="p-6 space-y-1">
+                      <div
+                        key={card.label}
+                        className="p-6 space-y-1 bg-[#121715] border border-white/[0.12]"
+                      >
                         <div className="flex items-center gap-2 text-xs text-[#8A948E]">
                           {card.icon} {card.label}
                         </div>
