@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { playerApi } from '../../lib/api';
@@ -16,16 +17,19 @@ import {
   Lock,
   BookOpen,
   Globe,
+  Briefcase,
 } from 'lucide-react';
 
 export default function AjustesPage() {
-  const { user, isAuthenticated, isLoading: authLoading, logout } = useAuth();
+  const router = useRouter();
+  const { user, isAuthenticated, isLoading: authLoading, logout, switchProfileMode } = useAuth();
   const { tx } = useLanguage();
 
   const [loading, setLoading] = useState(true);
   const [savingConsents, setSavingConsents] = useState(false);
   const [exportingData, setExportingData] = useState(false);
   const [deletingAccount, setDeletingAccount] = useState(false);
+  const [switchingMode, setSwitchingMode] = useState(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   const [consentDirectoryVisibility, setConsentDirectoryVisibility] = useState(true);
@@ -40,7 +44,7 @@ export default function AjustesPage() {
         return;
       }
 
-      if (user?.role === 'player' || user?.role === 'admin') {
+      if (user?.role === 'player' || user?.role === 'staff' || user?.role === 'admin') {
         try {
           const res = await playerApi.getMyProfile();
           if (res.data) {
@@ -242,14 +246,22 @@ export default function AjustesPage() {
           </div>
 
           <Link
-            href={user?.role === 'scout' ? '/wizard/perfil-institucional' : '/wizard/ficha-tecnica'}
+            href={
+              user?.role === 'scout'
+                ? '/wizard/perfil-institucional'
+                : user?.role === 'staff'
+                  ? '/wizard/staff'
+                  : '/wizard/ficha-tecnica'
+            }
             className="px-4 py-2 rounded-none border border-white/[0.12] bg-[#121715] hover:bg-[#161D1A] text-[#ECEAE4] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors self-start sm:self-auto"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-[#A0A8A3]" />
             <span>
               {user?.role === 'scout'
                 ? tx('Volver a mi perfil institucional', 'Back to institutional profile')
-                : tx('Volver a mi ficha técnica', 'Back to my player profile')}
+                : user?.role === 'staff'
+                  ? tx('Volver a mi ficha de Cuerpo Técnico', 'Back to coaching staff profile')
+                  : tx('Volver a mi ficha técnica', 'Back to my player profile')}
             </span>
           </Link>
         </div>
@@ -327,8 +339,64 @@ export default function AjustesPage() {
           </div>
         </div>
 
-        {/* Condiciones y Consentimientos Granulares (Para Jugadores) */}
-        {(user?.role === 'player' || user?.role === 'admin') && (
+        {/* Cambio de modo de perfil: Futbolista <-> Cuerpo Técnico / DT */}
+        {(user?.role === 'player' || user?.role === 'staff') && (
+          <div className="bg-[#121715] border border-white/[0.09] rounded-none p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5">
+              <div className="w-11 h-11 rounded-none bg-[#0E1311] text-[#22C55E] border border-white/[0.12] flex items-center justify-center shrink-0">
+                <Briefcase className="w-5 h-5" />
+              </div>
+              <div>
+                <h2 className="text-sm font-bold text-[#ECEAE4]">
+                  {tx('Tipo de perfil deportivo', 'Sports profile mode')}
+                </h2>
+                <p className="text-xs text-[#A0A8A3] mt-0.5">
+                  {user.role === 'staff'
+                    ? tx(
+                        'Modo actual: Cuerpo Técnico / DT. Podés cambiar a Ficha de Futbolista cuando lo necesites.',
+                        'Current mode: Coaching Staff / Manager. You can switch to Player Profile anytime.'
+                      )
+                    : tx(
+                        'Modo actual: Futbolista. ¿Sos DT, Preparador Físico o Staff? Cambiá al formulario de Cuerpo Técnico en 1 clic.',
+                        'Current mode: Player. Coach, Fitness Coach, or Staff? Switch to Coaching Staff form in 1 click.'
+                      )}
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              data-testid="ajustes-switch-role-btn"
+              disabled={switchingMode}
+              onClick={async () => {
+                const target = user.role === 'staff' ? 'player' : 'staff';
+                try {
+                  setSwitchingMode(true);
+                  setMessage(null);
+                  const res = await switchProfileMode(target);
+                  router.push(res.redirectTo);
+                } catch (err: any) {
+                  setMessage({
+                    type: 'error',
+                    text:
+                      err.message ||
+                      tx('No se pudo cambiar el tipo de perfil.', 'Could not switch profile mode.'),
+                  });
+                  setSwitchingMode(false);
+                }
+              }}
+              className="px-4 py-2.5 rounded-none border border-[#22C55E]/40 bg-[#0E1311] hover:bg-[#161D1A] text-[#22C55E] text-xs font-semibold transition-colors whitespace-nowrap disabled:opacity-60"
+            >
+              {switchingMode
+                ? tx('Cambiando...', 'Switching...')
+                : user.role === 'staff'
+                  ? tx('Cambiar a Futbolista', 'Switch to Player')
+                  : tx('Cambiar a Cuerpo Técnico / DT', 'Switch to Coaching Staff')}
+            </button>
+          </div>
+        )}
+
+        {/* Condiciones y Consentimientos Granulares (Para Jugadores y Cuerpo Técnico) */}
+        {(user?.role === 'player' || user?.role === 'staff' || user?.role === 'admin') && (
           <form
             onSubmit={handleSaveConsents}
             className="bg-[#121715] border border-white/[0.09] rounded-none p-6 sm:p-8 space-y-5"

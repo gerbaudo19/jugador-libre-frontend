@@ -32,11 +32,11 @@ function RegisterForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    const urlRole = searchParams.get('rol');
+    const urlRole = searchParams.get('rol') || searchParams.get('role');
     const urlTipo = searchParams.get('tipo');
 
     if (urlTipo === 'staff' || urlRole === 'staff') {
-      setRole('player');
+      setRole('staff');
       setAccountType('staff');
     } else if (urlRole === 'player') {
       setRole('player');
@@ -146,7 +146,7 @@ function RegisterForm() {
 
       // Redirección adaptada para Staff o rol estándar
       if (accountType === 'staff') {
-        router.push('/wizard/ficha-tecnica?tipo=staff');
+        router.push('/wizard/staff');
       } else {
         router.push(response.redirectTo);
       }
@@ -235,7 +235,7 @@ function RegisterForm() {
               type="button"
               data-testid="role-staff-btn"
               onClick={() => {
-                setRole('player');
+                setRole('staff');
                 setAccountType('staff');
                 setRoleWarning(null);
               }}

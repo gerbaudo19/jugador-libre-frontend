@@ -113,6 +113,13 @@ export const authApi = {
     });
   },
 
+  async switchProfileMode(role: 'player' | 'staff'): Promise<ApiResponse<AuthResponse>> {
+    return request<AuthResponse>('/auth/switch-profile-mode', {
+      method: 'PATCH',
+      body: JSON.stringify({ role }),
+    });
+  },
+
   async uploadAvatar(file: File): Promise<ApiResponse<User>> {
     const token = getStoredToken();
     const formData = new FormData();

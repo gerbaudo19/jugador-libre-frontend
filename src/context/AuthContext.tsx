@@ -20,6 +20,7 @@ interface AuthContextType {
   }) => Promise<{ redirectTo: string }>;
   logout: () => void;
   updateUser: (updatedUser: User) => void;
+  switchProfileMode: (role: 'player' | 'staff') => Promise<{ redirectTo: string }>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -129,6 +130,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(updatedUser);
   };
 
+  const switchProfileMode = async (role: 'player' | 'staff') => {
+    const res = await authApi.switchProfileMode(role);
+    if (res.data) {
+      setStoredToken(res.data.token);
+      setToken(res.data.token);
+      setUser(res.data.user);
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('jl_has_session', '1');
+        document.cookie = 'jl_has_session=1; path=/; max-age=604800; SameSite=Lax';
+      }
+      return { redirectTo: res.data.redirectTo };
+    }
+    throw new Error('Respuesta inválida del servidor');
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -140,6 +156,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         register,
         logout,
         updateUser,
+        switchProfileMode,
       }}
     >
       {children}
