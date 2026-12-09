@@ -11,6 +11,7 @@ export default function robots(): MetadataRoute.Robots {
     '/articulos',
     '/articulos/',
     '/ayuda',
+    '/contacto',
     '/donar',
     '/terminos',
     '/privacidad',

@@ -163,3 +163,18 @@ export const alertApi = {
     });
   },
 };
+
+export const contactApi = {
+  async sendMessage(payload: {
+    name: string;
+    email: string;
+    reason: string;
+    message: string;
+    website?: string;
+  }): Promise<ApiResponse<void>> {
+    return request<void>('/contact', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+};

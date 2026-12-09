@@ -471,6 +471,12 @@ export function AyudaClientView() {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
+              <Link
+                href="/contacto"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-none bg-[#22C55E] hover:bg-[#ECEAE4] text-[#0A0D0C] text-xs font-bold transition-colors"
+              >
+                <span>{tx('Enviar mensaje directo', 'Send direct message')}</span>
+              </Link>
               <a
                 href="mailto:soportejugadorlibre@gmail.com"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-none bg-[#0A0D0C] hover:bg-white/[0.06] border border-white/15 text-[#ECEAE4] text-xs font-medium transition-colors"

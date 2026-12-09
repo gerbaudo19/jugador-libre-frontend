@@ -9,6 +9,7 @@ export {
   adminApi,
   type JobAlertItem,
   alertApi,
+  contactApi,
 } from './api/notifications-alerts-admin';
 export {
   type AdPlacementTier,

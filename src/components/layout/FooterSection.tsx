@@ -99,13 +99,13 @@ export function FooterSection() {
             >
               LinkedIn
             </a>
-            <a
-              href="mailto:soportejugadorlibre@gmail.com"
+            <Link
+              href="/contacto"
               className="hover:text-[#ECEAE4] transition-colors"
               aria-label={tx('Contacto de soporte', 'Support contact')}
             >
               {tx('Contacto', 'Contact')}
-            </a>
+            </Link>
             <LanguageSwitcher />
           </div>
         </div>
