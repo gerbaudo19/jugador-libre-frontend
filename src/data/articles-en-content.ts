@@ -3,6 +3,170 @@ import { ARTICLES_EN_CONTENT_P3 } from './articles-en-content-p3';
 import { ARTICLES_EN_CONTENT_P4 } from './articles-en-content-p4';
 
 export const ARTICLES_EN_CONTENT: Record<string, string> = {
+  'futbol-femenino-jugador-libre-directorio-jugadoras-pruebas-2027': `# Women’s Football on Jugador Libre: new /jugadoras directory, profiles & trials 2027
+
+The growth of **women’s football across Latin America, Spain, and the United States** has moved from promise to full competitive reality. Yet until now, most free-agent women players still had to rely on scattered WhatsApp groups, 24-hour Instagram stories, or personal contacts just to hear about an open trial or send a highlight video to a club.
+
+To close that gap permanently, **Jugador Libre** has launched dedicated infrastructure for **Women’s Football**, featuring an exclusive scouting directory at **[jugadorlibre.com/jugadoras](https://jugadorlibre.com/jugadoras)**, automatic division-based trial filtering, and equal visibility for women coaches, performance specialists, and verified clubs.
+
+---
+
+## 1. What changes with the Women’s Football launch?
+
+Rather than adding a cosmetic tag or mixing player pools together, we built a clean, dedicated scouting workflow:
+
+| Feature | How it works for Women’s Football | Direct access |
+| :--- | :--- | :--- |
+| **Dedicated directory** | Separate directory from \`/jugadores\` with all professional filters (position, preferred foot, age, height, country, state/province, EU passport & video) | **[jugadorlibre.com/jugadoras](https://jugadorlibre.com/jugadoras)** |
+| **Signup & Digital CV** | When signing up as a Player, choose **Women’s Football** or **Men’s Football** and get a bilingual ES/EN profile with QR code | **[jugadorlibre.com/registro](https://jugadorlibre.com/registro)** |
+| **Automatic trial filtering** | Logged-in women players automatically see Women’s Football trials and club offers on \`/empleos\`, plus mixed staff openings | **[jugadorlibre.com/empleos](https://jugadorlibre.com/empleos)** |
+| **Gender-agnostic Coaching Staff** | Women head coaches, fitness coaches, physios, video analysts, and sporting directors compete on equal footing in \`/profesionales\` | **[jugadorlibre.com/profesionales](https://jugadorlibre.com/profesionales)** |
+| **Club posting selector** | When posting a trial on \`/empleos/nueva\`, clubs select **Women’s Football** or **Men’s Football** | **[jugadorlibre.com/empleos/nueva](https://jugadorlibre.com/empleos/nueva)** |
+
+---
+
+## 2. Step-by-step: how to create your free Women’s Football profile
+
+Whether you are a goalkeeper, defender, midfielder, or forward across top-flight divisions, second tier, reserves, youth academies, or regional leagues:
+
+1. **Create a free account** at **[jugadorlibre.com/registro](https://jugadorlibre.com/registro)**: select **Player** and choose **Women’s Football**.
+2. **Complete your biometric & football details**: date of birth, height, weight, primary and secondary positions, preferred foot, and current location.
+3. **Add your club history**: list every club, academy, or league where you have competed with years and highlights.
+4. **Link your YouTube, Vimeo, or Google Drive videos**: a clear 2-to-4-minute reel showing real match actions is all scouts need.
+5. **Download your QR Card or Instagram Story**: share your public \`/en/perfil/...\` link directly with coaches and recruiters.
+
+---
+
+## 3. Women in Coaching Staff & Backroom Roles
+
+Modern football relies on qualified women leading benches, medical departments, and analytics rooms across both women’s and men’s squads. That is why the **[Coaching & Backroom Staff Directory](https://jugadorlibre.com/profesionales)** is completely **gender-agnostic**, with mixed-visibility staff job postings so every qualified coach, physio, or analyst can apply in one click.
+
+> ⚽ **Join the official Women’s Football directory today:**  
+> Register free at **[jugadorlibre.com/registro](https://jugadorlibre.com/registro)**, explore **[jugadorlibre.com/jugadoras](https://jugadorlibre.com/jugadoras)**, or contact our team directly at **[jugadorlibre.com/contacto](https://jugadorlibre.com/contacto)**.`,
+
+  'visorias-futbol-femenino-mexico-2027-liga-mx-femenil-universitario': `# Women’s Football Tryouts in Mexico 2027: Liga MX Femenil, U-19 & scholarships
+
+**Liga MX Femenil** has become one of the fastest-growing women’s leagues in the Americas. Alongside first-team squads, **U-19 youth academies** and university circuits (**CONADEIP** and **CONDDE**) have opened new pathways for talented players across Mexico.
+
+---
+
+## 1. Key pathways & tryout windows in Mexico 2027
+
+| Pathway | Typical age bracket | What scouts prioritize | Peak tryout window |
+| :--- | :--- | :--- | :--- |
+| **Liga MX Femenil U-19 Academies** | 15–19 years | Tactical reading, athletic upside, clean first touch | Dec–Feb & May–Jul |
+| **Youth Academies (U-13 to U-17)** | 12–17 years | Ball mastery, coordination, attitude | Year-round |
+| **Liga MX Femenil First Team** | 18+ years | Proven U-19, collegiate, or international experience | Dec & Jun windows |
+| **University Scholarships (Mexico & US)** | 17–23 years | Match performance + academic GPA + highlight reel | Jan–Apr & Aug–Oct |
+
+---
+
+## 2. What coaches evaluate in a 20-minute open trial
+
+1. **First touch and body orientation** before receiving under pressure.
+2. **Reaction speed after losing possession** during the first 3 seconds.
+3. **Communication and defensive organization**, especially for goalkeepers and center-backs.
+4. **Sustained aerobic intensity** through the second half of the trial block.
+
+---
+
+## 3. Required documents & anti-fraud checklist
+
+- Official ID and CURP (under-18 players must bring a signed parent/guardian consent letter).
+- Recent sports medical clearance certificate.
+- Neutral kit (plain white or black shirt, dark shorts, long socks, shin guards, and boots).
+- **Legitimate Liga MX Femenil clubs never sell guaranteed roster spots.** Always verify trials on **[jugadorlibre.com/empleos](https://jugadorlibre.com/empleos)** and keep your profile updated on **[jugadorlibre.com/jugadoras](https://jugadorlibre.com/jugadoras)**.`,
+
+  'pruebas-futbol-femenino-afa-liga-profesional-interior-2027': `# Women’s Football Trials in Argentina 2027: AFA Divisions & Regional Leagues
+
+Argentine women’s football continues expanding across **Primera División A**, **Primera B**, **Primera C**, youth divisions (**Reserves, U-19, U-16, and U-14**), and provincial leagues feeding the **Copa Federal**.
+
+---
+
+## 1. Trial windows across Argentina 2027
+
+| Competition level | Main trial months | Typical player profile |
+| :--- | :--- | :--- |
+| **AFA Primera A & Reserves** | Dec–Feb & Jun–Jul | Players with AFA, Reserve, or top regional league experience |
+| **AFA Primera B & Primera C** | Jan–Mar & mid-season | Free agents from metro clubs, regional leagues, or high-level futsal |
+| **AFA Youth (U-19, U-16, U-14)** | Nov–Feb & Mar | Developing players with strong technical fundamentals |
+| **Interior & Copa Federal Leagues** | Jan–Apr | Local players or players able to relocate regionally |
+
+---
+
+## 2. Mandatory requirements at AFA training grounds
+
+1. **Original government ID (DNI)** to verify birth year.
+2. **Valid medical fitness certificate + ECG** signed by a licensed physician.
+3. **Clear free-agency / transfer status** if previously registered in AFA or Consejo Federal leagues.
+4. **Parent or guardian authorization** for under-18 players.
+
+Build your free **Women’s Football** profile at **[jugadorlibre.com/registro](https://jugadorlibre.com/registro)** so Argentine and international clubs can discover you year-round on **[jugadorlibre.com/jugadoras](https://jugadorlibre.com/jugadoras)**.`,
+
+  'pruebas-futbol-femenino-espana-2027-liga-f-rfef-becas-eeuu': `# Women’s Football in Spain & the USA 2027: RFEF trials, NCAA scholarships & EU passport
+
+Spain (**Liga F, Primera, Segunda, and Tercera Federación RFEF**) and the United States (**NCAA, NAIA, and NJCAA college scholarships**) represent two premier international pathways for free-agent women footballers in 2027.
+
+---
+
+## 1. Spain vs. USA comparison for women players
+
+| Key factor | Spain (RFEF / Regional) | United States (NCAA / NAIA / NJCAA) |
+| :--- | :--- | :--- |
+| **Primary model** | Federated clubs (contracts or stipends by tier) | Athletic + academic university scholarships |
+| **Main windows** | Jun–Aug (summer) & Jan (winter) | Year-round recruiting for Aug (Fall) & Jan (Spring) |
+| **Key paperwork** | EU passport, legal residency, or study visa; FIFA ITC | F-1 student visa, academic transcripts, eligibility |
+| **CV & video language** | Spanish & English | English mandatory |
+
+---
+
+## 2. Using your bilingual Jugador Libre profile abroad
+
+Every profile on **[jugadorlibre.com/jugadoras](https://jugadorlibre.com/jugadoras)** automatically generates an English version (\`/en/perfil/[id]\`) where clubs can filter by **EU Passport**, **Willing to Relocate**, height, preferred foot, and highlight video.
+
+Register free at **[jugadorlibre.com/registro](https://jugadorlibre.com/registro)** and browse international listings at **[jugadorlibre.com/empleos](https://jugadorlibre.com/empleos)**.`,
+
+  'como-conseguir-club-futbol-femenino-2027-ficha-video-sin-representante': `# How to sign for a Women’s Football club in 2027: profile, video & trials without an agent
+
+You do **not** need an agent to get scouted in women’s football today. Most clubs and academy coordinators recruit directly based on **organized player data, match footage, and clear transfer availability**.
+
+---
+
+## 1. Five mistakes that get your message ignored in 10 seconds
+
+1. Writing "Hi, I’m looking for a club" with zero biometrics, position, or age.
+2. Sending 15-second slow-motion TikTok clips instead of real match decisions.
+3. Failing to state whether you hold free-agency clearance.
+4. Omitting your current city or willingness to relocate.
+5. Sending multiple loose files over WhatsApp instead of a single clean profile link.
+
+---
+
+## 2. What scouts check by position in your highlight video
+
+| Position | Priority actions in the first 60 seconds |
+| :--- | :--- |
+| **Goalkeeper** | Distribution under pressure, aerial claims, 1v1 saves, rebound control |
+| **Center-Back / Full-Back** | 1v1 defending, recovery runs, aerial duels, clean build-up passes |
+| **Defensive / Box-to-Box Midfielder** | Scanning and first touch under pressure, switches of play, ball recoveries |
+| **Winger / Striker** | Runs in behind, 1v1 take-ons, accurate crosses, two-footed finishing |
+
+Create your free **Women’s Football** profile at **[jugadorlibre.com/registro](https://jugadorlibre.com/registro)** and appear directly on **[jugadorlibre.com/jugadoras](https://jugadorlibre.com/jugadoras)**.`,
+
+  'pruebas-futbol-femenino-chile-peru-colombia-sudamerica-2027': `# Women’s Football Trials in Chile, Peru & Colombia 2027: leagues & scouting guide
+
+Driven by CONMEBOL club licensing and expanding youth championships, women’s football across **Chile, Peru, Colombia, Uruguay, Ecuador, Venezuela, and Paraguay** opens hundreds of trials every pre-season between December and March.
+
+---
+
+## 1. Key competitions across South America
+
+- **Chile (ANFP Women’s First Division, Ascenso & U-19/U-16)**: active trials between December and March across Santiago, Valparaíso, Biobío, and southern regions.
+- **Peru (FPF Women’s League, Ascenso & youth tournaments)**: strong demand for both players and licensed coaches/fitness staff in Lima and regional clubs.
+- **Colombia, Ecuador & Venezuela (Liga BetPlay Femenina, Superliga, Liga FUTVE Fem & U-17/U-20)**: steady pathway from local academies to professional squads.
+- **Uruguay & Paraguay (AUF & APF)**: competitive First Division, U-19, and U-16 women’s tournaments.
+
+Create your free **Women’s Football** profile at **[jugadorlibre.com/registro](https://jugadorlibre.com/registro)**, get discovered on **[jugadorlibre.com/jugadoras](https://jugadorlibre.com/jugadoras)**, or apply directly to active listings on **[jugadorlibre.com/empleos](https://jugadorlibre.com/empleos)**.`,
   'contacto-directo-jugador-libre-soporte-clubes-propuestas-2027': `# How to contact Jugador Libre: support, clubs, ads & proposals
 
 Whether you are a free-agent footballer or head coach looking for your next club, a club coordinator posting trials, or a brand exploring football partnerships, **reaching our team directly should be fast and frictionless**.

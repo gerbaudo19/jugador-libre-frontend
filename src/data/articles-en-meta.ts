@@ -5,6 +5,36 @@ export interface ArticleEnMeta {
 }
 
 export const ARTICLES_EN_META: Record<string, ArticleEnMeta> = {
+  'futbol-femenino-jugador-libre-directorio-jugadoras-pruebas-2027': {
+    title: 'Women’s Football on Jugador Libre: new /jugadoras directory, profiles & trials 2027',
+    description: 'Official launch of the Women’s Football division on Jugador Libre: how to build your profile on /jugadoras, apply to women’s trials, and connect with verified clubs.',
+    author: 'Jugador Libre Editorial Desk',
+  },
+  'visorias-futbol-femenino-mexico-2027-liga-mx-femenil-universitario': {
+    title: 'Women’s Football Tryouts in Mexico 2027: Liga MX Femenil, U-19 & scholarships',
+    description: 'Complete guide to women’s football tryouts in Mexico for 2027: Liga MX Femenil U-15, U-17 and U-19 academies, university circuits, and how to apply free.',
+    author: 'Jugador Libre Editorial Desk',
+  },
+  'pruebas-futbol-femenino-afa-liga-profesional-interior-2027': {
+    title: 'Women’s Football Trials in Argentina 2027: AFA Divisions & Regional Leagues',
+    description: 'Calendar, age brackets, and requirements for women’s football trials in Argentina 2027: AFA First Division A, B, C, Reserves, U-16, U-14, and regional tournaments.',
+    author: 'Jugador Libre Editorial Desk',
+  },
+  'pruebas-futbol-femenino-espana-2027-liga-f-rfef-becas-eeuu': {
+    title: 'Women’s Football in Spain & the USA 2027: RFEF trials, NCAA scholarships & EU passport',
+    description: 'International guide for free-agent women footballers in 2027: Liga F and RFEF divisions in Spain, NCAA/NAIA college scholarships in the US, and highlight videos.',
+    author: 'Jugador Libre Editorial Desk',
+  },
+  'como-conseguir-club-futbol-femenino-2027-ficha-video-sin-representante': {
+    title: 'How to sign for a Women’s Football club in 2027: profile, video & trials without an agent',
+    description: 'Step-by-step guide for women footballers without an agent: how to build your digital CV, what scouts want in positional highlight reels, and contacting clubs safely.',
+    author: 'Jugador Libre Editorial Desk',
+  },
+  'pruebas-futbol-femenino-chile-peru-colombia-sudamerica-2027': {
+    title: 'Women’s Football Trials in Chile, Peru & Colombia 2027: leagues & scouting guide',
+    description: 'Regional guide to women’s football trials in South America 2027: ANFP Championship in Chile, Liga Femenina FPF in Peru, Liga BetPlay in Colombia, Uruguay & Ecuador.',
+    author: 'Jugador Libre Editorial Desk',
+  },
   'contacto-directo-jugador-libre-soporte-clubes-propuestas-2027': {
     title: 'How to contact Jugador Libre: support, clubs, ads & proposals',
     description: 'Official guide to Jugador Libre’s direct contact form with no sign-up required: report technical issues, get account or profile help, verify your club, or send business proposals.',
