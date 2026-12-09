@@ -3,8 +3,9 @@ import { getAvatarUrl } from '@/utils/avatar';
 import { useLanguage } from '@/context/LanguageContext';
 import { translateScoutType } from '@/i18n/football-taxonomy';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '../../../context/AuthContext';
 import { scoutApi } from '../../../lib/api';
 import { ScoutProfile, ScoutType, SCOUT_TYPE_CONFIG } from '../../../types/scout';
@@ -23,7 +24,10 @@ import {
   Camera,
 } from 'lucide-react';
 
-export default function PerfilInstitucionalWizardPage() {
+function PerfilInstitucionalWizardContent() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const nextPath = searchParams.get('next');
   const { user, isAuthenticated, isLoading: authLoading } = useAuth();
   const { locale, isEn, tx } = useLanguage();
 
@@ -141,12 +145,22 @@ export default function PerfilInstitucionalWizardPage() {
         setProfile(res.data);
         setMessage({
           type: 'success',
-          text: tx(
-            '¡Perfil institucional y membrete verificador guardados con éxito!',
-            'Institutional profile and verification letterhead saved successfully!'
-          ),
+          text: nextPath
+            ? tx(
+                '¡Datos obligatorios guardados! Redirigiendo para publicar tu búsqueda...',
+                'Required details saved! Redirecting to post your opportunity...'
+              )
+            : tx(
+                '¡Perfil institucional guardado! Ya podés publicar convocatorias y búsquedas.',
+                'Institutional profile saved! You can now publish trials and job offers.'
+              ),
         });
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (nextPath && nextPath.startsWith('/')) {
+          setTimeout(() => {
+            router.push(nextPath);
+          }, 900);
+        }
       }
     } catch (err: any) {
       setMessage({
@@ -255,9 +269,14 @@ export default function PerfilInstitucionalWizardPage() {
     );
   }
 
+  const hasScoutType = Boolean(scoutType);
+  const hasOrgName = Boolean(organizationName.trim());
+  const hasLocation = Boolean(city.trim() && country.trim());
+  const requiredCompletedCount = [hasScoutType, hasOrgName, hasLocation].filter(Boolean).length;
+
   return (
     <div className="min-h-screen bg-[#0A0D0C] text-[#ECEAE4] py-10 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-5xl mx-auto space-y-8">
+      <div className="max-w-5xl mx-auto space-y-6">
         {/* Top Header */}
         <div className="border-b border-white/[0.09] pb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
@@ -269,14 +288,22 @@ export default function PerfilInstitucionalWizardPage() {
             </h1>
             <p className="text-xs sm:text-sm text-[#A0A8A3] mt-1 max-w-2xl">
               {tx(
-                'Configura los datos oficiales de tu club, agencia o visoría. Este membrete aparecerá en tus búsquedas y convocatorias como sello de legitimidad.',
-                'Configure the official details of your club, agency, or scouting department. This letterhead appears on your job postings and trials as a seal of legitimacy.'
+                'Completa los 3 campos marcados como OBLIGATORIO para habilitar la publicación de búsquedas. El resto es opcional.',
+                'Complete the 3 fields marked REQUIRED to unlock posting opportunities. Everything else is optional.'
               )}
             </p>
           </div>
 
-          {user && (
-            <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
+            {profile && (
+              <Link
+                href="/empleos/nueva"
+                className="px-4 py-2 rounded-none bg-[#22C55E] hover:bg-[#ECEAE4] text-[#0A0D0C] text-xs font-bold inline-flex items-center gap-2 transition-colors"
+              >
+                <span>{tx('Publicar búsqueda →', 'Post opportunity →')}</span>
+              </Link>
+            )}
+            {user && (
               <Link
                 href={`/club/${user.id}`}
                 target="_blank"
@@ -285,8 +312,62 @@ export default function PerfilInstitucionalWizardPage() {
                 <span>{tx('Ver mi página pública', 'View my public page')}</span>
                 <ExternalLink className="w-3.5 h-3.5 text-[#6D7671]" />
               </Link>
+            )}
+          </div>
+        </div>
+
+        {/* Checklist de requisitos obligatorios */}
+        <div className="bg-[#121715] border border-white/[0.09] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div className="text-xs font-bold text-[#ECEAE4] flex items-center gap-2">
+              <span>
+                {tx(
+                  `Requisitos para publicar búsquedas (${requiredCompletedCount}/3 completos)`,
+                  `Requirements to post opportunities (${requiredCompletedCount}/3 complete)`
+                )}
+              </span>
             </div>
-          )}
+            <p className="text-[11px] text-[#9AA39E] mt-0.5">
+              {requiredCompletedCount === 3
+                ? tx(
+                    '¡Listo! Presiona "Guardar perfil" abajo para habilitar la publicación.',
+                    'Ready! Click "Save profile" below to unlock posting.'
+                  )
+                : tx(
+                    'Solo estos 3 datos son obligatorios. Los demás campos son opcionales.',
+                    'Only these 3 fields are required. All other fields are optional.'
+                  )}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 text-[11px]">
+            <span
+              className={`px-2.5 py-1 border font-medium inline-flex items-center gap-1.5 ${
+                hasScoutType
+                  ? 'border-[#22C55E]/40 bg-[#22C55E]/10 text-[#22C55E]'
+                  : 'border-amber-400/40 bg-amber-400/10 text-amber-300'
+              }`}
+            >
+              {hasScoutType ? '✓' : '1.'} {tx('Tipo de entidad', 'Entity type')}
+            </span>
+            <span
+              className={`px-2.5 py-1 border font-medium inline-flex items-center gap-1.5 ${
+                hasOrgName
+                  ? 'border-[#22C55E]/40 bg-[#22C55E]/10 text-[#22C55E]'
+                  : 'border-amber-400/40 bg-amber-400/10 text-amber-300'
+              }`}
+            >
+              {hasOrgName ? '✓' : '2.'} {tx('Nombre oficial', 'Official name')}
+            </span>
+            <span
+              className={`px-2.5 py-1 border font-medium inline-flex items-center gap-1.5 ${
+                hasLocation
+                  ? 'border-[#22C55E]/40 bg-[#22C55E]/10 text-[#22C55E]'
+                  : 'border-amber-400/40 bg-amber-400/10 text-amber-300'
+              }`}
+            >
+              {hasLocation ? '✓' : '3.'} {tx('Ciudad y País', 'City & Country')}
+            </span>
+          </div>
         </div>
 
         {/* Alert feedback */}
@@ -435,9 +516,14 @@ export default function PerfilInstitucionalWizardPage() {
 
                 {/* Nombre de la entidad */}
                 <div>
-                  <label className="block text-xs font-semibold text-[#A0A8A3] mb-1.5">
-                    {tx('Nombre oficial del club o agencia *', 'Official club or agency name *')}
-                  </label>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="block text-xs font-semibold text-[#ECEAE4]">
+                      {tx('Nombre oficial del club o agencia', 'Official club or agency name')}
+                    </label>
+                    <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                      {tx('Obligatorio', 'Required')}
+                    </span>
+                  </div>
                   <input
                     type="text"
                     required
@@ -471,9 +557,14 @@ export default function PerfilInstitucionalWizardPage() {
                 {/* Sede: Ciudad y País */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-[#A0A8A3] mb-1.5">
-                      {tx('Ciudad de sede *', 'Headquarters city *')}
-                    </label>
+                    <div className="flex items-center justify-between mb-1.5">
+                      <label className="block text-xs font-semibold text-[#ECEAE4]">
+                        {tx('Ciudad de sede', 'Headquarters city')}
+                      </label>
+                      <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                        {tx('Obligatorio', 'Required')}
+                      </span>
+                    </div>
                     <input
                       type="text"
                       required
@@ -484,9 +575,14 @@ export default function PerfilInstitucionalWizardPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#A0A8A3] mb-1.5">
-                      {tx('País *', 'Country *')}
-                    </label>
+                    <div className="flex items-center justify-between mb-1.5">
+                      <label className="block text-xs font-semibold text-[#ECEAE4]">
+                        {tx('País', 'Country')}
+                      </label>
+                      <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                        {tx('Obligatorio', 'Required')}
+                      </span>
+                    </div>
                     <input
                       type="text"
                       required
@@ -611,5 +707,19 @@ export default function PerfilInstitucionalWizardPage() {
         onClose={() => setIsAvatarModalOpen(false)}
       />
     </div>
+  );
+}
+
+export default function PerfilInstitucionalWizardPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#0A0D0C] flex items-center justify-center p-4">
+          <div className="w-8 h-8 border-2 border-white/[0.12] border-t-[#22C55E] rounded-full animate-spin" />
+        </div>
+      }
+    >
+      <PerfilInstitucionalWizardContent />
+    </Suspense>
   );
 }

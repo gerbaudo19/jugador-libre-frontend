@@ -573,22 +573,63 @@ function NuevaConvocatoriaForm() {
   if (!scoutProfile) {
     return (
       <div className="min-h-screen bg-[#0A0D0C] flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-[#121715] border border-white/[0.09] text-[#ECEAE4] rounded-none p-8 text-center">
-          <Shield className="w-10 h-10 text-amber-400 mx-auto mb-4" />
-          <h2 className="jl-display text-xl font-bold text-[#ECEAE4] tracking-[-0.03em]">
-            {tx('Membrete institucional requerido', 'Institutional letterhead required')}
-          </h2>
-          <p className="text-xs text-[#A0A8A3] mt-2 mb-6 leading-relaxed">
+        <div className="max-w-lg w-full bg-[#121715] border border-white/[0.09] text-[#ECEAE4] rounded-none p-7 sm:p-8">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-10 h-10 bg-amber-500/10 border border-amber-400/30 flex items-center justify-center shrink-0">
+              <Shield className="w-5 h-5 text-amber-400" />
+            </div>
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-amber-400 block">
+                {tx('Paso previo · 20 segundos', 'Quick setup · 20 seconds')}
+              </span>
+              <h2 className="jl-display text-xl font-bold text-[#ECEAE4] tracking-[-0.03em]">
+                {tx('Completa 3 datos de tu club antes de publicar', 'Complete 3 club details before posting')}
+              </h2>
+            </div>
+          </div>
+
+          <p className="text-xs text-[#A0A8A3] mb-4 leading-relaxed">
             {tx(
-              'Antes de publicar tu primera búsqueda deportiva, debes completar los datos de verificación de tu club o agencia.',
-              'Before publishing your first football opportunity, please complete the verification details for your club or agency.'
+              'Para mostrar quién publica cada convocatoria y evitar perfiles falsos, solo necesitas cargar estos 3 datos obligatorios una única vez:',
+              'To show who posts each trial and prevent fake listings, you only need to fill out these 3 required fields once:'
             )}
           </p>
+
+          <ul className="space-y-2 mb-6 bg-[#0E1311] border border-white/[0.08] p-4 text-xs">
+            <li className="flex items-center gap-2 text-[#ECEAE4]">
+              <span className="w-5 h-5 bg-[#22C55E]/15 text-[#22C55E] font-mono text-[11px] font-bold flex items-center justify-center shrink-0">
+                1
+              </span>
+              <span>
+                <strong>{tx('Tipo de entidad', 'Organization type')}</strong>{' '}
+                <span className="text-[#9AA39E]">
+                  {tx('(Club, Academia, Agencia o Reclutador)', '(Club, Academy, Agency, or Scout)')}
+                </span>
+              </span>
+            </li>
+            <li className="flex items-center gap-2 text-[#ECEAE4]">
+              <span className="w-5 h-5 bg-[#22C55E]/15 text-[#22C55E] font-mono text-[11px] font-bold flex items-center justify-center shrink-0">
+                2
+              </span>
+              <span>
+                <strong>{tx('Nombre oficial del club o agencia', 'Official club or agency name')}</strong>
+              </span>
+            </li>
+            <li className="flex items-center gap-2 text-[#ECEAE4]">
+              <span className="w-5 h-5 bg-[#22C55E]/15 text-[#22C55E] font-mono text-[11px] font-bold flex items-center justify-center shrink-0">
+                3
+              </span>
+              <span>
+                <strong>{tx('Ciudad y País de sede', 'Headquarters city and country')}</strong>
+              </span>
+            </li>
+          </ul>
+
           <Link
-            href="/wizard/perfil-institucional"
-            className="w-full py-3 rounded-none bg-[#22C55E] hover:bg-[#ECEAE4] text-[#0A0D0C] font-bold text-xs transition-colors flex items-center justify-center"
+            href="/wizard/perfil-institucional?next=/empleos/nueva"
+            className="w-full py-3.5 px-4 rounded-none bg-[#22C55E] hover:bg-[#ECEAE4] text-[#0A0D0C] font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
           >
-            {tx('Configurar membrete de club', 'Set up club letterhead')}
+            <span>{tx('Completar estos 3 datos y publicar →', 'Complete these 3 fields & post →')}</span>
           </Link>
         </div>
       </div>
