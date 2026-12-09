@@ -386,12 +386,13 @@ export function EmpleosExploradorClient({
       </header>
 
       <div className="jl-wrap max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-6">
-        {/* Selector Principal Segmentado */}
-        <div
-          className="flex items-center bg-[#121715] border border-white/[0.09] rounded-none overflow-x-auto scrollbar-none divide-x divide-white/[0.08]"
-          role="tablist"
-          aria-label={tx('Filtrar por tipo de publicación', 'Filter by listing type')}
-        >
+        {/* Selector Principal Segmentado + Rama Futbolística a la derecha (solo visitantes sin sesión) */}
+        <div className="flex flex-col lg:flex-row lg:items-stretch lg:justify-between bg-[#121715] border border-white/[0.09] rounded-none">
+          <div
+            className="flex items-center overflow-x-auto scrollbar-none divide-x divide-white/[0.08] flex-1 min-w-0"
+            role="tablist"
+            aria-label={tx('Filtrar por tipo de publicación', 'Filter by listing type')}
+          >
           <button
             type="button"
             onClick={() => {
@@ -465,43 +466,40 @@ export function EmpleosExploradorClient({
           </button>
         </div>
 
-        {/* Selector rápido de Rama Futbolística (solo para visitantes sin sesión; logueados usan filtro automático) */}
-        {!isAuthenticated && offerTypeFilter !== 'staff' && (
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-[#121715] border border-white/[0.09]">
-            <span className="text-xs font-medium text-[#A0A8A3]">
-              {tx('Rama futbolística:', 'Football division:')}
-            </span>
-            <div className="inline-flex border border-white/[0.12] bg-[#0E1311]">
-              {(
-                [
-                  { value: '', es: 'Todas las ramas', en: 'All divisions' },
-                  { value: 'masculino', es: 'Fútbol Masculino', en: 'Men’s Football' },
-                  { value: 'femenino', es: 'Fútbol Femenino', en: 'Women’s Football' },
-                ] as const
-              ).map((opt) => {
-                const active = targetGenderFilter === opt.value;
-                return (
-                  <button
-                    key={opt.value || 'all'}
-                    type="button"
-                    data-testid={`filter-branch-${opt.value || 'all'}`}
-                    onClick={() => {
-                      setTargetGenderFilter(opt.value);
-                      setPage(1);
-                    }}
-                    className={`px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                      active
-                        ? 'bg-[#22C55E] text-[#0A0D0C]'
-                        : 'text-[#A0A8A3] hover:text-[#ECEAE4]'
-                    }`}
-                  >
-                    {tx(opt.es, opt.en)}
-                  </button>
-                );
-              })}
+          {!isAuthenticated && offerTypeFilter !== 'staff' && (
+            <div className="flex items-center justify-between lg:justify-end gap-2 px-3 py-2 lg:py-1.5 border-t lg:border-t-0 lg:border-l border-white/[0.08] bg-[#0E1311]/70 shrink-0">
+              <div className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto border border-white/[0.12] bg-[#0E1311]">
+                {(
+                  [
+                    { value: '', es: 'Todas', en: 'All' },
+                    { value: 'masculino', es: 'F. Masculino', en: 'Men’s' },
+                    { value: 'femenino', es: 'F. Femenino', en: 'Women’s' },
+                  ] as const
+                ).map((opt) => {
+                  const active = targetGenderFilter === opt.value;
+                  return (
+                    <button
+                      key={opt.value || 'all'}
+                      type="button"
+                      data-testid={`filter-branch-${opt.value || 'all'}`}
+                      onClick={() => {
+                        setTargetGenderFilter(opt.value);
+                        setPage(1);
+                      }}
+                      className={`px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold whitespace-nowrap text-center transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-[#22C55E] text-[#0A0D0C]'
+                          : 'text-[#A0A8A3] hover:text-[#ECEAE4]'
+                      }`}
+                    >
+                      {tx(opt.es, opt.en)}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
 
         {/* Banner informativo sobrio para Bolsa de Staff */}
         {offerTypeFilter === 'staff' && (!isAuthenticated || user?.role !== 'staff') && (

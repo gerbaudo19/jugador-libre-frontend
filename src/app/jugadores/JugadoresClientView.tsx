@@ -271,10 +271,10 @@ export function JugadoresClientView({
               </p>
             </div>
 
-            <div className="inline-flex border border-white/[0.12] bg-[#121715] shrink-0 self-start">
+            <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto border border-white/[0.12] bg-[#121715] shrink-0 self-start">
               <Link
                 href="/jugadores"
-                className={`px-3.5 py-2 text-xs font-semibold transition-colors ${
+                className={`px-3.5 py-2 text-xs font-semibold text-center whitespace-nowrap transition-colors ${
                   !isFemenino
                     ? 'bg-[#22C55E] text-[#0A0D0C]'
                     : 'text-[#A0A8A3] hover:text-[#ECEAE4]'
@@ -284,7 +284,7 @@ export function JugadoresClientView({
               </Link>
               <Link
                 href="/jugadoras"
-                className={`px-3.5 py-2 text-xs font-semibold transition-colors ${
+                className={`px-3.5 py-2 text-xs font-semibold text-center whitespace-nowrap transition-colors ${
                   isFemenino
                     ? 'bg-[#22C55E] text-[#0A0D0C]'
                     : 'text-[#A0A8A3] hover:text-[#ECEAE4]'
