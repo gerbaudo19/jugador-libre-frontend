@@ -138,6 +138,10 @@ function FichaTecnicaWizardContent() {
 
         if (typeof window !== 'undefined') {
           try {
+            const initialGender = window.sessionStorage.getItem('jl_initial_gender');
+            if (initialGender === 'femenino' || initialGender === 'masculino') {
+              setGender(initialGender);
+            }
             const rawConsents = window.sessionStorage.getItem('jl_initial_consents');
             if (rawConsents) {
               const parsed = JSON.parse(rawConsents);

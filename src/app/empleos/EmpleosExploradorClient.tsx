@@ -190,6 +190,11 @@ export function EmpleosExploradorClient({
               setPlayerAge(res.data.age);
             }
             setPlayerGender(res.data.gender === 'femenino' ? 'femenino' : 'masculino');
+          } else if (typeof window !== 'undefined') {
+            const initialGender = window.sessionStorage.getItem('jl_initial_gender');
+            if (initialGender === 'femenino' || initialGender === 'masculino') {
+              setPlayerGender(initialGender);
+            }
           }
         } catch (err) {
           console.error('Error al obtener perfil para filtro de edad:', err);

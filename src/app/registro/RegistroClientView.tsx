@@ -15,6 +15,7 @@ function RegisterForm() {
 
   const [role, setRole] = useState<'player' | 'staff' | 'scout' | ''>('');
   const [accountType, setAccountType] = useState<'player' | 'staff' | 'scout' | ''>('');
+  const [playerGender, setPlayerGender] = useState<'masculino' | 'femenino' | ''>('');
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [organizationName, setOrganizationName] = useState('');
@@ -80,6 +81,16 @@ function RegisterForm() {
       return;
     }
 
+    if (role === 'player' && !playerGender) {
+      setError(
+        tx(
+          'Selecciona tu rama deportiva (Fútbol Masculino o Fútbol Femenino) para continuar.',
+          'Please select your football division (Men’s Football or Women’s Football) to continue.'
+        )
+      );
+      return;
+    }
+
     if ((role === 'player' || role === 'staff') && !consentImageRights) {
       setError(
         tx(
@@ -117,8 +128,12 @@ function RegisterForm() {
         try {
           if (accountType === 'staff') {
             window.sessionStorage.setItem('jl_selected_staff_mode', '1');
+            window.sessionStorage.removeItem('jl_initial_gender');
           } else {
             window.sessionStorage.removeItem('jl_selected_staff_mode');
+            if (playerGender) {
+              window.sessionStorage.setItem('jl_initial_gender', playerGender);
+            }
           }
 
           window.sessionStorage.setItem(
@@ -286,6 +301,43 @@ function RegisterForm() {
         </div>
 
         {/* Campos dinámicos según rol */}
+        {role === 'player' && (
+          <div>
+            <label className="block text-xs font-medium text-[#ECEAE4] mb-2">
+              {tx('Rama deportiva', 'Football division')} <span className="text-[#22C55E]">*</span>
+            </label>
+            <div className="grid grid-cols-2 gap-3">
+              {(
+                [
+                  { value: 'masculino', es: 'Fútbol Masculino', en: 'Men’s Football' },
+                  { value: 'femenino', es: 'Fútbol Femenino', en: 'Women’s Football' },
+                ] as const
+              ).map((opt) => {
+                const selected = playerGender === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    data-testid={`register-gender-${opt.value}`}
+                    onClick={() => {
+                      setPlayerGender(opt.value);
+                      setError(null);
+                    }}
+                    className={`py-2.5 px-3 rounded-none border text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer ${
+                      selected
+                        ? 'border-[#22C55E] bg-[#0E1311] text-[#ECEAE4]'
+                        : 'border-white/10 bg-[#0A0D0C] text-[#9AA39E] hover:border-white/25 hover:text-[#ECEAE4]'
+                    }`}
+                  >
+                    {selected && <Check className="w-3.5 h-3.5 text-[#22C55E]" />}
+                    <span>{tx(opt.es, opt.en)}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         {(role === 'player' || role === 'staff') && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
