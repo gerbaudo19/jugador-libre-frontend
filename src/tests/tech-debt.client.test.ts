@@ -49,14 +49,16 @@ describe('🛠️ FRONTEND - AUDITORÍA DE DEUDA TÉCNICA (DT-04 a DT-16)', () =
     assert.strictEqual(fs.existsSync(giteaCi) || fs.existsSync(githubCi), true);
   });
 
-  it('DT-14: Genera matriz QR determinista 21x21 con patrones de posición para la Tarjeta Credencial Física', () => {
+  it('DT-14: Genera matriz QR ISO/IEC 18004 escaneable con patrones de posición para la Tarjeta Credencial Física', () => {
     const matrix = generateDeterministicQrMatrix('https://jugadorlibre.com/perfil/player-123');
-    assert.strictEqual(matrix.length, 21);
-    assert.strictEqual(matrix[0].length, 21);
-    // Esquinas de los 3 finder patterns deben ser activas (true)
+    const size = matrix.length;
+    assert.strictEqual(size >= 21, true);
+    assert.strictEqual(matrix[0].length, size);
+    // Esquinas y centros de los 3 finder patterns deben ser activos (true)
     assert.strictEqual(matrix[0][0], true);
-    assert.strictEqual(matrix[0][20], true);
-    assert.strictEqual(matrix[20][0], true);
+    assert.strictEqual(matrix[3][3], true);
+    assert.strictEqual(matrix[0][size - 1], true);
+    assert.strictEqual(matrix[size - 1][0], true);
   });
 
   it('DT-13, DT-15, DT-19 y DT-20: Existen las páginas de Moderación (/admin), Manuales (/ayuda), Términos (/terminos) y Privacidad (/privacidad)', () => {

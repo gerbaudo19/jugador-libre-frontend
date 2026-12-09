@@ -234,23 +234,24 @@ export function StoryImageGeneratorModal({
     const qrBoxSize = 250;
     const qrBoxX = (width - qrBoxSize) / 2;
 
-    const qrMatrix = generateDeterministicQrMatrix(url, 21);
-    const moduleSize = qrBoxSize / 25;
+    const qrMatrix = generateDeterministicQrMatrix(url);
+    const qrGridSize = qrMatrix.length;
+    const moduleSize = qrBoxSize / (qrGridSize + 4);
 
     ctx.save();
-    ctx.fillStyle = '#ECEAE4';
+    ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(qrBoxX - 16, qrSectionY - 16, qrBoxSize + 32, qrBoxSize + 32);
     ctx.restore();
 
-    ctx.fillStyle = '#0A0D0C';
+    ctx.fillStyle = '#000000';
     qrMatrix.forEach((row, rIdx) => {
       row.forEach((cell, cIdx) => {
         if (cell) {
           ctx.fillRect(
             qrBoxX + (cIdx + 2) * moduleSize,
             qrSectionY + (rIdx + 2) * moduleSize,
-            moduleSize * 0.95,
-            moduleSize * 0.95
+            Math.ceil(moduleSize),
+            Math.ceil(moduleSize)
           );
         }
       });

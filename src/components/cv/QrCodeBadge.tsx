@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import QRCode from 'qrcode';
 import { Printer, X, Copy, Check } from 'lucide-react';
 import { CompletePlayerProfile } from '../../types/player';
 import { getAvatarUrl } from '../../utils/avatar';
@@ -10,51 +11,21 @@ import { useLanguage } from '@/context/LanguageContext';
 import { translatePosition } from '@/i18n/football-taxonomy';
 
 /**
- * Generador de matriz visual estilo QR determinístico ($0 dependencias externas)
+ * Generador de matriz QR estándar ISO/IEC 18004 real y escaneable (ECC nivel M)
  * + Tarjeta Deportiva Imprimible / para Instagram Stories
  */
-export function generateDeterministicQrMatrix(value: string, size = 21): boolean[][] {
-  const matrix: boolean[][] = Array.from({ length: size }, () => Array(size).fill(false));
-
-  // Dibujar patrones de posición estándar (esquinas 7x7 tipo QR)
-  const drawFinderPattern = (rowOffset: number, colOffset: number) => {
-    for (let r = 0; r < 7; r++) {
-      for (let c = 0; c < 7; c++) {
-        const isBorder = r === 0 || r === 6 || c === 0 || c === 6;
-        const isCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-        matrix[rowOffset + r][colOffset + c] = isBorder || isCenter;
-      }
-    }
-  };
-
-  drawFinderPattern(0, 0);
-  drawFinderPattern(0, size - 7);
-  drawFinderPattern(size - 7, 0);
-
-  // Líneas de sincronización
-  for (let i = 8; i < size - 8; i++) {
-    matrix[6][i] = i % 2 === 0;
-    matrix[i][6] = i % 2 === 0;
-  }
-
-  // Hash FNV-1a sobre la URL para poblar los módulos de datos de forma determinística
-  let hash = 2166136261;
-  for (let i = 0; i < value.length; i++) {
-    hash ^= value.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
+export function generateDeterministicQrMatrix(value: string, _legacySize?: number): boolean[][] {
+  const safeValue = value && value.trim() ? value.trim() : 'https://jugadorlibre.com';
+  const qr = QRCode.create(safeValue, { errorCorrectionLevel: 'M' });
+  const size = qr.modules.size;
+  const matrix: boolean[][] = [];
 
   for (let r = 0; r < size; r++) {
+    const row: boolean[] = [];
     for (let c = 0; c < size; c++) {
-      const inTopLeft = r < 8 && c < 8;
-      const inTopRight = r < 8 && c >= size - 8;
-      const inBottomLeft = r >= size - 8 && c < 8;
-      if (inTopLeft || inTopRight || inBottomLeft || r === 6 || c === 6) continue;
-
-      hash ^= (r * 31 + c * 17 + value.charCodeAt((r + c) % Math.max(1, value.length))) & 0xff;
-      hash = Math.imul(hash, 16777619);
-      matrix[r][c] = (Math.abs(hash) & 1) === 1;
+      row.push(Boolean(qr.modules.get(r, c)));
     }
+    matrix.push(row);
   }
 
   return matrix;
@@ -65,28 +36,31 @@ export const QrSvgGraphic: React.FC<{ url: string; pixelSize?: number }> = ({
   pixelSize = 140,
 }) => {
   const { tx } = useLanguage();
-  const gridSize = 21;
-  const matrix = useMemo(() => generateDeterministicQrMatrix(url, gridSize), [url]);
+  const matrix = useMemo(() => generateDeterministicQrMatrix(url), [url]);
+  const gridSize = matrix.length;
+  const quietZone = 2;
+  const totalSize = gridSize + quietZone * 2;
 
   return (
     <svg
       width={pixelSize}
       height={pixelSize}
-      viewBox={`0 0 ${gridSize + 2} ${gridSize + 2}`}
-      className="bg-white rounded-none p-2 border border-white/[0.15]"
+      viewBox={`0 0 ${totalSize} ${totalSize}`}
+      shapeRendering="crispEdges"
+      className="bg-white rounded-none border border-white/[0.15]"
       aria-label={tx(`Código QR para ${url}`, `QR Code for ${url}`)}
     >
-      <rect width={gridSize + 2} height={gridSize + 2} fill="#ffffff" />
+      <rect width={totalSize} height={totalSize} fill="#ffffff" />
       {matrix.map((row, rIdx) =>
         row.map((cell, cIdx) =>
           cell ? (
             <rect
               key={`${rIdx}-${cIdx}`}
-              x={cIdx + 1}
-              y={rIdx + 1}
+              x={cIdx + quietZone}
+              y={rIdx + quietZone}
               width={1}
               height={1}
-              fill="#0A0D0C"
+              fill="#000000"
             />
           ) : null
         )
