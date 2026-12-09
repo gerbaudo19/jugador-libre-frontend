@@ -290,7 +290,7 @@ export function JugadoresClientView({
                     : 'text-[#A0A8A3] hover:text-[#ECEAE4]'
                 }`}
               >
-                {tx('Jugadoras · Femenino', 'Women’s Football')}
+                {tx('Fútbol Femenino', 'Women’s Football')}
               </Link>
             </div>
           </div>

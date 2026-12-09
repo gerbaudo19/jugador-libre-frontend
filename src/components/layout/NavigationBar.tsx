@@ -216,7 +216,7 @@ export function NavigationBar() {
                       : 'hover:bg-white/5 text-[#4ADE80]'
                   }`}
                 >
-                  {tx('Jugadoras · Fútbol Femenino', 'Women’s Football')}
+                  {tx('Fútbol Femenino', 'Women’s Football')}
                 </Link>
               </div>
             </div>
@@ -705,7 +705,7 @@ export function NavigationBar() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex items-center justify-between py-3 text-lg font-medium text-[#ECEAE4] hover:text-[#22C55E] transition-colors"
               >
-                <span>{tx('Padrón de jugadores', 'Player Directory')}</span>
+                <span>{tx('Fútbol Masculino', 'Men’s Football')}</span>
                 <ChevronRight className="w-4 h-4 opacity-50" />
               </Link>
               <Link
@@ -713,7 +713,7 @@ export function NavigationBar() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex items-center justify-between py-3 text-lg font-medium text-[#4ADE80] hover:text-[#22C55E] transition-colors"
               >
-                <span>{tx('Jugadoras · Fútbol Femenino', 'Women’s Football Directory')}</span>
+                <span>{tx('Fútbol Femenino', 'Women’s Football')}</span>
                 <ChevronRight className="w-4 h-4 opacity-50" />
               </Link>
               <Link
