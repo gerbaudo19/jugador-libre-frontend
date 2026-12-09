@@ -242,7 +242,11 @@ export function EmpleosExploradorClient({
           targetGender:
             offerTypeFilter === 'staff'
               ? undefined
-              : targetGenderFilter || (user?.role === 'player' && playerGender ? playerGender : undefined),
+              : isAuthenticated && user?.role === 'player'
+              ? playerGender || undefined
+              : !isAuthenticated
+              ? targetGenderFilter || undefined
+              : undefined,
           position: positionFilter || undefined,
           compensationType: compensationFilter || undefined,
           country: geoCountry || undefined,
@@ -287,6 +291,7 @@ export function EmpleosExploradorClient({
     playerAge,
     playerGender,
     targetGenderFilter,
+    isAuthenticated,
     user?.role,
     scoutTypeFilter,
     onlyVerifiedFilter,
@@ -460,8 +465,8 @@ export function EmpleosExploradorClient({
           </button>
         </div>
 
-        {/* Selector rápido de Rama Futbolística (visible en Todas, Pruebas y Ofertas de Clubes) */}
-        {offerTypeFilter !== 'staff' && (
+        {/* Selector rápido de Rama Futbolística (solo para visitantes sin sesión; logueados usan filtro automático) */}
+        {!isAuthenticated && offerTypeFilter !== 'staff' && (
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-[#121715] border border-white/[0.09]">
             <span className="text-xs font-medium text-[#A0A8A3]">
               {tx('Rama futbolística:', 'Football division:')}
