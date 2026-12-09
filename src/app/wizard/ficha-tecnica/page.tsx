@@ -9,7 +9,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '../../../context/AuthContext';
 import { playerApi } from '../../../lib/api';
-import { CompletePlayerProfile, PlayerExperience, VideoLink, PreferredFoot } from '../../../types/player';
+import { CompletePlayerProfile, PlayerExperience, VideoLink, PreferredFoot, PlayerGender } from '../../../types/player';
 import { DigitalCvCard } from '../../../components/cv/DigitalCvCard';
 import { GeoLocationFilter } from '../../../components/common/GeoLocationFilter';
 import { AvatarUploadModal } from '../../../components/layout/AvatarUploadModal';
@@ -49,6 +49,7 @@ function FichaTecnicaWizardContent() {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [birthDate, setBirthDate] = useState('2002-05-15');
+  const [gender, setGender] = useState<PlayerGender>('masculino');
   const [primaryPosition, setPrimaryPosition] = useState('Delantero Centro');
   const [secondaryPosition, setSecondaryPosition] = useState('');
   const [preferredFoot, setPreferredFoot] = useState<PreferredFoot>('Derecha');
@@ -104,6 +105,7 @@ function FichaTecnicaWizardContent() {
         setFirstName(p.first_name || '');
         setLastName(p.last_name || '');
         setBirthDate(toDateInputValue(p.birth_date, '2002-05-15'));
+        setGender(p.gender === 'femenino' ? 'femenino' : 'masculino');
         setPrimaryPosition(p.primary_position || 'Delantero Centro');
         setSecondaryPosition(p.secondary_position || '');
         setPreferredFoot(p.preferred_foot || 'Derecha');
@@ -212,6 +214,7 @@ function FichaTecnicaWizardContent() {
         firstName,
         lastName,
         birthDate,
+        gender,
         primaryPosition,
         secondaryPosition: secondaryPosition || undefined,
         preferredFoot,
@@ -655,6 +658,43 @@ function FichaTecnicaWizardContent() {
                   </span>
                 </div>
               </div>
+            </div>
+
+            <div className="p-3.5 rounded-none border border-white/[0.09] bg-[#0E1311]">
+              <label className="block text-xs font-semibold text-[#A0A8A3] mb-2">
+                {tx('Rama deportiva / Categoría *', 'Football Division / Branch *')}
+              </label>
+              <div className="grid grid-cols-2 gap-3">
+                {(
+                  [
+                    { value: 'masculino', es: 'Fútbol Masculino', en: 'Men’s Football' },
+                    { value: 'femenino', es: 'Fútbol Femenino', en: 'Women’s Football' },
+                  ] as const
+                ).map((opt) => {
+                  const selected = gender === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      data-testid={`btn-gender-${opt.value}`}
+                      onClick={() => setGender(opt.value)}
+                      className={`py-2.5 px-3 text-xs font-semibold border transition-colors text-center cursor-pointer ${
+                        selected
+                          ? 'border-[#22C55E] bg-[#161D1A] text-[#ECEAE4]'
+                          : 'border-white/[0.1] bg-[#121715] text-[#A0A8A3] hover:text-[#ECEAE4]'
+                      }`}
+                    >
+                      {tx(opt.es, opt.en)}
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="text-[11px] text-[#6D7671] mt-1.5">
+                {tx(
+                  'Define en qué directorio te verán los clubes (/jugadores o /jugadoras) y qué convocatorias aparecen primero.',
+                  'Determines which scouting directory displays your profile (/jugadores or /jugadoras) and filters matching trials.'
+                )}
+              </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

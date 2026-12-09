@@ -17,6 +17,7 @@ import {
   JobOffer,
   CompensationType,
   JobOfferType,
+  JobTargetGender,
   ApplicationActionType,
   COMPENSATION_CONFIG,
   OFFER_TYPE_CONFIG,
@@ -120,6 +121,7 @@ function NuevaConvocatoriaForm() {
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
 
   const [offerType, setOfferType] = useState<JobOfferType>('oferta_club');
+  const [targetGender, setTargetGender] = useState<'masculino' | 'femenino'>('masculino');
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [staffDepartment, setStaffDepartment] = useState('Cuerpo Técnico y Dirección Deportiva');
@@ -189,6 +191,9 @@ function NuevaConvocatoriaForm() {
             ? d.offerType
             : 'prueba';
         setOfferType(resolvedOfferType);
+        if (d.targetGender === 'femenino' || d.targetGender === 'masculino') {
+          setTargetGender(d.targetGender);
+        }
 
         let resolvedStaffDep = staffDepartment;
         if (resolvedOfferType === 'staff') {
@@ -304,6 +309,9 @@ function NuevaConvocatoriaForm() {
                 ? j.offerType
                 : 'oferta_club';
             setOfferType(resolvedType);
+            if (j.targetGender === 'femenino' || j.targetGender === 'masculino') {
+              setTargetGender(j.targetGender);
+            }
             setTitle(duplicateId ? `${j.title} (Copia)` : j.title);
             setDescription(j.description || '');
             if (j.staffDepartment) setStaffDepartment(j.staffDepartment);
@@ -496,6 +504,7 @@ function NuevaConvocatoriaForm() {
         locationAddress: locationAddress.trim(),
         compensationType,
         offerType,
+        targetGender: (offerType === 'staff' ? 'mixto' : targetGender) as JobTargetGender,
         staffDepartment: offerType === 'staff' ? staffDepartment : null,
         applicationType,
         contactWhatsapp: cleanWa || null,
@@ -899,6 +908,40 @@ function NuevaConvocatoriaForm() {
               })}
             </div>
           </div>
+
+          {/* Rama / Género buscado (solo para Jugadores/Pruebas; Staff es indistinto/mixto) */}
+          {offerType !== 'staff' && (
+            <div className="p-4 rounded-none border border-white/[0.09] bg-[#0E1311]">
+              <label className="block text-[11px] font-mono uppercase tracking-wider text-[#A0A8A3] mb-2">
+                {tx('Rama futbolística buscada *', 'Target Football Division *')}
+              </label>
+              <div className="grid grid-cols-2 gap-3">
+                {(
+                  [
+                    { value: 'masculino', es: 'Fútbol Masculino', en: 'Men’s Football' },
+                    { value: 'femenino', es: 'Fútbol Femenino', en: 'Women’s Football' },
+                  ] as const
+                ).map((opt) => {
+                  const selected = targetGender === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      data-testid={`btn-target-gender-${opt.value}`}
+                      onClick={() => setTargetGender(opt.value)}
+                      className={`py-2.5 px-3 text-xs font-semibold border transition-colors text-center cursor-pointer ${
+                        selected
+                          ? 'border-[#22C55E] bg-[#161D1A] text-[#ECEAE4]'
+                          : 'border-white/[0.1] bg-[#121715] text-[#A0A8A3] hover:text-[#ECEAE4]'
+                      }`}
+                    >
+                      {tx(opt.es, opt.en)}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           {/* Título de la búsqueda */}
           <div>

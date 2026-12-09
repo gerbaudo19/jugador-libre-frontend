@@ -152,6 +152,14 @@ export function JobCard({ job, onShare, showActions = true }: JobCardProps) {
 
         {/* Datos clave (solo lo importante: Posición, Edad y Condición) */}
         <div className="mt-4 flex flex-wrap items-center gap-1.5">
+          {job.targetGender === 'femenino' && (
+            <span
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none text-xs font-semibold bg-[#22C55E]/15 text-[#4ADE80] border border-[#22C55E]/35"
+              data-testid="badge-womens-football"
+            >
+              <span>{tx('Fútbol Femenino', 'Women’s Football')}</span>
+            </span>
+          )}
           {job.flyerImageUrl && (
             <span
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none text-xs font-medium bg-[#0E1311] text-[#ECEAE4] border border-white/[0.14]"

@@ -27,7 +27,13 @@ import {
   ChevronDown,
 } from 'lucide-react';
 
-export function JugadoresClientView() {
+export function JugadoresClientView({
+  initialGender = 'masculino',
+}: {
+  initialGender?: 'masculino' | 'femenino';
+} = {}) {
+  const isFemenino = initialGender === 'femenino';
+  const storageKey = isFemenino ? 'jl_jugadoras_filters_v1' : 'jl_jugadores_filters_v1';
   const { user, isAuthenticated } = useAuth();
   const { locale, tx } = useLanguage();
 
@@ -60,7 +66,7 @@ export function JugadoresClientView() {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       try {
-        const savedRaw = sessionStorage.getItem('jl_jugadores_filters_v1');
+        const savedRaw = sessionStorage.getItem(storageKey);
         if (savedRaw) {
           const saved = JSON.parse(savedRaw);
           if (saved.searchQuery) setSearchQuery(saved.searchQuery);
@@ -98,7 +104,7 @@ export function JugadoresClientView() {
     if (!filtersRestored || typeof window === 'undefined') return;
     try {
       sessionStorage.setItem(
-        'jl_jugadores_filters_v1',
+        storageKey,
         JSON.stringify({
           searchQuery,
           primaryPosition,
@@ -141,6 +147,7 @@ export function JugadoresClientView() {
       const res = await playerApi.exploreDirectory({
         q: searchQuery.trim() || undefined,
         isStaff: false,
+        gender: initialGender,
         primaryPosition: primaryPosition || undefined,
         preferredFoot: preferredFoot ? (preferredFoot as PreferredFoot) : undefined,
         minAge: minAge ? parseInt(minAge, 10) : undefined,
@@ -206,7 +213,7 @@ export function JugadoresClientView() {
     setPage(1);
     if (typeof window !== 'undefined') {
       try {
-        sessionStorage.removeItem('jl_jugadores_filters_v1');
+        sessionStorage.removeItem(storageKey);
       } catch (e) {}
     }
   };
@@ -234,20 +241,59 @@ export function JugadoresClientView() {
       <header className="border-b border-white/[0.08] bg-[#0A0D0C]">
         <div className="jl-wrap max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-8">
           <span className="text-xs font-medium text-[#A0A8A3] block mb-2.5">
-            {tx(
-              'Scouting proactivo · Directorio abierto de talento',
-              'Proactive Scouting · Open Talent Directory'
-            )}
+            {isFemenino
+              ? tx(
+                  'Scouting proactivo · Directorio abierto de fútbol femenino',
+                  'Proactive Scouting · Open Women’s Football Directory'
+                )
+              : tx(
+                  'Scouting proactivo · Directorio abierto de talento',
+                  'Proactive Scouting · Open Talent Directory'
+                )}
           </span>
-          <h1 className="jl-display font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.04] text-[#ECEAE4]">
-            {tx('Explorador de jugadores libres', 'Free Agent Players Directory')}
-          </h1>
-          <p className="text-sm sm:text-base text-[#A0A8A3] mt-3 max-w-2xl leading-relaxed">
-            {tx(
-              'Búsqueda directa de futbolistas disponibles con fichas técnicas completas, parámetros biométricos y compilados de jugadas en video.',
-              'Direct talent search of available football players with full scouting profiles, biometric data, and video highlight reels.'
-            )}
-          </p>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <h1 className="jl-display font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.04] text-[#ECEAE4]">
+                {isFemenino
+                  ? tx('Explorador de jugadoras libres', 'Free Agent Women Players Directory')
+                  : tx('Explorador de jugadores libres', 'Free Agent Players Directory')}
+              </h1>
+              <p className="text-sm sm:text-base text-[#A0A8A3] mt-3 max-w-2xl leading-relaxed">
+                {isFemenino
+                  ? tx(
+                      'Búsqueda directa de futbolistas femeninas disponibles con fichas técnicas completas, parámetros biométricos y compilados de jugadas en video.',
+                      'Direct talent search of available women’s football players with full scouting profiles, biometric data, and video highlight reels.'
+                    )
+                  : tx(
+                      'Búsqueda directa de futbolistas disponibles con fichas técnicas completas, parámetros biométricos y compilados de jugadas en video.',
+                      'Direct talent search of available football players with full scouting profiles, biometric data, and video highlight reels.'
+                    )}
+              </p>
+            </div>
+
+            <div className="inline-flex border border-white/[0.12] bg-[#121715] shrink-0 self-start">
+              <Link
+                href="/jugadores"
+                className={`px-3.5 py-2 text-xs font-semibold transition-colors ${
+                  !isFemenino
+                    ? 'bg-[#22C55E] text-[#0A0D0C]'
+                    : 'text-[#A0A8A3] hover:text-[#ECEAE4]'
+                }`}
+              >
+                {tx('Fútbol Masculino', 'Men’s Football')}
+              </Link>
+              <Link
+                href="/jugadoras"
+                className={`px-3.5 py-2 text-xs font-semibold transition-colors ${
+                  isFemenino
+                    ? 'bg-[#22C55E] text-[#0A0D0C]'
+                    : 'text-[#A0A8A3] hover:text-[#ECEAE4]'
+                }`}
+              >
+                {tx('Jugadoras · Femenino', 'Women’s Football')}
+              </Link>
+            </div>
+          </div>
         </div>
       </header>
 

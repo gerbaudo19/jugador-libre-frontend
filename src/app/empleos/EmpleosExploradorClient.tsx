@@ -71,6 +71,7 @@ export function EmpleosExploradorClient({
   const [loading, setLoading] = useState(initialJobs.length === 0);
   const [isAlertModalOpen, setIsAlertModalOpen] = useState(false);
   const [playerAge, setPlayerAge] = useState<number | null>(null);
+  const [playerGender, setPlayerGender] = useState<'masculino' | 'femenino' | null>(null);
   const [page, setPage] = useState(1);
 
   const PAGE_SIZE = 15;
@@ -184,12 +185,17 @@ export function EmpleosExploradorClient({
       if (isAuthenticated && user?.role === 'player') {
         try {
           const res = await playerApi.getMyProfile();
-          if (res.data && res.data.age) {
-            setPlayerAge(res.data.age);
+          if (res.data) {
+            if (res.data.age) {
+              setPlayerAge(res.data.age);
+            }
+            setPlayerGender(res.data.gender === 'femenino' ? 'femenino' : 'masculino');
           }
         } catch (err) {
           console.error('Error al obtener perfil para filtro de edad:', err);
         }
+      } else {
+        setPlayerGender(null);
       }
     }
     loadPlayerAge();
@@ -205,6 +211,10 @@ export function EmpleosExploradorClient({
           q: searchQuery.trim() || undefined,
           offerType: offerTypeFilter || undefined,
           staffDepartment: staffDepartmentFilter || undefined,
+          targetGender:
+            user?.role === 'player' && playerGender && offerTypeFilter !== 'staff'
+              ? playerGender
+              : undefined,
           position: positionFilter || undefined,
           compensationType: compensationFilter || undefined,
           country: geoCountry || undefined,
@@ -247,6 +257,8 @@ export function EmpleosExploradorClient({
     compensationFilter,
     onlyMyAgeFilter,
     playerAge,
+    playerGender,
+    user?.role,
     scoutTypeFilter,
     onlyVerifiedFilter,
     closingSoonFilter,

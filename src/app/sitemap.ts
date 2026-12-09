@@ -90,6 +90,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...expandLocalizedEntries('/', STATIC_LAST_MODIFIED, 'daily', 1.0),
     ...expandLocalizedEntries('/empleos', now, 'hourly', 0.95),
     ...expandLocalizedEntries('/jugadores', now, 'daily', 0.9),
+    ...expandLocalizedEntries('/jugadoras', now, 'daily', 0.9),
     ...expandLocalizedEntries('/profesionales', now, 'daily', 0.9),
     ...expandLocalizedEntries('/articulos', STATIC_LAST_MODIFIED, 'daily', 0.9),
     ...expandLocalizedEntries('/ayuda', STATIC_LAST_MODIFIED, 'monthly', 0.6),

@@ -48,6 +48,7 @@ export const jobApi = {
     compensationType?: string;
     offerType?: string;
     staffDepartment?: string;
+    targetGender?: string;
     city?: string;
     state?: string;
     country?: string;
@@ -118,6 +119,7 @@ export const jobApi = {
         clubName: string;
         offerType: 'prueba' | 'oferta_club' | 'staff';
         staffDepartment?: string;
+        targetGender?: 'masculino' | 'femenino' | 'mixto';
         positionSought: string;
         minAge: number;
         maxAge: number;

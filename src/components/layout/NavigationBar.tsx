@@ -14,6 +14,7 @@ import {
   Settings,
   LogOut,
   ChevronRight,
+  ChevronDown,
 } from 'lucide-react';
 
 export function NavigationBar() {
@@ -183,9 +184,43 @@ export function NavigationBar() {
           <Link href="/empleos" className={linkItemClass('/empleos')}>
             {tx('Convocatorias', 'Trials & Jobs')}
           </Link>
-          <Link href="/jugadores" className={linkItemClass('/jugadores')}>
-            {tx('Jugadores', 'Players')}
-          </Link>
+          <div className="relative group flex items-center">
+            <Link
+              href="/jugadores"
+              className={`${linkItemClass('/jugadores')} flex items-center gap-1`}
+            >
+              <span>{tx('Jugadores', 'Players')}</span>
+              <ChevronDown className="w-3.5 h-3.5 opacity-60 group-hover:rotate-180 transition-transform" />
+            </Link>
+            <div className="absolute left-0 top-full pt-2 w-60 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-150 z-50">
+              <div
+                className={`rounded-sm border shadow-xl py-1.5 ${
+                  isLightBar
+                    ? 'bg-[#F4F2EC] border-[#111614]/15 text-[#111614]'
+                    : 'bg-[#101614] border-white/15 text-[#ECEAE4]'
+                }`}
+              >
+                <Link
+                  href="/jugadores"
+                  className={`block px-4 py-2 text-[13px] font-medium transition-colors ${
+                    isLightBar ? 'hover:bg-[#111614]/5' : 'hover:bg-white/5'
+                  }`}
+                >
+                  {tx('Fútbol Masculino', 'Men’s Football')}
+                </Link>
+                <Link
+                  href="/jugadoras"
+                  className={`block px-4 py-2 text-[13px] font-medium transition-colors ${
+                    isLightBar
+                      ? 'hover:bg-[#111614]/5 text-[#15803D]'
+                      : 'hover:bg-white/5 text-[#4ADE80]'
+                  }`}
+                >
+                  {tx('Jugadoras · Fútbol Femenino', 'Women’s Football')}
+                </Link>
+              </div>
+            </div>
+          </div>
           <Link href="/profesionales" className={linkItemClass('/profesionales')}>
             {tx('Cuerpo técnico', 'Coaching Staff')}
           </Link>
@@ -671,6 +706,14 @@ export function NavigationBar() {
                 className="flex items-center justify-between py-3 text-lg font-medium text-[#ECEAE4] hover:text-[#22C55E] transition-colors"
               >
                 <span>{tx('Padrón de jugadores', 'Player Directory')}</span>
+                <ChevronRight className="w-4 h-4 opacity-50" />
+              </Link>
+              <Link
+                href="/jugadoras"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex items-center justify-between py-3 text-lg font-medium text-[#4ADE80] hover:text-[#22C55E] transition-colors"
+              >
+                <span>{tx('Jugadoras · Fútbol Femenino', 'Women’s Football Directory')}</span>
                 <ChevronRight className="w-4 h-4 opacity-50" />
               </Link>
               <Link

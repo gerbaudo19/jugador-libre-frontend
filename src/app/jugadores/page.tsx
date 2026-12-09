@@ -52,9 +52,9 @@ interface DirectoryPlayerSummary {
 
 async function fetchInitialPlayersForSeo(): Promise<DirectoryPlayerSummary[]> {
   const candidateUrls = [
-    `${API_BASE_URL}/players/directory?role=player&limit=100`,
-    'http://127.0.0.1:4000/api/players/directory?role=player&limit=100',
-    'https://api.jugadorlibre.com/api/players/directory?role=player&limit=100',
+    `${API_BASE_URL}/players/directory?isStaff=false&gender=masculino&limit=100`,
+    'http://127.0.0.1:4000/api/players/directory?isStaff=false&gender=masculino&limit=100',
+    'https://api.jugadorlibre.com/api/players/directory?isStaff=false&gender=masculino&limit=100',
   ];
 
   for (const url of candidateUrls) {

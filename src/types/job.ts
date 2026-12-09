@@ -1,6 +1,7 @@
 export type CompensationType = 'sueldo' | 'viaticos' | 'hospedaje' | 'amateur';
 export type JobOfferStatus = 'active' | 'paused' | 'closed';
 export type JobOfferType = 'prueba' | 'oferta_club' | 'staff';
+export type JobTargetGender = 'masculino' | 'femenino' | 'mixto';
 export type ApplicationActionType = 'in_app' | 'google_form' | 'whatsapp' | 'email' | 'in_person';
 
 export const STAFF_POSITIONS = [
@@ -67,6 +68,7 @@ export interface JobOffer {
   compensationType: CompensationType;
   staffDepartment?: string | null;
   offerType?: JobOfferType;
+  targetGender?: JobTargetGender;
   applicationType?: ApplicationActionType | null;
   applicationUrl?: string | null;
   contactWhatsapp?: string | null;
@@ -94,6 +96,7 @@ export interface CreateJobOfferDTO {
   compensationType: CompensationType;
   staffDepartment?: string | null;
   offerType?: JobOfferType;
+  targetGender?: JobTargetGender;
   applicationType?: ApplicationActionType;
   applicationUrl?: string | null;
   contactWhatsapp?: string | null;

@@ -141,7 +141,11 @@ export const DigitalCvCard: React.FC<DigitalCvCardProps> = ({
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-[#0E1311] text-[#ECEAE4] border border-white/[0.14] text-xs font-semibold">
               <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
-              <span>{tx('Futbolista libre', 'Free Agent Player')}</span>
+              <span>
+                {player.gender === 'femenino'
+                  ? tx('Jugadora libre · Fútbol Femenino', 'Free Agent · Women’s Football')
+                  : tx('Futbolista libre', 'Free Agent Player')}
+              </span>
             </span>
 
             {player.has_eu_passport && (

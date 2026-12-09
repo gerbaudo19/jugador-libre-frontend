@@ -1,4 +1,5 @@
 export type PreferredFoot = 'Derecha' | 'Izquierda' | 'Ambidiestro';
+export type PlayerGender = 'masculino' | 'femenino';
 
 export interface PlayerExperience {
   id: string;
@@ -29,6 +30,7 @@ export interface PlayerProfile {
   first_name: string;
   last_name: string;
   birth_date: string;
+  gender?: PlayerGender;
   primary_position: string;
   secondary_position?: string | null;
   preferred_foot?: PreferredFoot | null;
@@ -86,6 +88,7 @@ export interface CompletePlayerProfile extends PlayerProfile {
 
 export interface PlayerDirectoryFilters {
   q?: string;
+  gender?: PlayerGender;
   primaryPosition?: string;
   preferredFoot?: PreferredFoot;
   staffDepartment?: string;
@@ -115,6 +118,7 @@ export interface DirectoryPlayerItem {
   last_name: string;
   birth_date: string;
   age: number;
+  gender?: PlayerGender;
   primary_position: string;
   secondary_position?: string | null;
   preferred_foot?: PreferredFoot | null;
