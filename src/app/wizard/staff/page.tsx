@@ -5,7 +5,6 @@ import { useLanguage } from '@/context/LanguageContext';
 import { translatePosition, translateStaffDepartment } from '@/i18n/football-taxonomy';
 
 import React, { useState, useEffect, Suspense } from 'react';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '../../../context/AuthContext';
 import { playerApi } from '../../../lib/api';
@@ -30,9 +29,7 @@ import {
 } from 'lucide-react';
 
 function StaffWizardContent() {
-  const router = useRouter();
-  const { user, isAuthenticated, isLoading: authLoading, updateUser, switchProfileMode } = useAuth();
-  const [switchingToPlayer, setSwitchingToPlayer] = useState(false);
+  const { user, isAuthenticated, isLoading: authLoading, updateUser } = useAuth();
   const { locale, tx } = useLanguage();
 
   const [activeTab, setActiveTab] = useState<'perfil' | 'trayectoria' | 'portafolio' | 'preview'>('perfil');
@@ -413,50 +410,17 @@ function StaffWizardContent() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-            {(user?.role === 'player' || user?.role === 'staff') && (
-              <button
-                type="button"
-                data-testid="switch-to-player-btn"
-                onClick={async () => {
-                  try {
-                    setSwitchingToPlayer(true);
-                    if (user?.role === 'staff') {
-                      await switchProfileMode('player');
-                    }
-                    router.push('/wizard/ficha-tecnica');
-                  } catch (err: any) {
-                    setMessage({
-                      type: 'error',
-                      text:
-                        err.message ||
-                        tx('No se pudo cambiar a ficha de futbolista.', 'Could not switch to player profile.'),
-                    });
-                    setSwitchingToPlayer(false);
-                  }
-                }}
-                disabled={switchingToPlayer}
-                className="px-4 py-2 rounded-none border border-white/[0.15] bg-[#0E1311] hover:bg-[#161D1A] text-[#A0A8A3] hover:text-[#ECEAE4] text-xs font-semibold inline-flex items-center gap-2 transition-colors disabled:opacity-60"
-              >
-                <span>
-                  {switchingToPlayer
-                    ? tx('Cambiando...', 'Switching...')
-                    : tx('¿Sos futbolista? Cambiar ficha', 'Player? Switch profile')}
-                </span>
-              </button>
-            )}
-            {profile && (
-              <Link
-                href={`/perfil/${profile.id}`}
-                target="_blank"
-                className="px-4 py-2 rounded-none border border-white/[0.12] bg-[#121715] hover:bg-[#161D1A] text-[#ECEAE4] text-xs font-semibold inline-flex items-center gap-2 transition-colors"
-              >
-                <Eye className="w-3.5 h-3.5 text-[#A0A8A3]" />
-                <span>{tx('Ver ficha pública', 'View public profile')}</span>
-                <ExternalLink className="w-3 h-3 text-[#6D7671]" />
-              </Link>
-            )}
-          </div>
+          {profile && (
+            <Link
+              href={`/perfil/${profile.id}`}
+              target="_blank"
+              className="px-4 py-2 rounded-none border border-white/[0.12] bg-[#121715] hover:bg-[#161D1A] text-[#ECEAE4] text-xs font-semibold inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
+            >
+              <Eye className="w-3.5 h-3.5 text-[#A0A8A3]" />
+              <span>{tx('Ver ficha pública', 'View public profile')}</span>
+              <ExternalLink className="w-3 h-3 text-[#6D7671]" />
+            </Link>
+          )}
         </div>
 
         {/* Alerta de Estado */}
