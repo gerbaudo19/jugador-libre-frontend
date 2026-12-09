@@ -3,6 +3,52 @@ import { ARTICLES_EN_CONTENT_P3 } from './articles-en-content-p3';
 import { ARTICLES_EN_CONTENT_P4 } from './articles-en-content-p4';
 
 export const ARTICLES_EN_CONTENT: Record<string, string> = {
+  'contacto-directo-jugador-libre-soporte-clubes-propuestas-2027': `# How to contact Jugador Libre: support, clubs, ads & proposals
+
+Whether you are a free-agent footballer or head coach looking for your next club, a club coordinator posting trials, or a brand exploring football partnerships, **reaching our team directly should be fast and frictionless**.
+
+That is why we launched our public **[Direct Contact Form on Jugador Libre](https://jugadorlibre.com/contacto)**: 100% free, bilingual (English & Spanish), and **with no login or registration required**.
+
+---
+
+## What reasons can you contact us for on \`/contacto\`?
+
+We organized the form by topic so every inquiry reaches the right place quickly:
+
+### 1. Technical issue or website bug
+Spotted a broken link, a loading error, a video embed problem, or a mobile layout issue? Let us know what happened and which page you were on so we can fix it right away.
+
+### 2. Account or profile issue (Player / Coach / Club)
+Need help switching between a Player profile and a Coaching Staff profile, recovering account access, or updating details on your public profile? Send us a note and we will assist you.
+
+### 3. Club verification or trial listing
+Representing a football club, youth academy, or scouting agency? Contact us to speed up your **verified club letterhead**, update an active trial, or report suspicious listings.
+
+### 4. Business proposal, partnerships & sponsors
+Running a tournament, sports apparel brand, academy, or sports medicine clinic looking to collaborate with Jugador Libre? Share your proposal directly with us.
+
+### 5. Advertising on Jugador Libre
+Want to showcase your brand or service to players, parents, coaches, and clubs—or have questions before booking on **[jugadorlibre.com/publicitar](https://jugadorlibre.com/publicitar)**? Ask us about ad specs, available sections, and 30-to-365-day plans.
+
+### 6. Suggestions & feature requests
+Many of our best features started as feedback from real players and coaches. Tell us what tools, filters, or countries we should add next.
+
+### 7. Other inquiries & press
+General questions, media requests, editorial inquiries, or privacy/data requests.
+
+---
+
+> ✉️ **Need to message us right now?**  
+> Go straight to **[jugadorlibre.com/contacto](https://jugadorlibre.com/contacto)**, pick your reason, enter your email, and send your message in under a minute.
+
+---
+
+## Other helpful links
+
+- **Help Center & User Guides:** **[jugadorlibre.com/ayuda](https://jugadorlibre.com/ayuda)**
+- **Open Football Trials & Staff Jobs:** **[jugadorlibre.com/empleos](https://jugadorlibre.com/empleos)**
+- **Advertise Your Brand:** **[jugadorlibre.com/publicitar](https://jugadorlibre.com/publicitar)**
+`,
   'pruebas-futbol-mexico-2027-visorias-liga-mx-expansion-tdp': `# Football tryouts in Mexico 2027: Liga MX, Expansion & TDP guide
 
 Every season, thousands of young footballers across Mexico look for a real shot at official tryouts (**visorias**) in **Liga MX, Liga de Expansión MX, Liga Premier, and Liga TDP (Third Professional Division)**. However, between fake social media posts, expired dates, and lack of scout follow-up, many talented players miss out before stepping onto the pitch.

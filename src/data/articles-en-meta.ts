@@ -5,6 +5,11 @@ export interface ArticleEnMeta {
 }
 
 export const ARTICLES_EN_META: Record<string, ArticleEnMeta> = {
+  'contacto-directo-jugador-libre-soporte-clubes-propuestas-2027': {
+    title: 'How to contact Jugador Libre: support, clubs, ads & proposals',
+    description: 'Official guide to Jugador Libre’s direct contact form with no sign-up required: report technical issues, get account or profile help, verify your club, or send business proposals.',
+    author: 'Jugador Libre Editorial Desk',
+  },
   'pruebas-futbol-mexico-2027-visorias-liga-mx-expansion-tdp': {
     title: 'Football tryouts in Mexico 2027: Liga MX, Expansion & TDP guide',
     description: 'Complete guide to football tryouts (visorias) in Mexico for 2027: Liga MX youth academies, Expansion MX, and TDP requirements, age brackets, and how to apply free.',
