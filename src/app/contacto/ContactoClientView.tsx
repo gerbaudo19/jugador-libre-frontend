@@ -188,7 +188,14 @@ export function ContactoClientView() {
             autoComplete="off"
             value={website}
             onChange={(e) => setWebsite(e.target.value)}
-            className="hidden"
+            style={{
+              position: 'absolute',
+              left: '-9999px',
+              width: '1px',
+              height: '1px',
+              opacity: 0,
+              pointerEvents: 'none',
+            }}
             aria-hidden="true"
           />
 
