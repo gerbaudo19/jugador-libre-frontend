@@ -2,10 +2,9 @@ import { MetadataRoute } from 'next';
 import { ARTICLES } from '../data/articles';
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '../i18n/types';
 import { buildLanguageAlternates, buildLocalizedUrl } from '../i18n/seo';
+import { fetchApiFromServer } from '../lib/server-fetch';
 
 export const dynamic = 'force-dynamic';
-
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
 
 interface SitemapJobItem {
   id: string;
@@ -29,70 +28,40 @@ interface SitemapDirectoryProfile {
 const STATIC_LAST_MODIFIED = new Date('2026-12-06T00:00:00.000Z');
 
 async function fetchActiveJobsForSitemap(): Promise<SitemapJobItem[]> {
-  const candidateUrls = [
-    `${API_BASE_URL}/jobs?limit=1000&status=active`,
-    'http://127.0.0.1:4000/api/jobs?limit=1000&status=active',
-    'https://api.jugadorlibre.com/api/jobs?limit=1000&status=active',
-  ];
-
   const todayMs = Date.now() - 24 * 60 * 60 * 1000;
+  const json = await fetchApiFromServer<{ data?: SitemapJobItem[] | { items?: SitemapJobItem[] } }>(
+    '/jobs?limit=1000&status=active',
+    { timeoutMs: 15000 }
+  );
+  if (!json) return [];
 
-  for (const url of candidateUrls) {
-    try {
-      const res = await fetch(url, {
-        cache: 'no-store',
-      });
-      if (res.ok) {
-        const json = await res.json();
-        const rawItems: SitemapJobItem[] = Array.isArray(json?.data)
-          ? json.data
-          : Array.isArray(json?.data?.items)
-          ? json.data.items
-          : [];
-        return rawItems.filter((j) => {
-          if (j.status && j.status !== 'active') return false;
-          if (j.deadline) {
-            const deadlineMs = new Date(j.deadline).getTime();
-            if (!Number.isNaN(deadlineMs) && deadlineMs < todayMs) return false;
-          }
-          return true;
-        });
-      }
-    } catch {
-      // Intentar con el siguiente endpoint de fallback
+  const rawItems: SitemapJobItem[] = Array.isArray(json?.data)
+    ? json.data
+    : Array.isArray(json?.data?.items)
+    ? json.data.items
+    : [];
+
+  return rawItems.filter((j) => {
+    if (j.status && j.status !== 'active') return false;
+    if (j.deadline) {
+      const deadlineMs = new Date(j.deadline).getTime();
+      if (!Number.isNaN(deadlineMs) && deadlineMs < todayMs) return false;
     }
-  }
-
-  return [];
+    return true;
+  });
 }
 
 async function fetchPublicProfilesForSitemap(): Promise<SitemapDirectoryProfile[]> {
-  const candidateUrls = [
-    `${API_BASE_URL}/players/directory?limit=500`,
-    'http://127.0.0.1:4000/api/players/directory?limit=500',
-    'https://api.jugadorlibre.com/api/players/directory?limit=500',
-  ];
+  const json = await fetchApiFromServer<{
+    data?: SitemapDirectoryProfile[] | { items?: SitemapDirectoryProfile[] };
+  }>('/players/directory?limit=500', { timeoutMs: 15000 });
+  if (!json) return [];
 
-  for (const url of candidateUrls) {
-    try {
-      const res = await fetch(url, {
-        cache: 'no-store',
-      });
-      if (res.ok) {
-        const json = await res.json();
-        const items: SitemapDirectoryProfile[] = Array.isArray(json?.data)
-          ? json.data
-          : Array.isArray(json?.data?.items)
-          ? json.data.items
-          : [];
-        if (items.length > 0) return items;
-      }
-    } catch {
-      // Intentar siguiente fallback
-    }
-  }
-
-  return [];
+  return Array.isArray(json?.data)
+    ? json.data
+    : Array.isArray(json?.data?.items)
+    ? json.data.items
+    : [];
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

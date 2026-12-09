@@ -6,58 +6,20 @@ import { safeJsonLd } from '../../../lib/json-ld';
 import { JobDetailClientView } from './JobDetailClientView';
 import { JobDetailRelatedClient } from './JobDetailExtraClient';
 import { buildLanguageAlternates, getOgLocale, getServerLocale } from '../../../i18n/seo';
-
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
+import { fetchApiFromServer } from '../../../lib/server-fetch';
 
 async function fetchJobOffer(id: string): Promise<JobOffer | null> {
-  const candidateUrls = [
-    `${API_BASE_URL}/jobs/${id}`,
-    `http://127.0.0.1:4000/api/jobs/${id}`,
-    `https://api.jugadorlibre.com/api/jobs/${id}`,
-  ];
-
-  for (const url of candidateUrls) {
-    try {
-      const res = await fetch(url, {
-        cache: 'no-store',
-      });
-      if (res.ok) {
-        const json = await res.json();
-        if (json?.data) return json.data;
-      }
-    } catch {
-      // Intentar fallback
-    }
-  }
-
-  return null;
+  const json = await fetchApiFromServer<{ data?: JobOffer }>(`/jobs/${id}`);
+  return json?.data || null;
 }
 
 async function fetchRelatedJobs(currentId: string): Promise<JobOffer[]> {
-  const candidateUrls = [
-    `${API_BASE_URL}/jobs?limit=6&status=active`,
-    'http://127.0.0.1:4000/api/jobs?limit=6&status=active',
-    'https://api.jugadorlibre.com/api/jobs?limit=6&status=active',
-  ];
-
-  for (const url of candidateUrls) {
-    try {
-      const res = await fetch(url, {
-        cache: 'no-store',
-      });
-      if (res.ok) {
-        const json = await res.json();
-        const items: JobOffer[] = Array.isArray(json?.data) ? json.data : (json?.data?.items || []);
-        if (items.length > 0) {
-          return items.filter((j) => j.id !== currentId).slice(0, 3);
-        }
-      }
-    } catch {
-      // Intentar fallback
-    }
-  }
-
-  return [];
+  const json = await fetchApiFromServer<{ data?: JobOffer[] | { items?: JobOffer[] } }>(
+    '/jobs?limit=6&status=active'
+  );
+  if (!json) return [];
+  const items: JobOffer[] = Array.isArray(json?.data) ? json.data : json?.data?.items || [];
+  return items.filter((j) => j.id !== currentId).slice(0, 3);
 }
 
 function extractClubName(title?: string, fallbackOrg?: string): string {

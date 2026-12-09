@@ -4,32 +4,12 @@ import { notFound } from 'next/navigation';
 import { ScoutProfile } from '../../../types/scout';
 import { safeJsonLd } from '../../../lib/json-ld';
 import { buildLanguageAlternates, getOgLocale, getServerLocale } from '../../../i18n/seo';
+import { fetchApiFromServer } from '../../../lib/server-fetch';
 import { PublicClubShellClient } from './PublicClubShellClient';
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
-
 async function fetchScoutProfile(id: string): Promise<ScoutProfile | null> {
-  const candidateUrls = [
-    `${API_BASE_URL}/scouts/profile/${id}`,
-    `http://127.0.0.1:4000/api/scouts/profile/${id}`,
-    `https://api.jugadorlibre.com/api/scouts/profile/${id}`,
-  ];
-
-  for (const url of candidateUrls) {
-    try {
-      const res = await fetch(url, {
-        cache: 'no-store',
-      });
-      if (res.ok) {
-        const json = await res.json();
-        if (json?.data) return json.data;
-      }
-    } catch {
-      // Intentar siguiente endpoint
-    }
-  }
-
-  return null;
+  const json = await fetchApiFromServer<{ data?: ScoutProfile }>(`/scouts/profile/${id}`);
+  return json?.data || null;
 }
 
 // CA 3.1.2: Metadatos Open Graph / Twitter Cards + Canonical propio sin duplicar marca

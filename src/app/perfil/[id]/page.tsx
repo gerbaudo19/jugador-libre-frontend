@@ -5,32 +5,12 @@ import { ALL_STAFF_ROLES } from '../../../constants/staff-departments';
 import { safeJsonLd } from '../../../lib/json-ld';
 import { parseVideoUrl } from '../../../lib/videoParser';
 import { buildLanguageAlternates, getOgLocale, getServerLocale } from '../../../i18n/seo';
+import { fetchApiFromServer } from '../../../lib/server-fetch';
 import { PublicProfileShellClient } from './PublicProfileShellClient';
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
-
 async function fetchPlayerProfile(id: string) {
-  const candidateUrls = [
-    `${API_BASE_URL}/players/profile/${id}`,
-    `http://127.0.0.1:4000/api/players/profile/${id}`,
-    `https://api.jugadorlibre.com/api/players/profile/${id}`,
-  ];
-
-  for (const url of candidateUrls) {
-    try {
-      const res = await fetch(url, {
-        cache: 'no-store',
-      });
-      if (res.ok) {
-        const json = await res.json();
-        if (json?.data) return json.data;
-      }
-    } catch {
-      // Intentar siguiente endpoint
-    }
-  }
-
-  return null;
+  const json = await fetchApiFromServer<{ data?: any }>(`/players/profile/${id}`);
+  return json?.data || null;
 }
 
 function buildShortProfileTitle(rawBody: string): string {

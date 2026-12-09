@@ -1,6 +1,6 @@
 'use client';
 import { getAvatarUrl } from '@/utils/avatar';
-import { toDateInputValue, cleanDisplayCity } from '@/utils/date';
+import { toDateInputValue, cleanDisplayCity, calculateAgeFromDateString } from '@/utils/date';
 import { useLanguage } from '@/context/LanguageContext';
 import { translatePosition, translateFoot } from '@/i18n/football-taxonomy';
 
@@ -91,21 +91,7 @@ function FichaTecnicaWizardContent() {
   const [videoUrl, setVideoUrl] = useState('');
 
   // Cálculo de edad automático (CA 2.1.1)
-  const calculateAge = (dateStr: string) => {
-    if (!dateStr) return 0;
-    const m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (!m) return 0;
-    const by = parseInt(m[1], 10);
-    const bm = parseInt(m[2], 10) - 1;
-    const bd = parseInt(m[3], 10);
-    const today = new Date();
-    let age = today.getFullYear() - by;
-    const md = today.getMonth() - bm;
-    if (md < 0 || (md === 0 && today.getDate() < bd)) age--;
-    return age > 0 ? age : 0;
-  };
-
-  const calculatedAge = calculateAge(birthDate);
+  const calculatedAge = calculateAgeFromDateString(birthDate);
 
   // Cargar perfil existente si lo hay
   const loadProfile = async () => {
