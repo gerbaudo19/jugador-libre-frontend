@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { ProfesionalesClientView } from './ProfesionalesClientView';
@@ -82,7 +82,9 @@ export default async function ProfesionalesPage() {
 
   return (
     <>
-      <ProfesionalesClientView />
+      <Suspense fallback={null}>
+        <ProfesionalesClientView />
+      </Suspense>
 
       {staffList.length > 0 && (
         <nav aria-label="Índice de Profesionales y Cuerpo Técnico" className="sr-only">

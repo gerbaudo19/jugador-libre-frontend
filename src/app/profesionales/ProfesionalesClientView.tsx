@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { translatePosition, translateStaffDepartment } from '@/i18n/football-taxonomy';
@@ -38,6 +39,7 @@ const PAGE_SIZE = 15;
 export function ProfesionalesClientView() {
   const { user, isAuthenticated } = useAuth();
   const { locale, tx } = useLanguage();
+  const searchParams = useSearchParams();
 
   const [staffList, setStaffList] = useState<DirectoryPlayerItem[]>([]);
   const [total, setTotal] = useState(0);
@@ -82,6 +84,20 @@ export function ProfesionalesClientView() {
       setFiltersRestored(true);
     }
   }, []);
+
+  // Sincronizar departamento desde ?departamento= en URL (ej. desde desplegable del navbar)
+  useEffect(() => {
+    const depParam = searchParams.get('departamento');
+    if (!depParam) return;
+    const matched = STAFF_DEPARTMENTS.find(
+      (d) => d.id === depParam || d.name.toLowerCase() === depParam.toLowerCase()
+    );
+    if (matched) {
+      setSelectedDepartment(matched.name);
+      setSelectedRole('');
+      setPage(1);
+    }
+  }, [searchParams]);
 
   // Guardar filtros en sessionStorage
   useEffect(() => {

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { EmpleosExploradorClient } from './EmpleosExploradorClient';
@@ -99,7 +99,9 @@ export default async function EmpleosPage() {
 
   return (
     <>
-      <EmpleosExploradorClient initialJobs={jobs} totalJobsCount={total} />
+      <Suspense fallback={null}>
+        <EmpleosExploradorClient initialJobs={jobs} totalJobsCount={total} />
+      </Suspense>
 
       {/* Semantic Crawlable Fallback List to eliminate orphan pages in search engines */}
       <nav aria-label="Directorio de Convocatorias Oficiales" className="sr-only">

@@ -181,9 +181,40 @@ export function NavigationBar() {
           className="hidden md:flex items-center gap-5 lg:gap-7"
           aria-label={tx('Navegación principal', 'Main navigation')}
         >
-          <Link href="/empleos" className={linkItemClass('/empleos')}>
-            {tx('Convocatorias', 'Trials & Jobs')}
-          </Link>
+          <div className="relative group flex items-center">
+            <Link
+              href="/empleos"
+              className={`${linkItemClass('/empleos')} flex items-center gap-1`}
+            >
+              <span>{tx('Convocatorias', 'Trials & Jobs')}</span>
+              <ChevronDown className="w-3.5 h-3.5 opacity-60 group-hover:rotate-180 transition-transform" />
+            </Link>
+            <div className="absolute left-0 top-full pt-2 w-60 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-150 z-50">
+              <div
+                className={`rounded-sm border shadow-xl py-1.5 ${
+                  isLightBar
+                    ? 'bg-[#F4F2EC] border-[#111614]/15 text-[#111614]'
+                    : 'bg-[#101614] border-white/15 text-[#ECEAE4]'
+                }`}
+              >
+                {[
+                  { type: 'prueba', es: 'Convocatorias y pruebas', en: 'Open Trials' },
+                  { type: 'oferta_club', es: 'Ofertas de clubes', en: 'Club Offers' },
+                  { type: 'staff', es: 'Bolsa de staff', en: 'Staff Jobs' },
+                ].map((item) => (
+                  <Link
+                    key={item.type}
+                    href={`/empleos?offerType=${item.type}`}
+                    className={`block px-4 py-2 text-[13px] font-medium transition-colors ${
+                      isLightBar ? 'hover:bg-[#111614]/5' : 'hover:bg-white/5'
+                    }`}
+                  >
+                    {tx(item.es, item.en)}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
           <div className="relative group flex items-center">
             <Link
               href="/jugadores"
@@ -221,9 +252,42 @@ export function NavigationBar() {
               </div>
             </div>
           </div>
-          <Link href="/profesionales" className={linkItemClass('/profesionales')}>
-            {tx('Cuerpo técnico', 'Coaching Staff')}
-          </Link>
+          <div className="relative group flex items-center">
+            <Link
+              href="/profesionales"
+              className={`${linkItemClass('/profesionales')} flex items-center gap-1`}
+            >
+              <span>{tx('Cuerpo técnico', 'Coaching Staff')}</span>
+              <ChevronDown className="w-3.5 h-3.5 opacity-60 group-hover:rotate-180 transition-transform" />
+            </Link>
+            <div className="absolute left-0 top-full pt-2 w-60 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-150 z-50">
+              <div
+                className={`rounded-sm border shadow-xl py-1.5 ${
+                  isLightBar
+                    ? 'bg-[#F4F2EC] border-[#111614]/15 text-[#111614]'
+                    : 'bg-[#101614] border-white/15 text-[#ECEAE4]'
+                }`}
+              >
+                {[
+                  { id: 'cuerpo-tecnico', es: 'Cuerpo Técnico', en: 'Coaching Staff' },
+                  { id: 'cuerpo-medico', es: 'Cuerpo Médico', en: 'Medical & Performance' },
+                  { id: 'logistica', es: 'Logística & Campo', en: 'Logistics & Operations' },
+                  { id: 'scouting', es: 'Scouting & Datos', en: 'Scouting & Analytics' },
+                  { id: 'administracion', es: 'Admin & Comunicación', en: 'Admin & Communications' },
+                ].map((dept) => (
+                  <Link
+                    key={dept.id}
+                    href={`/profesionales?departamento=${dept.id}`}
+                    className={`block px-4 py-2 text-[13px] font-medium transition-colors ${
+                      isLightBar ? 'hover:bg-[#111614]/5' : 'hover:bg-white/5'
+                    }`}
+                  >
+                    {tx(dept.es, dept.en)}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
           <Link href="/articulos" className={linkItemClass('/articulos')}>
             {tx('Editorial', 'Editorial')}
           </Link>
@@ -700,6 +764,22 @@ export function NavigationBar() {
                 <span>{tx('Convocatorias y pruebas', 'Trials & Club Offers')}</span>
                 <ChevronRight className="w-4 h-4 opacity-50" />
               </Link>
+              <div className="pl-3 pb-2 flex flex-wrap gap-2">
+                {[
+                  { type: 'prueba', es: 'Convocatorias y pruebas', en: 'Open Trials' },
+                  { type: 'oferta_club', es: 'Ofertas de clubes', en: 'Club Offers' },
+                  { type: 'staff', es: 'Bolsa de staff', en: 'Staff Jobs' },
+                ].map((item) => (
+                  <Link
+                    key={item.type}
+                    href={`/empleos?offerType=${item.type}`}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="px-2.5 py-1 text-xs font-medium bg-white/[0.06] text-[#A0A8A3] hover:text-[#ECEAE4] border border-white/10"
+                  >
+                    {tx(item.es, item.en)}
+                  </Link>
+                ))}
+              </div>
               <Link
                 href="/jugadores"
                 onClick={() => setIsMobileMenuOpen(false)}
@@ -724,6 +804,24 @@ export function NavigationBar() {
                 <span>{tx('Cuerpo técnico y staff', 'Coaching & Backroom Staff')}</span>
                 <ChevronRight className="w-4 h-4 opacity-50" />
               </Link>
+              <div className="pl-3 pb-2 flex flex-wrap gap-2">
+                {[
+                  { id: 'cuerpo-tecnico', es: 'Cuerpo Técnico', en: 'Coaching Staff' },
+                  { id: 'cuerpo-medico', es: 'Cuerpo Médico', en: 'Medical & Performance' },
+                  { id: 'logistica', es: 'Logística & Campo', en: 'Logistics & Operations' },
+                  { id: 'scouting', es: 'Scouting & Datos', en: 'Scouting & Analytics' },
+                  { id: 'administracion', es: 'Admin & Comunicación', en: 'Admin & Communications' },
+                ].map((dept) => (
+                  <Link
+                    key={dept.id}
+                    href={`/profesionales?departamento=${dept.id}`}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="px-2.5 py-1 text-xs font-medium bg-white/[0.06] text-[#A0A8A3] hover:text-[#ECEAE4] border border-white/10"
+                  >
+                    {tx(dept.es, dept.en)}
+                  </Link>
+                ))}
+              </div>
               <Link
                 href="/articulos"
                 onClick={() => setIsMobileMenuOpen(false)}

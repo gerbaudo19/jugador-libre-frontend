@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { translatePosition } from '@/i18n/football-taxonomy';
@@ -66,6 +67,7 @@ export function EmpleosExploradorClient({
 }) {
   const { user, isAuthenticated } = useAuth();
   const { isEn, tx } = useLanguage();
+  const searchParams = useSearchParams();
   const [jobs, setJobs] = useState<JobOffer[]>(initialJobs);
   const [totalJobs, setTotalJobs] = useState<number>(totalJobsCount);
   const [loading, setLoading] = useState(initialJobs.length === 0);
@@ -137,6 +139,16 @@ export function EmpleosExploradorClient({
       setFiltersRestored(true);
     }
   }, []);
+
+  // Sincronizar modalidad al navegar desde desplegables del navbar (?offerType=prueba|oferta_club|staff)
+  useEffect(() => {
+    const t = searchParams.get('offerType') || searchParams.get('type');
+    if (t === 'prueba' || t === 'oferta_club' || t === 'staff') {
+      setOfferTypeFilter(t);
+      setPositionFilter('');
+      setPage(1);
+    }
+  }, [searchParams]);
 
   // Guardar estado de filtros y página para mantenerlos al entrar a una convocatoria y volver atrás
   useEffect(() => {
