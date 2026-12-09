@@ -80,6 +80,7 @@ export function EmpleosExploradorClient({
 
   // DT-24 + Bolsa de Staff: Filtro para separar Pruebas, Ofertas de Clubes y Staff Técnico
   const [offerTypeFilter, setOfferTypeFilter] = useState<'' | JobOfferType>('');
+  const [targetGenderFilter, setTargetGenderFilter] = useState<'' | 'masculino' | 'femenino'>('');
   const [staffDepartmentFilter, setStaffDepartmentFilter] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [positionFilter, setPositionFilter] = useState('');
@@ -104,6 +105,7 @@ export function EmpleosExploradorClient({
         if (savedRaw) {
           const saved = JSON.parse(savedRaw);
           if (saved.offerTypeFilter) setOfferTypeFilter(saved.offerTypeFilter);
+          if (saved.targetGenderFilter) setTargetGenderFilter(saved.targetGenderFilter);
           if (saved.searchQuery) setSearchQuery(saved.searchQuery);
           if (saved.positionFilter) setPositionFilter(saved.positionFilter);
           if (saved.compensationFilter) setCompensationFilter(saved.compensationFilter);
@@ -136,6 +138,10 @@ export function EmpleosExploradorClient({
       if (t === 'prueba' || t === 'oferta_club' || t === 'staff') {
         setOfferTypeFilter(t);
       }
+      const gParam = params.get('targetGender') || params.get('rama');
+      if (gParam === 'masculino' || gParam === 'femenino') {
+        setTargetGenderFilter(gParam);
+      }
       setFiltersRestored(true);
     }
   }, []);
@@ -158,6 +164,7 @@ export function EmpleosExploradorClient({
         'jl_empleos_filters_v1',
         JSON.stringify({
           offerTypeFilter,
+          targetGenderFilter,
           searchQuery,
           positionFilter,
           compensationFilter,
@@ -178,6 +185,7 @@ export function EmpleosExploradorClient({
   }, [
     filtersRestored,
     offerTypeFilter,
+    targetGenderFilter,
     searchQuery,
     positionFilter,
     compensationFilter,
@@ -201,11 +209,14 @@ export function EmpleosExploradorClient({
             if (res.data.age) {
               setPlayerAge(res.data.age);
             }
-            setPlayerGender(res.data.gender === 'femenino' ? 'femenino' : 'masculino');
+            const resolvedGender = res.data.gender === 'femenino' ? 'femenino' : 'masculino';
+            setPlayerGender(resolvedGender);
+            setTargetGenderFilter((prev) => prev || resolvedGender);
           } else if (typeof window !== 'undefined') {
             const initialGender = window.sessionStorage.getItem('jl_initial_gender');
             if (initialGender === 'femenino' || initialGender === 'masculino') {
               setPlayerGender(initialGender);
+              setTargetGenderFilter((prev) => prev || initialGender);
             }
           }
         } catch (err) {
@@ -229,9 +240,9 @@ export function EmpleosExploradorClient({
           offerType: offerTypeFilter || undefined,
           staffDepartment: staffDepartmentFilter || undefined,
           targetGender:
-            user?.role === 'player' && playerGender && offerTypeFilter !== 'staff'
-              ? playerGender
-              : undefined,
+            offerTypeFilter === 'staff'
+              ? undefined
+              : targetGenderFilter || (user?.role === 'player' && playerGender ? playerGender : undefined),
           position: positionFilter || undefined,
           compensationType: compensationFilter || undefined,
           country: geoCountry || undefined,
@@ -275,6 +286,7 @@ export function EmpleosExploradorClient({
     onlyMyAgeFilter,
     playerAge,
     playerGender,
+    targetGenderFilter,
     user?.role,
     scoutTypeFilter,
     onlyVerifiedFilter,
@@ -288,6 +300,7 @@ export function EmpleosExploradorClient({
 
   const handleResetFilters = () => {
     setOfferTypeFilter('');
+    setTargetGenderFilter('');
     setSearchQuery('');
     setPositionFilter('');
     setCompensationFilter('');
@@ -309,6 +322,7 @@ export function EmpleosExploradorClient({
 
   const hasActiveFilters = !!(
     offerTypeFilter ||
+    targetGenderFilter ||
     searchQuery.trim() ||
     positionFilter ||
     compensationFilter ||
@@ -445,6 +459,44 @@ export function EmpleosExploradorClient({
             <span>{tx('Bolsa de staff', 'Coaching & staff jobs')}</span>
           </button>
         </div>
+
+        {/* Selector rápido de Rama Futbolística (visible en Todas, Pruebas y Ofertas de Clubes) */}
+        {offerTypeFilter !== 'staff' && (
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-[#121715] border border-white/[0.09]">
+            <span className="text-xs font-medium text-[#A0A8A3]">
+              {tx('Rama futbolística:', 'Football division:')}
+            </span>
+            <div className="inline-flex border border-white/[0.12] bg-[#0E1311]">
+              {(
+                [
+                  { value: '', es: 'Todas las ramas', en: 'All divisions' },
+                  { value: 'masculino', es: 'Fútbol Masculino', en: 'Men’s Football' },
+                  { value: 'femenino', es: 'Fútbol Femenino', en: 'Women’s Football' },
+                ] as const
+              ).map((opt) => {
+                const active = targetGenderFilter === opt.value;
+                return (
+                  <button
+                    key={opt.value || 'all'}
+                    type="button"
+                    data-testid={`filter-branch-${opt.value || 'all'}`}
+                    onClick={() => {
+                      setTargetGenderFilter(opt.value);
+                      setPage(1);
+                    }}
+                    className={`px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-[#22C55E] text-[#0A0D0C]'
+                        : 'text-[#A0A8A3] hover:text-[#ECEAE4]'
+                    }`}
+                  >
+                    {tx(opt.es, opt.en)}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {/* Banner informativo sobrio para Bolsa de Staff */}
         {offerTypeFilter === 'staff' && (!isAuthenticated || user?.role !== 'staff') && (
