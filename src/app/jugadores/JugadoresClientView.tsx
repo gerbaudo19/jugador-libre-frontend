@@ -29,17 +29,21 @@ import {
 
 export function JugadoresClientView({
   initialGender = 'masculino',
+  initialPlayers = [],
+  initialTotal = 0,
 }: {
   initialGender?: 'masculino' | 'femenino';
+  initialPlayers?: DirectoryPlayerItem[];
+  initialTotal?: number;
 } = {}) {
   const isFemenino = initialGender === 'femenino';
   const storageKey = isFemenino ? 'jl_jugadoras_filters_v1' : 'jl_jugadores_filters_v1';
   const { user, isAuthenticated } = useAuth();
   const { locale, tx } = useLanguage();
 
-  const [players, setPlayers] = useState<DirectoryPlayerItem[]>([]);
-  const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [players, setPlayers] = useState<DirectoryPlayerItem[]>(initialPlayers);
+  const [total, setTotal] = useState(initialTotal || initialPlayers.length);
+  const [loading, setLoading] = useState(initialPlayers.length === 0);
 
   // Filtros (CA 7.1.1 + DT-19)
   const [searchQuery, setSearchQuery] = useState('');
@@ -645,7 +649,7 @@ export function JugadoresClientView({
         </div>
 
         {/* Banner superior */}
-        {players.length > 0 && <AdSlot format="horizontal" />}
+        {!loading && players.length > 0 && <AdSlot format="horizontal" />}
 
         {/* Listado de Resultados */}
         {loading && players.length === 0 ? (
@@ -928,7 +932,7 @@ export function JugadoresClientView({
           </div>
         )}
 
-        {players.length > 0 && <AdSlot format="horizontal" />}
+        {!loading && players.length > 0 && <AdSlot format="horizontal" />}
       </div>
     </div>
   );

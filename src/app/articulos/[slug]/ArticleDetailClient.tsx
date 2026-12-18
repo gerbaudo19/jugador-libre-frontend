@@ -190,6 +190,28 @@ function renderMarkdownContent(content: string) {
       continue;
     }
 
+    // Inline Markdown Image: ![alt](src)
+    const imgMatch = line.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (imgMatch) {
+      flushList();
+      elements.push(
+        <figure key={currentKey++} className="my-8 border border-white/[0.09] bg-[#0E1311]">
+          <img
+            src={imgMatch[2]}
+            alt={imgMatch[1] || 'Imagen ilustrativa de Jugador Libre'}
+            loading="lazy"
+            className="w-full aspect-[16/9] object-cover"
+          />
+          {imgMatch[1] && (
+            <figcaption className="px-4 py-2.5 text-xs font-mono text-[#9AA39E] border-t border-white/[0.08]">
+              {imgMatch[1]}
+            </figcaption>
+          )}
+        </figure>
+      );
+      continue;
+    }
+
     // Headers
     if (line.startsWith('## ')) {
       flushList();
@@ -348,7 +370,41 @@ export function ArticleDetailClient({
       {/* Capítulo 2: Cuerpo de Lectura en Obsidiana y Pizarra Oscura Unificada */}
       <section className="bg-[#0A0D0C] text-[#ECEAE4] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
         <article className="max-w-4xl mx-auto bg-[#121715] border border-white/[0.09] p-6 sm:p-12">
+          {article.coverImage && (
+            <figure className="-mx-6 -mt-6 sm:-mx-12 sm:-mt-12 mb-10 border-b border-white/[0.09] bg-[#0E1311]">
+              <img
+                src={article.coverImage}
+                alt={article.coverAlt || displayTitle}
+                className="w-full aspect-[16/9] object-cover"
+              />
+              {article.coverAlt && (
+                <figcaption className="px-6 sm:px-12 py-3 text-xs font-mono text-[#9AA39E] border-t border-white/[0.06]">
+                  {article.coverAlt}
+                </figcaption>
+              )}
+            </figure>
+          )}
           <div className="max-w-[68ch] mx-auto">
+            {article.videoUrl && (
+              <div className="mb-8 border border-white/[0.12] bg-[#0E1311]">
+                <div className="px-4 py-2.5 border-b border-white/[0.08] flex items-center justify-between text-xs font-mono text-[#22C55E]">
+                  <span>{tx('VIDEO EXPLICATIVO', 'EXPLAINER VIDEO')}</span>
+                  {article.videoTitle && (
+                    <span className="text-[#A0A8A3] truncate ml-3">{article.videoTitle}</span>
+                  )}
+                </div>
+                <div className="aspect-video w-full">
+                  <iframe
+                    src={article.videoUrl}
+                    title={article.videoTitle || displayTitle}
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="w-full h-full border-0"
+                  />
+                </div>
+              </div>
+            )}
             <AdSlot format="horizontal" className="mb-8" />
             {renderMarkdownContent(displayContent)}
             <AdSlot format="in-article" className="mt-10 mb-2" />

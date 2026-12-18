@@ -69,6 +69,9 @@ export function FooterSection() {
             <Link href="/articulos" className="hover:text-[#ECEAE4] transition-colors">
               {tx('Editorial', 'Editorial')}
             </Link>
+            <Link href="/nosotros" className="hover:text-[#ECEAE4] transition-colors">
+              {tx('Nosotros', 'About Us')}
+            </Link>
             <Link href="/ayuda" className="hover:text-[#ECEAE4] transition-colors">
               {tx('Ayuda', 'Help')}
             </Link>

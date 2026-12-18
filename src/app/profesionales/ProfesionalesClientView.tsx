@@ -36,14 +36,20 @@ import {
 
 const PAGE_SIZE = 15;
 
-export function ProfesionalesClientView() {
+export function ProfesionalesClientView({
+  initialStaff = [],
+  initialTotal = 0,
+}: {
+  initialStaff?: DirectoryPlayerItem[];
+  initialTotal?: number;
+} = {}) {
   const { user, isAuthenticated } = useAuth();
   const { locale, tx } = useLanguage();
   const searchParams = useSearchParams();
 
-  const [staffList, setStaffList] = useState<DirectoryPlayerItem[]>([]);
-  const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [staffList, setStaffList] = useState<DirectoryPlayerItem[]>(initialStaff);
+  const [total, setTotal] = useState(initialTotal || initialStaff.length);
+  const [loading, setLoading] = useState(initialStaff.length === 0);
 
   // Filtros
   const [searchQuery, setSearchQuery] = useState('');
@@ -490,7 +496,7 @@ export function ProfesionalesClientView() {
         </div>
 
         {/* Banner superior */}
-        {staffList.length > 0 && <AdSlot format="horizontal" />}
+        {!loading && staffList.length > 0 && <AdSlot format="horizontal" />}
 
         {/* Resultados */}
         {loading && staffList.length === 0 ? (
@@ -790,7 +796,7 @@ export function ProfesionalesClientView() {
           </div>
         )}
 
-        {staffList.length > 0 && <AdSlot format="horizontal" />}
+        {!loading && staffList.length > 0 && <AdSlot format="horizontal" />}
       </div>
     </div>
   );

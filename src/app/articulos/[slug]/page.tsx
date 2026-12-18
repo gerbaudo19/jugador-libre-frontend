@@ -57,6 +57,12 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     cleanDesc += '...';
   }
 
+  const resolvedImageUrl = article.coverImage
+    ? article.coverImage.startsWith('http')
+      ? article.coverImage
+      : `${baseUrl}${article.coverImage}`
+    : `${baseUrl}/og-image.png`;
+
   return {
     title: { absolute: cleanTitle },
     description: cleanDesc,
@@ -86,10 +92,10 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       section: article.category,
       images: [
         {
-          url: `${baseUrl}/og-image.png`,
+          url: resolvedImageUrl,
           width: 1200,
-          height: 630,
-          alt: cleanTitle,
+          height: 675,
+          alt: article.coverAlt || cleanTitle,
         },
       ],
     },
@@ -97,7 +103,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       card: 'summary_large_image',
       title: cleanTitle,
       description: cleanDesc,
-      images: [`${baseUrl}/og-image.png`],
+      images: [resolvedImageUrl],
     },
   };
 }
@@ -110,6 +116,11 @@ export default function ArticleDetailPage({ params }: ArticlePageProps) {
 
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://jugadorlibre.com';
   const articleUrl = `${baseUrl}/articulos/${article.slug}`;
+  const jsonLdImage = article.coverImage
+    ? article.coverImage.startsWith('http')
+      ? article.coverImage
+      : `${baseUrl}${article.coverImage}`
+    : `${baseUrl}/og-image.png`;
 
   // Schema.org Article / BlogPosting JSON-LD
   const articleJsonLd = {
@@ -117,7 +128,7 @@ export default function ArticleDetailPage({ params }: ArticlePageProps) {
     '@type': 'BlogPosting',
     headline: article.title,
     description: article.description,
-    image: `${baseUrl}/og-image.png`,
+    image: jsonLdImage,
     author: {
       '@type': 'Organization',
       name: 'Jugador Libre',

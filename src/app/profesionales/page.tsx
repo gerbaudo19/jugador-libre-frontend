@@ -83,7 +83,10 @@ export default async function ProfesionalesPage() {
   return (
     <>
       <Suspense fallback={null}>
-        <ProfesionalesClientView />
+        <ProfesionalesClientView
+          initialStaff={staffList.slice(0, 15) as any}
+          initialTotal={staffList.length}
+        />
       </Suspense>
 
       {staffList.length > 0 && (

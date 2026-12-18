@@ -93,6 +93,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...expandLocalizedEntries('/jugadoras', now, 'daily', 0.9),
     ...expandLocalizedEntries('/profesionales', now, 'daily', 0.9),
     ...expandLocalizedEntries('/articulos', STATIC_LAST_MODIFIED, 'daily', 0.9),
+    ...expandLocalizedEntries('/nosotros', STATIC_LAST_MODIFIED, 'monthly', 0.8),
     ...expandLocalizedEntries('/ayuda', STATIC_LAST_MODIFIED, 'monthly', 0.6),
     ...expandLocalizedEntries('/contacto', STATIC_LAST_MODIFIED, 'monthly', 0.7),
     ...expandLocalizedEntries('/donar', STATIC_LAST_MODIFIED, 'monthly', 0.5),

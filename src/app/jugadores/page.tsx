@@ -82,7 +82,11 @@ export default async function JugadoresPage() {
 
   return (
     <>
-      <JugadoresClientView />
+      <JugadoresClientView
+        initialGender="masculino"
+        initialPlayers={players.slice(0, 15) as any}
+        initialTotal={players.length}
+      />
 
       {players.length > 0 && (
         <nav aria-label="Índice de Fichas Técnicas de Futbolistas Libres" className="sr-only">

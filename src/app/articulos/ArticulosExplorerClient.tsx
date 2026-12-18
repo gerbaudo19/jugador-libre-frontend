@@ -186,6 +186,19 @@ export function ArticulosExplorerClient({ initialArticles }: ArticulosExplorerCl
                 className="bg-[#121715] hover:bg-[#161D1A] text-[#ECEAE4] rounded-none p-7 sm:p-8 transition-colors flex flex-col justify-between group"
               >
                 <div className="space-y-4">
+                  {art.coverImage && (
+                    <Link
+                      href={`/articulos/${art.slug}`}
+                      className="block -mx-7 -mt-7 sm:-mx-8 sm:-mt-8 mb-5 overflow-hidden border-b border-white/[0.08] bg-[#0A0D0C] aspect-[16/9]"
+                    >
+                      <img
+                        src={art.coverImage}
+                        alt={art.coverAlt || displayTitle}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                      />
+                    </Link>
+                  )}
                   <div className="flex items-center justify-between text-xs font-mono border-b border-white/[0.08] pb-3">
                     <span className="uppercase tracking-[0.08em] font-semibold text-[#22C55E]">
                       {String(index + 1).padStart(2, '0')} / {translateArticleCategory(art.category, locale)}

@@ -897,7 +897,7 @@ export function EmpleosExploradorClient({
         </div>
 
         {/* Banner superior */}
-        {jobs.length > 0 && <AdSlot format="horizontal" />}
+        {!loading && jobs.length > 0 && <AdSlot format="horizontal" />}
 
         {/* Jobs Feed */}
         {loading && jobs.length === 0 ? (
@@ -1014,7 +1014,7 @@ export function EmpleosExploradorClient({
           </div>
         )}
 
-        {jobs.length > 0 && <AdSlot format="horizontal" />}
+        {!loading && jobs.length > 0 && <AdSlot format="horizontal" />}
       </div>
 
       {selectedJobForShare && (
