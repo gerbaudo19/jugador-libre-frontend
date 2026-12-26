@@ -63,8 +63,16 @@
       "url": "https://jugadorlibre.com/empleos"
     },
     {
-      "name": "Directorio de Futbolistas",
+      "name": "Directorio de Futbolistas (Masculino)",
       "url": "https://jugadorlibre.com/jugadores"
+    },
+    {
+      "name": "Directorio de Jugadoras (Fútbol Femenino)",
+      "url": "https://jugadorlibre.com/jugadoras"
+    },
+    {
+      "name": "Pruebas y Visorías por País",
+      "url": "https://jugadorlibre.com/pruebas"
     },
     {
       "name": "Directorio de Staff Profesional",

@@ -2,28 +2,40 @@ import React, { Suspense } from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { ProfesionalesClientView } from './ProfesionalesClientView';
+import { BreadcrumbTrail } from '../../components/seo/BreadcrumbTrail';
+import { fetchApiFromServer } from '../../lib/server-fetch';
 import {
   buildLanguageAlternates,
+  buildLocalizedUrl,
   getOgLocale,
   getServerLocale,
   pickLocalized,
 } from '../../i18n/seo';
+import { localizePathname } from '../../i18n/types';
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = getServerLocale();
   const alternates = buildLanguageAlternates('/profesionales', locale);
   const title = pickLocalized(locale, {
-    es: 'Cuerpo Técnico y Profesionales del Fútbol',
-    en: 'Football Coaching & Technical Staff Directory',
+    es: 'Cuerpo Técnico, DT, PF, Nutricionistas y Utileros de Fútbol',
+    en: 'Football Coaching, Medical, Nutrition & Kit Staff Directory',
   });
   const description = pickLocalized(locale, {
-    es: 'Padrón de directores técnicos, preparadores físicos, entrenadores de arqueros, analistas de video, médicos y utileros disponibles para clubes.',
-    en: 'Directory of head coaches, fitness coaches, goalkeeping coaches, video analysts, sports physicians, and kit managers available for clubs.',
+    es: 'Directorio de directores técnicos, preparadores físicos, nutricionistas deportivos, kinesiólogos, analistas de video y utileros disponibles para clubes.',
+    en: 'Directory of head coaches, fitness trainers, sports nutritionists, physiotherapists, video analysts, and kit managers available for football clubs.',
   });
 
   return {
     title,
     description,
+    keywords: [
+      'cuerpo tecnico futbol',
+      'directores tecnicos disponibles',
+      'nutricionista deportivo trabajo',
+      'preparador fisico futbol',
+      'utilero de futbol empleo',
+      'analista de video futbol',
+    ],
     alternates: {
       canonical: alternates.canonical,
       languages: alternates.languages,
@@ -39,8 +51,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
-
 interface DirectoryStaffSummary {
   id: string;
   user_id?: string;
@@ -51,37 +61,44 @@ interface DirectoryStaffSummary {
 }
 
 async function fetchInitialStaffForSeo(): Promise<DirectoryStaffSummary[]> {
-  const candidateUrls = [
-    `${API_BASE_URL}/players/directory?role=staff&limit=100`,
-    'http://127.0.0.1:4000/api/players/directory?role=staff&limit=100',
-    'https://api.jugadorlibre.com/api/players/directory?role=staff&limit=100',
-  ];
+  const json = await fetchApiFromServer<{
+    data?: DirectoryStaffSummary[] | { items?: DirectoryStaffSummary[] };
+  }>('/players/directory?role=staff&limit=100');
+  if (!json) return [];
 
-  for (const url of candidateUrls) {
-    try {
-      const res = await fetch(url, { cache: 'no-store' });
-      if (res.ok) {
-        const json = await res.json();
-        const items = Array.isArray(json?.data)
-          ? json.data
-          : Array.isArray(json?.data?.items)
-          ? json.data.items
-          : [];
-        if (items.length > 0) return items;
-      }
-    } catch {
-      // Fallback silencioso
-    }
-  }
-
-  return [];
+  return Array.isArray(json?.data)
+    ? json.data
+    : Array.isArray(json?.data?.items)
+    ? json.data.items
+    : [];
 }
 
 export default async function ProfesionalesPage() {
+  const locale = getServerLocale();
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://jugadorlibre.com';
   const staffList = await fetchInitialStaffForSeo();
+
+  const breadcrumbItems = [
+    {
+      name: pickLocalized(locale, { es: 'Inicio', en: 'Home' }),
+      href: localizePathname('/', locale),
+      absoluteUrl: buildLocalizedUrl('/', locale, baseUrl),
+    },
+    {
+      name: pickLocalized(locale, { es: 'Cuerpo Técnico y Staff', en: 'Coaching & Medical Staff' }),
+      href: localizePathname('/profesionales', locale),
+      absoluteUrl: buildLocalizedUrl('/profesionales', locale, baseUrl),
+    },
+  ];
 
   return (
     <>
+      <div className="bg-[#0A0D0C] border-b border-white/[0.06] px-4 sm:px-6 lg:px-8 py-2.5">
+        <div className="max-w-7xl mx-auto">
+          <BreadcrumbTrail items={breadcrumbItems} />
+        </div>
+      </div>
+
       <Suspense fallback={null}>
         <ProfesionalesClientView
           initialStaff={staffList.slice(0, 15) as any}
@@ -91,15 +108,16 @@ export default async function ProfesionalesPage() {
 
       {staffList.length > 0 && (
         <nav aria-label="Índice de Profesionales y Cuerpo Técnico" className="sr-only">
-          <h2>Integrantes de cuerpo técnico, salud deportiva y scouting registrados</h2>
+          <h2>Profesionales de cuerpo técnico, medicina deportiva y utilería disponibles</h2>
           <ul>
             {staffList.map((s) => {
               const profileId = s.user_id || s.id;
-              const fullName = `${s.first_name || ''} ${s.last_name || ''}`.trim() || 'Profesional Deportivo';
+              const fullName = `${s.first_name || ''} ${s.last_name || ''}`.trim() || 'Profesional Staff';
               return (
                 <li key={profileId}>
-                  <Link href={`/perfil/${profileId}`}>
-                    {fullName} — {s.primary_position || 'Staff Técnico'}{s.current_city ? ` (${s.current_city})` : ''}
+                  <Link href={localizePathname(`/perfil/${profileId}`, locale)}>
+                    {fullName} — {s.primary_position || 'Staff Técnico'}
+                    {s.current_city ? ` (${s.current_city})` : ''}
                   </Link>
                 </li>
               );

@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { ARTICLES } from '../data/articles';
+import { GEO_COUNTRIES } from '../data/geo-countries';
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '../i18n/types';
 import { buildLanguageAlternates, buildLocalizedUrl } from '../i18n/seo';
 import { fetchApiFromServer } from '../lib/server-fetch';
@@ -25,7 +26,7 @@ interface SitemapDirectoryProfile {
   created_at?: string;
 }
 
-const STATIC_LAST_MODIFIED = new Date('2026-12-06T00:00:00.000Z');
+const STATIC_LAST_MODIFIED = new Date('2026-12-26T00:00:00.000Z');
 
 async function fetchActiveJobsForSitemap(): Promise<SitemapJobItem[]> {
   const todayMs = Date.now() - 24 * 60 * 60 * 1000;
@@ -92,6 +93,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...expandLocalizedEntries('/jugadores', now, 'daily', 0.9),
     ...expandLocalizedEntries('/jugadoras', now, 'daily', 0.9),
     ...expandLocalizedEntries('/profesionales', now, 'daily', 0.9),
+    ...expandLocalizedEntries('/pruebas', now, 'daily', 0.9),
+    ...GEO_COUNTRIES.flatMap((c) =>
+      expandLocalizedEntries(`/pruebas/${c.slug}`, now, 'daily', 0.9)
+    ),
     ...expandLocalizedEntries('/articulos', STATIC_LAST_MODIFIED, 'daily', 0.9),
     ...expandLocalizedEntries('/nosotros', STATIC_LAST_MODIFIED, 'monthly', 0.8),
     ...expandLocalizedEntries('/ayuda', STATIC_LAST_MODIFIED, 'monthly', 0.6),

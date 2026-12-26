@@ -125,8 +125,8 @@ export const ARTICLES: Article[] = [
  },
  {
   "slug": "pruebas-y-empleo-futbol-espana-2027-clubes-academias-rfef",
-  "title": "Pruebas de fútbol y empleo en clubes de España 2027: guía RFEF",
-  "description": "Cómo acceder a pruebas de jugadores y ofertas de trabajo en clubes de España para 2027: Primera, Segunda y Tercera RFEF, ligas autonómicas, pasaporte comunitario y academias.",
+  "title": "Pruebas y Empleo Fútbol España 2027 (RFEF)",
+  "description": "Pruebas de captación y vacantes en clubes de España 2027: Primera, Segunda y Tercera RFEF, pasaporte UE, canteras y cómo postularte gratis.",
   "category": "Pase Libre y Mercado",
   "readTime": "5 min",
   "publishedAt": "2026-12-07",
@@ -293,8 +293,8 @@ export const ARTICLES: Article[] = [
  },
  {
   "slug": "calendario-pruebas-futbol-afa-interior-requisitos-inscripcion",
-  "title": "Calendario de pruebas de fútbol en clubes de AFA, Ascenso y Ligas del Interior: requisitos, apto médico y cómo inscribirse",
-  "description": "Guía actualizada con todo lo que necesitás para inscribirte a las pruebas de jugadores en clubes de Primera División, Primera Nacional, B Metropolitana, Primera C y ligas del interior.",
+  "title": "Pruebas de Fútbol AFA e Interior 2027: Fechas",
+  "description": "Calendario 2027 de pruebas de jugadores en clubes AFA, Ascenso y Ligas del Interior: edades, apto médico obligatorio e inscripción gratis.",
   "category": "Pruebas y Captación",
   "readTime": "6 min",
   "publishedAt": "2026-10-27",
@@ -317,8 +317,8 @@ export const ARTICLES: Article[] = [
  },
  {
   "slug": "como-prepararse-para-una-prueba-de-futbol-afa",
-  "title": "Cómo Prepararse para una Prueba de Fútbol AFA [Guía 2026]",
-  "description": "Guía práctica para superar pruebas de fútbol en clubes de AFA y ligas del interior: preparación previa, documentación, qué hacer los primeros 10 minutos y errores a evitar.",
+  "title": "Pruebas de Fútbol AFA 2027: Guía para Quedar",
+  "description": "Cómo superar una prueba de fútbol en clubes de AFA en 2027: preparación 48h antes, apto médico, qué miran los captadores y postulación gratis.",
   "category": "Pruebas y Captación",
   "readTime": "6 min",
   "publishedAt": "2026-10-24",
@@ -797,8 +797,8 @@ export const ARTICLES: Article[] = [
  },
  {
   "slug": "utilero-de-futbol-profesional-organizacion-de-vestuario-y-materiales",
-  "title": "Cómo ser Utilero de Fútbol: Requisitos, Tareas y Clubes",
-  "description": "Descubre cómo ser utilero de un equipo de fútbol profesional: funciones diarias en vestuario, preparación de botines, requisitos y oportunidades en clubes.",
+  "title": "Trabajo de Utilero de Fútbol 2027: Vacantes",
+  "description": "Qué hace un utilero de fútbol profesional, requisitos para trabajar en clubes, armado de vestuario y cómo postularte gratis a vacantes 2027.",
   "category": "Staff y Cuerpo Técnico",
   "readTime": "5 min",
   "publishedAt": "2026-10-29",

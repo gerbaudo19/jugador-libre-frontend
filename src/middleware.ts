@@ -3,7 +3,6 @@ import {
   DEFAULT_LOCALE,
   LOCALE_COOKIE,
   Locale,
-  NON_DEFAULT_LOCALES,
   SUPPORTED_LOCALES,
   localizePathname,
   stripLocaleFromPathname,
@@ -15,10 +14,14 @@ export function middleware(request: NextRequest) {
   const { locale: pathLocale, pathname: strippedPathname } = stripLocaleFromPathname(pathname);
   const isPrefixedLocale = pathLocale !== DEFAULT_LOCALE;
 
-  // Consolidar URLs legacy con ?lang=en / ?lang=es mediante 301 permanente hacia /en/... o /...
-  const qLang = searchParams.get('lang')?.trim().toLowerCase() as Locale | undefined;
-  if (qLang && SUPPORTED_LOCALES.includes(qLang)) {
-    const targetLocale: Locale = isPrefixedLocale ? pathLocale : qLang;
+  // Consolidar URLs legacy con ?lang=... mediante 301 permanente hacia /en/... o /... limpio
+  const rawQLang = searchParams.get('lang');
+  if (rawQLang !== null) {
+    const normalizedQLang = rawQLang.trim().toLowerCase() as Locale;
+    const validQLang = SUPPORTED_LOCALES.includes(normalizedQLang)
+      ? normalizedQLang
+      : DEFAULT_LOCALE;
+    const targetLocale: Locale = isPrefixedLocale ? pathLocale : validQLang;
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = localizePathname(strippedPathname, targetLocale);
     redirectUrl.searchParams.delete('lang');
@@ -31,11 +34,7 @@ export function middleware(request: NextRequest) {
     return redirectResponse;
   }
 
-  let activeLocale: Locale = pathLocale;
-  if (!isPrefixedLocale && qLang && NON_DEFAULT_LOCALES.includes(qLang)) {
-    activeLocale = qLang;
-  }
-
+  const activeLocale: Locale = pathLocale;
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-jl-locale', activeLocale);
 

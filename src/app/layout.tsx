@@ -111,10 +111,6 @@ export const metadata: Metadata = {
     shortcut: ['/favicon.ico'],
   },
   manifest: '/manifest.json',
-  other: {
-    'geo.region': 'AR',
-    'geo.placename': 'Buenos Aires, Rosario, Córdoba, Madrid, Montevideo',
-  },
 };
 
 export default function RootLayout({

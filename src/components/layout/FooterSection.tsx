@@ -63,8 +63,14 @@ export function FooterSection() {
             <Link href="/jugadores" className="hover:text-[#ECEAE4] transition-colors">
               {tx('Jugadores', 'Players')}
             </Link>
+            <Link href="/jugadoras" className="hover:text-[#ECEAE4] transition-colors">
+              {tx('Jugadoras', 'Women Players')}
+            </Link>
             <Link href="/profesionales" className="hover:text-[#ECEAE4] transition-colors">
               {tx('Cuerpo técnico', 'Coaching Staff')}
+            </Link>
+            <Link href="/pruebas" className="hover:text-[#ECEAE4] transition-colors">
+              {tx('Países', 'By Country')}
             </Link>
             <Link href="/articulos" className="hover:text-[#ECEAE4] transition-colors">
               {tx('Editorial', 'Editorial')}
@@ -130,6 +136,37 @@ export function FooterSection() {
               {tx(g.es, g.en)}
             </Link>
           ))}
+        </nav>
+
+        {/* Hubs Geográficos SEO/GEO multi-país para indexación directa */}
+        <nav
+          aria-label={tx('Pruebas de fútbol por país', 'Football trials by country')}
+          className="pt-4 border-t border-white/[0.06] flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#8A948E]"
+        >
+          <span className="font-mono uppercase tracking-[0.1em] text-[#ECEAE4]/80">
+            {tx('Pruebas por país:', 'Trials by country:')}
+          </span>
+          <Link href="/pruebas/argentina" className="hover:text-[#ECEAE4] transition-colors">
+            Argentina (AFA)
+          </Link>
+          <Link href="/pruebas/mexico" className="hover:text-[#ECEAE4] transition-colors">
+            {tx('México (Visorías)', 'Mexico (Liga MX/TDP)')}
+          </Link>
+          <Link href="/pruebas/espana" className="hover:text-[#ECEAE4] transition-colors">
+            {tx('España (RFEF)', 'Spain (RFEF)')}
+          </Link>
+          <Link href="/pruebas/chile" className="hover:text-[#ECEAE4] transition-colors">
+            Chile (ANFP)
+          </Link>
+          <Link href="/pruebas/peru" className="hover:text-[#ECEAE4] transition-colors">
+            {tx('Perú (FPF)', 'Peru (FPF)')}
+          </Link>
+          <Link href="/pruebas/colombia" className="hover:text-[#ECEAE4] transition-colors">
+            {tx('Colombia (Veedurías)', 'Colombia (FCF)')}
+          </Link>
+          <Link href="/pruebas/uruguay" className="hover:text-[#ECEAE4] transition-colors">
+            Uruguay (AUF)
+          </Link>
         </nav>
 
         <div className="pt-6 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-4 text-[13px] text-[#8A948E]">

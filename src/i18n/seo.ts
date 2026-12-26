@@ -8,9 +8,8 @@ import {
   stripLocaleFromPathname,
 } from './types';
 
-const HREFLANG_REGION_MAP: Partial<Record<Locale, string>> = {
-  es: 'es-AR',
-};
+// `es` sin bloqueo regional apunta a todos los países hispanohablantes (AR, MX, ES, CL, PE, CO, UY)
+const HREFLANG_REGION_MAP: Partial<Record<Locale, string>> = {};
 
 const OG_LOCALE_MAP: Record<Locale, string> = {
   es: 'es_AR',

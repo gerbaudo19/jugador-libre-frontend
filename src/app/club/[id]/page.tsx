@@ -1,15 +1,27 @@
 import React from 'react';
 import { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ScoutProfile } from '../../../types/scout';
 import { safeJsonLd } from '../../../lib/json-ld';
-import { buildLanguageAlternates, getOgLocale, getServerLocale } from '../../../i18n/seo';
-import { fetchApiFromServer } from '../../../lib/server-fetch';
+import {
+  buildLanguageAlternates,
+  buildLocalizedUrl,
+  getOgLocale,
+  getServerLocale,
+  pickLocalized,
+} from '../../../i18n/seo';
+import { localizePathname } from '../../../i18n/types';
+import { fetchApiFromServerDetailed } from '../../../lib/server-fetch';
+import { BreadcrumbTrail } from '../../../components/seo/BreadcrumbTrail';
 import { PublicClubShellClient } from './PublicClubShellClient';
 
-async function fetchScoutProfile(id: string): Promise<ScoutProfile | null> {
-  const json = await fetchApiFromServer<{ data?: ScoutProfile }>(`/scouts/profile/${id}`);
-  return json?.data || null;
+async function fetchScoutProfileDetailed(id: string) {
+  const res = await fetchApiFromServerDetailed<{ data?: ScoutProfile }>(`/scouts/profile/${id}`);
+  return {
+    profile: res.data?.data || null,
+    status: res.status,
+  };
 }
 
 // CA 3.1.2: Metadatos Open Graph / Twitter Cards + Canonical propio sin duplicar marca
@@ -18,7 +30,18 @@ export async function generateMetadata({
 }: {
   params: { id: string };
 }): Promise<Metadata> {
-  const profile = await fetchScoutProfile(params.id);
+  const { profile, status } = await fetchScoutProfileDetailed(params.id);
+
+  if (status === 'unavailable') {
+    return {
+      title: { absolute: 'Perfil Institucional en carga | Jugador Libre' },
+      description: 'Conectando con el perfil institucional verificado en Jugador Libre.',
+      robots: {
+        index: false,
+        follow: true,
+      },
+    };
+  }
 
   if (!profile) {
     return {
@@ -79,13 +102,42 @@ export default async function PublicClubPage({
 }: {
   params: { id: string };
 }) {
-  const profile = await fetchScoutProfile(params.id);
-  if (!profile) {
+  const { profile, status } = await fetchScoutProfileDetailed(params.id);
+  if (status === 'not_found') {
     notFound();
   }
 
+  const locale = getServerLocale();
+
+  if (!profile) {
+    return (
+      <main className="min-h-[60vh] bg-[#0A0D0C] text-[#ECEAE4] flex items-center justify-center p-6">
+        <div className="max-w-md border border-white/[0.1] bg-[#121715] p-6 space-y-4 text-center">
+          <h1 className="jl-display text-xl font-bold">
+            {pickLocalized(locale, {
+              es: 'Cargando perfil institucional',
+              en: 'Loading club profile',
+            })}
+          </h1>
+          <p className="text-xs text-[#A0A8A3] leading-relaxed">
+            {pickLocalized(locale, {
+              es: 'El servidor está despertando. Recargá en unos segundos o explorá las convocatorias activas.',
+              en: 'The server is waking up. Refresh in a few seconds or browse active football trials.',
+            })}
+          </p>
+          <Link
+            href={localizePathname('/empleos', locale)}
+            className="inline-block px-4 py-2 bg-[#22C55E] text-[#0A0D0C] text-xs font-bold"
+          >
+            {pickLocalized(locale, { es: 'Ver Convocatorias', en: 'Browse Trials' })}
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://jugadorlibre.com';
-  const clubUrl = `${baseUrl}/club/${params.id}`;
+  const clubUrl = buildLocalizedUrl(`/club/${params.id}`, locale, baseUrl);
 
   const orgJsonLd = {
     '@context': 'https://schema.org',
@@ -99,30 +151,23 @@ export default async function PublicClubPage({
     },
   };
 
-  const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Inicio',
-        item: baseUrl,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Convocatorias',
-        item: `${baseUrl}/empleos`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: profile.organizationName,
-        item: clubUrl,
-      },
-    ],
-  };
+  const breadcrumbItems = [
+    {
+      name: pickLocalized(locale, { es: 'Inicio', en: 'Home' }),
+      href: localizePathname('/', locale),
+      absoluteUrl: buildLocalizedUrl('/', locale, baseUrl),
+    },
+    {
+      name: pickLocalized(locale, { es: 'Convocatorias', en: 'Trials & Jobs' }),
+      href: localizePathname('/empleos', locale),
+      absoluteUrl: buildLocalizedUrl('/empleos', locale, baseUrl),
+    },
+    {
+      name: profile.organizationName,
+      href: localizePathname(`/club/${params.id}`, locale),
+      absoluteUrl: clubUrl,
+    },
+  ];
 
   return (
     <>
@@ -130,10 +175,11 @@ export default async function PublicClubPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(orgJsonLd) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
-      />
+      <div className="bg-[#0A0D0C] border-b border-white/[0.06] px-4 sm:px-6 lg:px-8 py-2.5">
+        <div className="max-w-6xl mx-auto">
+          <BreadcrumbTrail items={breadcrumbItems} />
+        </div>
+      </div>
       <PublicClubShellClient profile={profile} />
     </>
   );

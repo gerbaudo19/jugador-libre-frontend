@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ARTICLES } from '../data/articles';
+import { GEO_COUNTRIES } from '../data/geo-countries';
 import { localizePathname, stripLocaleFromPathname } from '../i18n/types';
 import { buildLanguageAlternates } from '../i18n/seo';
 import { isAdAllowedOnPathname } from '../lib/adsense';
@@ -66,17 +67,22 @@ describe('🔍 SEO & GOOGLE SEARCH CONSOLE REMEDIATION SUITE', () => {
     }
   });
 
-  it('Inyecta Person + VideoObject JSON-LD y notFound() en /perfil/[id] e incluye perfiles y clubes en sitemap.ts', () => {
+  it('Inyecta Person + BreadcrumbTrail sin VideoObject erróneo en /perfil/[id], protege contra cold-start 404s e incluye perfiles, clubes y hubs /pruebas en sitemap.ts', () => {
     const perfilPage = fs.readFileSync(path.join(appDir, 'perfil', '[id]', 'page.tsx'), 'utf8');
     assert.match(perfilPage, /'@type':\s*'Person'/);
-    assert.match(perfilPage, /'@type':\s*'VideoObject'/);
-    assert.match(perfilPage, /thumbnailUrl:/);
-    assert.match(perfilPage, /embedUrl:/);
+    assert.doesNotMatch(
+      perfilPage,
+      /'@type':\s*'VideoObject'/,
+      'No debe emitir VideoObject en /perfil/[id] porque no es watch page dedicada (causaba 32 errores en GSC)'
+    );
+    assert.match(perfilPage, /BreadcrumbTrail/);
+    assert.match(perfilPage, /status === 'not_found'/);
     assert.match(perfilPage, /notFound\(\)/);
 
     const sitemapSrc = fs.readFileSync(path.join(appDir, 'sitemap.ts'), 'utf8');
     assert.match(sitemapSrc, /\/perfil\//);
     assert.match(sitemapSrc, /\/club\//);
+    assert.match(sitemapSrc, /\/pruebas\//);
   });
 
   it('Utiliza la cuenta oficial https://www.instagram.com/jugadorlibre.arg/ sin referencias antiguas a futbollibre.arg', () => {
@@ -149,5 +155,48 @@ describe('🔍 SEO & GOOGLE SEARCH CONSOLE REMEDIATION SUITE', () => {
 
     const middlewareSrc = fs.readFileSync(path.join(frontendRoot, 'src', 'middleware.ts'), 'utf8');
     assert.match(middlewareSrc, /NextResponse\.redirect\(redirectUrl,\s*301\)/);
+  });
+
+  it('Elimina geo.region global en layout.tsx, habilita 7 hubs GEO /pruebas/[pais], BreadcrumbTrail semántico y actualiza llms.txt sin ?lang=en', () => {
+    const layoutSrc = fs.readFileSync(path.join(appDir, 'layout.tsx'), 'utf8');
+    assert.doesNotMatch(
+      layoutSrc,
+      /'geo\.region':\s*'AR'/,
+      'layout.tsx no debe restringir globalmente todo el sitio a AR'
+    );
+
+    assert.equal(GEO_COUNTRIES.length, 7);
+    const countryPageSrc = fs.readFileSync(path.join(appDir, 'pruebas', '[pais]', 'page.tsx'), 'utf8');
+    const articleSlugSrc = fs.readFileSync(path.join(appDir, 'articulos', '[slug]', 'page.tsx'), 'utf8');
+    assert.match(
+      countryPageSrc,
+      /export const dynamic = 'force-dynamic'/,
+      '/pruebas/[pais] debe ser force-dynamic para emitir canonical auto-referenciado correcto en /en/pruebas/[pais]'
+    );
+    assert.match(
+      articleSlugSrc,
+      /export const dynamic = 'force-dynamic'/,
+      '/articulos/[slug] debe ser force-dynamic para evitar que /en/articulos/[slug] sirva canonical en español (195 errores GSC)'
+    );
+    assert.match(countryPageSrc, /'geo\.region':\s*hub\.isoRegion/);
+    assert.match(countryPageSrc, /'@type':\s*'FAQPage'/);
+    assert.match(countryPageSrc, /<details/);
+
+    const breadcrumbComp = fs.readFileSync(
+      path.join(frontendRoot, 'src', 'components', 'seo', 'BreadcrumbTrail.tsx'),
+      'utf8'
+    );
+    assert.match(breadcrumbComp, /'@type':\s*'BreadcrumbList'/);
+    assert.match(breadcrumbComp, /aria-label="Breadcrumbs"/);
+    assert.match(breadcrumbComp, /aria-current=/);
+
+    const llmsTxt = fs.readFileSync(path.join(frontendRoot, 'public', 'llms.txt'), 'utf8');
+    const llmsFullTxt = fs.readFileSync(path.join(frontendRoot, 'public', 'llms-full.txt'), 'utf8');
+    assert.doesNotMatch(llmsTxt, /\?lang=en/);
+    assert.match(llmsTxt, /\/pruebas\/espana/);
+    assert.match(llmsTxt, /\/jugadoras/);
+    assert.match(llmsFullTxt, /soportejugadorlibre@gmail\.com/);
+    assert.equal(isAdAllowedOnPathname('/pruebas/mexico'), true);
+    assert.equal(isAdAllowedOnPathname('/en/pruebas/espana'), true);
   });
 });

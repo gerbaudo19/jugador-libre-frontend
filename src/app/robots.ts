@@ -9,6 +9,8 @@ export default function robots(): MetadataRoute.Robots {
     '/jugadores',
     '/jugadoras',
     '/profesionales',
+    '/pruebas',
+    '/pruebas/',
     '/articulos',
     '/articulos/',
     '/nosotros',

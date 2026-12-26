@@ -84,7 +84,9 @@ export const ALLOWED_AD_ROUTE_PREFIXES = [
   '/articulos',
   '/empleos',
   '/jugadores',
+  '/jugadoras',
   '/profesionales',
+  '/pruebas',
   '/ayuda',
 ] as const;
 
