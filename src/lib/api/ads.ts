@@ -5,9 +5,18 @@ export type AdPlacementTier = 'banner_premium' | 'feed_native';
 export type AdTargetSection = 'all' | 'empleos' | 'jugadores' | 'profesionales' | 'articulos';
 export type AdPlanDurationId = '30d' | '90d' | '180d' | '365d';
 
+export interface AdBuyerUserSummary {
+  id: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  role: string;
+}
+
 export interface DirectAdCampaignItem {
   id: string;
   userId?: string | null;
+  buyerUser?: AdBuyerUserSummary | null;
   accessCode: string;
   advertiserEmail: string;
   advertiserName: string;
@@ -17,6 +26,9 @@ export interface DirectAdCampaignItem {
   durationDays: 30 | 90 | 180 | 365;
   amountArs: number;
   paymentStatus: 'pending' | 'approved' | 'rejected' | 'refunded' | 'manual';
+  mpPreferenceId?: string | null;
+  mpPaymentId?: string | null;
+  paidAt?: string | null;
   adTitle: string | null;
   adDescription: string | null;
   adCtaLabel: string | null;
