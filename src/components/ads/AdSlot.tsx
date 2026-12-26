@@ -332,12 +332,15 @@ export function AdSlot({ format, slotId, className = '', singleSlotIndex }: AdSl
     }).catch(() => {});
   };
 
-  const renderNativeAdCard = (ad: PublicServeAdItem) => (
+  const renderNativeAdCard = (ad: PublicServeAdItem) => {
+    const href = ad.adTargetUrl || contextualUrl;
+    const isMailto = href.startsWith('mailto:');
+    return (
     <a
       key={ad.id}
-      href={ad.adTargetUrl || contextualUrl}
-      target="_blank"
-      rel="sponsored noopener noreferrer"
+      href={href}
+      target={isMailto ? undefined : '_blank'}
+      rel={isMailto ? 'sponsored' : 'sponsored noopener noreferrer'}
       onClick={() => handleDirectAdClick(ad.id)}
       className="bg-[#0E1311] border border-white/[0.1] hover:border-[#22C55E]/60 p-3 flex flex-col justify-between gap-2.5 group transition-colors"
     >
@@ -363,7 +366,8 @@ export function AdSlot({ format, slotId, className = '', singleSlotIndex }: AdSl
         {ad.adCtaLabel || tx('Conocer más', 'Learn more')}
       </span>
     </a>
-  );
+    );
+  };
 
   const renderOpenSpotCard = (key: string, slotNumber: number) => (
     <Link
@@ -465,8 +469,8 @@ export function AdSlot({ format, slotId, className = '', singleSlotIndex }: AdSl
           </div>
           <a
             href={directAd.adTargetUrl || contextualUrl}
-            target="_blank"
-            rel="sponsored noopener noreferrer"
+            target={(directAd.adTargetUrl || '').startsWith('mailto:') ? undefined : '_blank'}
+            rel={(directAd.adTargetUrl || '').startsWith('mailto:') ? 'sponsored' : 'sponsored noopener noreferrer'}
             onClick={() => handleDirectAdClick(directAd.id)}
             className="block group"
           >

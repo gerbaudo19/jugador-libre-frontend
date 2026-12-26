@@ -10,20 +10,7 @@ import {
   AdTargetSection,
   DirectAdCampaignItem,
 } from '@/lib/api';
-import {
-  ArrowLeft,
-  CheckCircle2,
-  PauseCircle,
-  PlayCircle,
-  XCircle,
-  PlusCircle,
-  Search,
-  Copy,
-  Mail,
-  UserCheck,
-  CreditCard,
-  Clock,
-} from 'lucide-react';
+import { ArrowLeft, PlusCircle, Search } from 'lucide-react';
 
 const SECTION_LABELS: Record<AdTargetSection, string> = {
   all: '4 Secciones (Global)',
@@ -86,7 +73,6 @@ export default function AdminPublicidadPage() {
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<BuyerFilterKey>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const [manualName, setManualName] = useState('');
   const [manualEmail, setManualEmail] = useState('');
@@ -117,27 +103,6 @@ export default function AdminPublicidadPage() {
     }
   }, [isAuthenticated, user, isLoading]);
 
-  const handleModerate = async (
-    id: string,
-    action: 'approve' | 'reject' | 'pause' | 'resume'
-  ) => {
-    let note: string | undefined;
-    if (action === 'reject') {
-      const reason = window.prompt('Motivo del rechazo para el anunciante:');
-      if (!reason) return;
-      note = reason;
-    }
-    setError(null);
-    setFeedback(null);
-    try {
-      await adsApi.adminModerate(id, action, note);
-      setFeedback(`Campaña actualizada (${action}).`);
-      await loadList();
-    } catch (err: any) {
-      setError(err?.message || 'Error moderando campaña.');
-    }
-  };
-
   const handleManualCreate = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -160,16 +125,6 @@ export default function AdminPublicidadPage() {
       }
     } catch (err: any) {
       setError(err?.message || 'Error creando campaña manual.');
-    }
-  };
-
-  const handleCopy = async (text: string, key: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedId(key);
-      setTimeout(() => setCopiedId((prev) => (prev === key ? null : prev)), 1500);
-    } catch {
-      // ignore clipboard error
     }
   };
 
@@ -437,192 +392,102 @@ export default function AdminPublicidadPage() {
           </div>
         </div>
 
-        {/* Listado de campañas */}
-        <div className="space-y-4">
+        {/* Listado compacto (al presionar abre /admin/publicidad/[id]) */}
+        <div className="bg-[#121715] border border-white/[0.1] overflow-x-auto">
           {filteredCampaigns.length === 0 ? (
-            <div className="p-8 text-center text-xs font-mono text-[#6D7671] border border-white/[0.08] bg-[#121715]">
+            <div className="p-8 text-center text-xs font-mono text-[#6D7671]">
               {campaigns.length === 0
                 ? 'Aún no hay campañas publicitarias registradas.'
                 : 'No hay campañas que coincidan con el filtro o búsqueda actual.'}
             </div>
           ) : (
-            filteredCampaigns.map((c) => {
-              const paymentMeta = PAYMENT_STATUS_META[c.paymentStatus] || PAYMENT_STATUS_META.pending;
-              const statusLabel = CAMPAIGN_STATUS_LABELS[c.status] || c.status;
-              return (
-              <div
-                key={c.id}
-                className="bg-[#121715] border border-white/[0.1] p-5 flex flex-col lg:flex-row justify-between gap-5"
-              >
-                <div className="space-y-3 flex-1">
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="font-mono font-bold text-[#22C55E]">{c.accessCode}</span>
-                    <span className={`px-2 py-0.5 border font-mono text-[10px] uppercase font-bold ${paymentMeta.className}`}>
-                      {paymentMeta.label}
-                    </span>
-                    <span className="px-2 py-0.5 bg-[#0A0D0C] border border-white/[0.1] font-mono text-[10px] uppercase text-[#ECEAE4]">
-                      {statusLabel}
-                    </span>
-                    <span className="px-2 py-0.5 bg-[#16211B] border border-[#22C55E]/30 text-[#22C55E] text-[11px] font-semibold">
-                      {c.placementTier === 'banner_premium'
-                        ? 'Pack A · Cartelera Arriba+Pie'
-                        : `Pack B · ${SECTION_LABELS[c.targetSection || 'all']}`}
-                    </span>
-                    <span className="text-[#ECEAE4] font-semibold tabular-nums">
-                      {c.durationDays}d · ${c.amountArs.toLocaleString('es-AR')} ARS
-                    </span>
-                  </div>
-
-                  {/* Ficha del Comprador y Pago */}
-                  <div className="p-3.5 bg-[#0A0D0C] border border-white/[0.08] grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                    <div className="space-y-1">
-                      <div className="text-[10px] font-mono uppercase text-[#6D7671] flex items-center gap-1.5">
-                        <UserCheck className="w-3.5 h-3.5 text-[#22C55E]" /> Comprador / Anunciante
-                      </div>
-                      <div className="text-sm font-bold text-[#ECEAE4]">{c.advertiserName}</div>
-                      <div className="flex flex-wrap items-center gap-2 text-[#A0A8A3]">
-                        <a
-                          href={`mailto:${c.advertiserEmail}`}
-                          className="inline-flex items-center gap-1 text-[#22C55E] hover:underline break-all"
-                        >
-                          <Mail className="w-3 h-3 shrink-0" />
-                          {c.advertiserEmail}
-                        </a>
-                        <button
-                          type="button"
-                          onClick={() => handleCopy(c.advertiserEmail, `email-${c.id}`)}
-                          className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#121715] border border-white/[0.1] text-[10px] font-mono text-[#A0A8A3] hover:text-[#ECEAE4] cursor-pointer"
-                        >
-                          <Copy className="w-2.5 h-2.5" />
-                          {copiedId === `email-${c.id}` ? 'Copiado' : 'Copiar'}
-                        </button>
-                      </div>
-                      {c.buyerUser && (
-                        <div className="text-[11px] text-[#A0A8A3] pt-0.5">
-                          Cuenta vinculada:{' '}
-                          <span className="text-[#ECEAE4] font-medium">
-                            {[c.buyerUser.firstName, c.buyerUser.lastName].filter(Boolean).join(' ') || c.buyerUser.email}
-                          </span>{' '}
-                          <span className="font-mono text-[10px] text-[#6D7671]">
-                            ({c.buyerUser.role})
-                          </span>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="space-y-1">
-                      <div className="text-[10px] font-mono uppercase text-[#6D7671] flex items-center gap-1.5">
-                        <CreditCard className="w-3.5 h-3.5 text-[#22C55E]" /> Detalles de la compra
-                      </div>
-                      <div className="text-[11px] text-[#A0A8A3] flex items-center gap-1.5">
-                        <Clock className="w-3 h-3 text-[#6D7671]" />
-                        Creada: {new Date(c.createdAt).toLocaleString('es-AR')}
-                      </div>
-                      {c.paidAt ? (
-                        <div className="text-[11px] text-[#22C55E] font-medium">
-                          Pagada: {new Date(c.paidAt).toLocaleString('es-AR')}
-                        </div>
-                      ) : (
-                        <div className="text-[11px] text-amber-300/90">
-                          {c.paymentStatus === 'manual' ? 'Alta manual sin cobro online' : 'Aún no abonada en Mercado Pago'}
-                        </div>
-                      )}
-                      {c.mpPaymentId && (
-                        <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#ECEAE4]">
-                          <span>Pago MP #{c.mpPaymentId}</span>
-                          <button
-                            type="button"
-                            onClick={() => handleCopy(c.mpPaymentId!, `mp-${c.id}`)}
-                            className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#121715] border border-white/[0.1] text-[10px] text-[#A0A8A3] hover:text-[#ECEAE4] cursor-pointer"
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="border-b border-white/[0.08] bg-[#0A0D0C] text-[10px] font-mono uppercase text-[#6D7671]">
+                  <th className="py-3 px-4">Código</th>
+                  <th className="py-3 px-4">Comprador / Anunciante</th>
+                  <th className="py-3 px-4">Plan / Sección</th>
+                  <th className="py-3 px-4">Monto</th>
+                  <th className="py-3 px-4">Pago</th>
+                  <th className="py-3 px-4">Estado</th>
+                  <th className="py-3 px-4">Fecha</th>
+                  <th className="py-3 px-4 text-right">Detalle</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/[0.06]">
+                {filteredCampaigns.map((c) => {
+                  const paymentMeta =
+                    PAYMENT_STATUS_META[c.paymentStatus] || PAYMENT_STATUS_META.pending;
+                  const statusLabel = CAMPAIGN_STATUS_LABELS[c.status] || c.status;
+                  return (
+                    <tr
+                      key={c.id}
+                      className="hover:bg-[#161D1A] transition-colors group"
+                    >
+                      <td className="py-3 px-4 font-mono font-bold text-[#22C55E] whitespace-nowrap">
+                        <Link href={`/admin/publicidad/${c.id}`} className="block">
+                          {c.accessCode}
+                        </Link>
+                      </td>
+                      <td className="py-3 px-4">
+                        <Link href={`/admin/publicidad/${c.id}`} className="block">
+                          <div className="font-bold text-[#ECEAE4] group-hover:text-[#22C55E] transition-colors">
+                            {c.advertiserName}
+                          </div>
+                          <div className="text-[11px] text-[#A0A8A3]">{c.advertiserEmail}</div>
+                        </Link>
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        <Link href={`/admin/publicidad/${c.id}`} className="block">
+                          <div className="text-[#ECEAE4]">
+                            {c.placementTier === 'banner_premium'
+                              ? 'Pack A · Arriba+Pie'
+                              : `Pack B · ${SECTION_LABELS[c.targetSection || 'all']}`}
+                          </div>
+                          <div className="text-[11px] font-mono text-[#6D7671]">
+                            {c.durationDays} días · {c.impressionsCount} imp / {c.clicksCount} clics
+                          </div>
+                        </Link>
+                      </td>
+                      <td className="py-3 px-4 font-bold text-[#ECEAE4] tabular-nums whitespace-nowrap">
+                        <Link href={`/admin/publicidad/${c.id}`} className="block">
+                          ${c.amountArs.toLocaleString('es-AR')} ARS
+                        </Link>
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        <Link href={`/admin/publicidad/${c.id}`} className="block">
+                          <span
+                            className={`inline-block px-2 py-0.5 border font-mono text-[10px] uppercase font-bold ${paymentMeta.className}`}
                           >
-                            <Copy className="w-2.5 h-2.5" />
-                            {copiedId === `mp-${c.id}` ? 'Copiado' : 'Copiar ID'}
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {c.adTitle && (
-                    <div className="p-3 bg-[#0A0D0C] border border-white/[0.08] space-y-1 text-xs">
-                      <div className="font-bold text-[#ECEAE4]">{c.adTitle}</div>
-                      <div className="text-[#A0A8A3]">{c.adDescription}</div>
-                      {c.adTargetUrl && (
-                        <a
-                          href={c.adTargetUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-[#22C55E] underline break-all"
+                            {paymentMeta.label}
+                          </span>
+                        </Link>
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        <Link href={`/admin/publicidad/${c.id}`} className="block">
+                          <span className="inline-block px-2 py-0.5 bg-[#0A0D0C] border border-white/[0.1] font-mono text-[10px] uppercase text-[#ECEAE4]">
+                            {statusLabel}
+                          </span>
+                        </Link>
+                      </td>
+                      <td className="py-3 px-4 font-mono text-[11px] text-[#A0A8A3] whitespace-nowrap">
+                        <Link href={`/admin/publicidad/${c.id}`} className="block">
+                          {new Date(c.createdAt).toLocaleDateString('es-AR')}
+                        </Link>
+                      </td>
+                      <td className="py-3 px-4 text-right whitespace-nowrap">
+                        <Link
+                          href={`/admin/publicidad/${c.id}`}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#0A0D0C] border border-white/[0.14] group-hover:border-[#22C55E] text-[#ECEAE4] group-hover:text-[#22C55E] font-mono text-[11px] font-semibold transition-colors"
                         >
-                          {c.adTargetUrl}
-                        </a>
-                      )}
-                      <div className="flex flex-wrap gap-3 pt-2">
-                        {c.adImageDesktopUrl && (
-                          <img
-                            src={c.adImageDesktopUrl}
-                            alt="Desktop"
-                            className="max-h-20 border border-white/[0.1]"
-                          />
-                        )}
-                        {c.adImageMobileUrl && (
-                          <img
-                            src={c.adImageMobileUrl}
-                            alt="Mobile"
-                            className="max-h-20 border border-white/[0.1]"
-                          />
-                        )}
-                      </div>
-                    </div>
-                  )}
-
-                  <div className="text-[11px] font-mono text-[#6D7671]">
-                    Impresiones: {c.impressionsCount} · Clics: {c.clicksCount}
-                    {c.expiresAt ? ` · Vence: ${new Date(c.expiresAt).toLocaleDateString('es-AR')}` : ''}
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap lg:flex-col gap-2 shrink-0 justify-start">
-                  {(c.status === 'pending_approval' || c.status === 'rejected') && (
-                    <button
-                      type="button"
-                      onClick={() => handleModerate(c.id, 'approve')}
-                      className="px-3.5 py-2 bg-[#22C55E] hover:bg-[#ECEAE4] text-[#0A0D0C] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <CheckCircle2 className="w-3.5 h-3.5" /> Aprobar y publicar
-                    </button>
-                  )}
-                  {c.status === 'pending_approval' && (
-                    <button
-                      type="button"
-                      onClick={() => handleModerate(c.id, 'reject')}
-                      className="px-3.5 py-2 bg-rose-950/60 hover:bg-rose-900 border border-rose-500/40 text-rose-200 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <XCircle className="w-3.5 h-3.5" /> Rechazar
-                    </button>
-                  )}
-                  {c.status === 'active' && (
-                    <button
-                      type="button"
-                      onClick={() => handleModerate(c.id, 'pause')}
-                      className="px-3.5 py-2 bg-[#161D1A] border border-white/[0.14] text-amber-300 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <PauseCircle className="w-3.5 h-3.5" /> Pausar
-                    </button>
-                  )}
-                  {c.status === 'paused' && (
-                    <button
-                      type="button"
-                      onClick={() => handleModerate(c.id, 'resume')}
-                      className="px-3.5 py-2 bg-[#161D1A] border border-[#22C55E]/40 text-[#22C55E] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <PlayCircle className="w-3.5 h-3.5" /> Reactivar
-                    </button>
-                  )}
-                </div>
-              </div>
-              );
-            })
+                          Ver detalle →
+                        </Link>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           )}
         </div>
       </div>

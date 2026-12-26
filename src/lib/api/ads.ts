@@ -257,6 +257,10 @@ export const adsApi = {
     return request('/ads/admin/list', { method: 'GET' });
   },
 
+  async adminGetById(id: string): Promise<ApiResponse<DirectAdCampaignItem>> {
+    return request(`/ads/admin/${id}`, { method: 'GET' });
+  },
+
   async adminModerate(
     id: string,
     action: 'approve' | 'reject' | 'pause' | 'resume',
