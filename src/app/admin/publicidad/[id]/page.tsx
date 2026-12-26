@@ -111,6 +111,23 @@ export default function AdminPublicidadDetallePage() {
     }
   };
 
+  const handleDesktopMailClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    emailOrMailto: string,
+    subject = 'Contacto desde Jugador Libre'
+  ) => {
+    const isMobile =
+      typeof navigator !== 'undefined' &&
+      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    if (isMobile) return;
+    e.preventDefault();
+    const rawEmail = emailOrMailto.replace(/^mailto:/i, '').split('?')[0].trim();
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+      rawEmail
+    )}&su=${encodeURIComponent(subject)}`;
+    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+  };
+
   const handleModerate = async (action: 'approve' | 'reject' | 'pause' | 'resume') => {
     if (!campaign) return;
     setError(null);
@@ -238,6 +255,13 @@ export default function AdminPublicidadDetallePage() {
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <a
                 href={`mailto:${campaign.advertiserEmail}`}
+                onClick={(e) =>
+                  handleDesktopMailClick(
+                    e,
+                    campaign.advertiserEmail,
+                    `Publicidad en Jugador Libre (${campaign.accessCode})`
+                  )
+                }
                 className="inline-flex items-center gap-1.5 text-[#22C55E] hover:underline break-all"
               >
                 <Mail className="w-3.5 h-3.5 shrink-0" />
@@ -359,6 +383,15 @@ export default function AdminPublicidadDetallePage() {
                     href={campaign.adTargetUrl}
                     target={campaign.adTargetUrl.startsWith('mailto:') ? undefined : '_blank'}
                     rel="noreferrer"
+                    onClick={(e) => {
+                      if (campaign.adTargetUrl?.startsWith('mailto:')) {
+                        handleDesktopMailClick(
+                          e,
+                          campaign.adTargetUrl,
+                          `Contacto desde Jugador Libre — ${campaign.adTitle || campaign.advertiserName}`
+                        );
+                      }
+                    }}
                     className="inline-flex items-center gap-1.5 text-[#22C55E] underline break-all"
                   >
                     {campaign.adTargetUrl}

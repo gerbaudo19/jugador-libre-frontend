@@ -332,17 +332,54 @@ export function AdSlot({ format, slotId, className = '', singleSlotIndex }: AdSl
     }).catch(() => {});
   };
 
+  const handleAdLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    ad: PublicServeAdItem,
+    href: string
+  ) => {
+    handleDirectAdClick(ad.id);
+    if (!href.startsWith('mailto:')) return;
+
+    const isMobileDevice =
+      typeof navigator !== 'undefined' &&
+      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+    if (!isMobileDevice) {
+      e.preventDefault();
+      const rawEmail = href.slice(7).split('?')[0].trim();
+      const subject = `Contacto desde Jugador Libre — ${ad.adTitle || ad.advertiserName}`;
+      const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+        rawEmail
+      )}&su=${encodeURIComponent(subject)}`;
+      window.open(gmailComposeUrl, '_blank', 'noopener,noreferrer');
+    }
+  };
+
   const renderNativeAdCard = (ad: PublicServeAdItem) => {
-    const href = ad.adTargetUrl || contextualUrl;
-    const isMailto = href.startsWith('mailto:');
+    const rawHref = ad.adTargetUrl || contextualUrl;
+    const isMailto = rawHref.startsWith('mailto:');
+    const emailOnly = isMailto ? rawHref.slice(7).split('?')[0].trim() : '';
+    const href = isMailto
+      ? `mailto:${emailOnly}?subject=${encodeURIComponent(
+          `Contacto desde Jugador Libre — ${ad.adTitle || ad.advertiserName}`
+        )}`
+      : rawHref;
+    const ctaText =
+      isMailto &&
+      (!ad.adCtaLabel ||
+        ad.adCtaLabel === 'Conocer más' ||
+        ad.adCtaLabel === 'Visitar sitio')
+        ? tx('Enviar correo', 'Send email')
+        : ad.adCtaLabel || tx('Conocer más', 'Learn more');
+
     return (
     <a
       key={ad.id}
       href={href}
       target={isMailto ? undefined : '_blank'}
       rel={isMailto ? 'sponsored' : 'sponsored noopener noreferrer'}
-      onClick={() => handleDirectAdClick(ad.id)}
-      className="bg-[#0E1311] border border-white/[0.1] hover:border-[#22C55E]/60 p-3 flex flex-col justify-between gap-2.5 group transition-colors"
+      onClick={(e) => handleAdLinkClick(e, ad, rawHref)}
+      className="bg-[#0E1311] border border-white/[0.1] hover:border-[#22C55E]/60 p-3 flex flex-col justify-between gap-2.5 group transition-colors cursor-pointer"
     >
       <div className="space-y-2">
         {ad.adImageDesktopUrl && (
@@ -361,9 +398,14 @@ export function AdSlot({ format, slotId, className = '', singleSlotIndex }: AdSl
         <p className="text-[11px] text-[#A0A8A3] leading-snug line-clamp-2">
           {ad.adDescription}
         </p>
+        {isMailto && emailOnly && (
+          <div className="text-[10px] font-mono text-[#22C55E] truncate">
+            ✉ {emailOnly}
+          </div>
+        )}
       </div>
       <span className="inline-flex items-center justify-center w-full py-2 px-3 bg-[#22C55E] text-[#0A0D0C] text-[11px] font-bold">
-        {ad.adCtaLabel || tx('Conocer más', 'Learn more')}
+        {ctaText}
       </span>
     </a>
     );
@@ -471,8 +513,8 @@ export function AdSlot({ format, slotId, className = '', singleSlotIndex }: AdSl
             href={directAd.adTargetUrl || contextualUrl}
             target={(directAd.adTargetUrl || '').startsWith('mailto:') ? undefined : '_blank'}
             rel={(directAd.adTargetUrl || '').startsWith('mailto:') ? 'sponsored' : 'sponsored noopener noreferrer'}
-            onClick={() => handleDirectAdClick(directAd.id)}
-            className="block group"
+            onClick={(e) => handleAdLinkClick(e, directAd, directAd.adTargetUrl || contextualUrl)}
+            className="block group cursor-pointer"
           >
             {directAd.adImageDesktopUrl && (
               <img
