@@ -448,8 +448,10 @@ Each public directory has **up to 15 Page 1 featured slots** displayed with live
 
 Every boost is a **one-time payment** (no recurring subscriptions) processed securely via **Mercado Pago**:
 
-- **14 days on Page 1**: **$6,000 ARS** (one-time payment).
-- **30 days on Page 1 (*Most popular*)**: **$10,000 ARS** (one-time payment).
+| Top 15 Plan | Page 1 Duration | One-time Price | Included Benefits |
+| :--- | :--- | :--- | :--- |
+| **14-Day Plan** | 14 consecutive days | **$6,000 ARS** | Priority placement inside the first 15 slots and automatic activation. |
+| **30-Day Plan (Most popular)** | 30 consecutive days | **$10,000 ARS** | Best daily value, full-month exposure, and stackable extra days. |
 
 If your profile or trial is already featured, purchasing another plan from **[/destacar](https://jugadorlibre.com/destacar)** automatically **extends and stacks** the extra days onto your active window.
 
