@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useAuth } from '../../../context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { translatePosition, translateJobStatus } from '@/i18n/football-taxonomy';
-import { adminApi } from '../../../lib/api';
+import { adminApi, jobApi } from '../../../lib/api';
 import {
   Briefcase,
   AlertTriangle,
@@ -19,6 +19,9 @@ import {
   XCircle,
   Building,
   MapPin,
+  Globe,
+  Sparkles,
+  Trash2,
 } from 'lucide-react';
 
 export default function AdminConvocatoriasPage() {
@@ -31,22 +34,82 @@ export default function AdminConvocatoriasPage() {
 
   const [jobStatus, setJobStatus] = useState<string>('all');
   const [jobQuery, setJobQuery] = useState<string>('');
+  const [coverage, setCoverage] = useState<{
+    totalActive: number;
+    totalExpiredActive: number;
+    byCountry: Array<{ country: string; count: number }>;
+    byBranch: { masculino: number; femenino: number; staff: number };
+    sourcesCount: number;
+  } | null>(null);
+  const [harvestRegion, setHarvestRegion] = useState<'all' | 'latam' | 'europe' | 'north_america' | 'brazil'>('all');
+  const [runningHarvest, setRunningHarvest] = useState(false);
+  const [runningMaintenance, setRunningMaintenance] = useState(false);
 
   const loadJobs = async () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await adminApi.getOverview({
-        jobStatus,
-        jobQuery: jobQuery.trim() || undefined,
-      });
+      const [res, covRes] = await Promise.all([
+        adminApi.getOverview({
+          jobStatus,
+          jobQuery: jobQuery.trim() || undefined,
+        }),
+        jobApi.getGlobalCoverage().catch(() => null),
+      ]);
       if (res.data) {
         setJobs(res.data.jobs || []);
+      }
+      if (covRes?.data) {
+        setCoverage(covRes.data);
       }
     } catch (err: any) {
       setError(err.message || tx('Error al cargar convocatorias', 'Error loading listings'));
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleRunMaintenance = async () => {
+    setRunningMaintenance(true);
+    setError(null);
+    setFeedback(null);
+    try {
+      const res = await jobApi.runMaintenance(true);
+      if (res.data) {
+        setFeedback(
+          tx(
+            `Mantenimiento completado: ${res.data.closedExpired} vencidas y ${res.data.closedBrokenLinks} enlaces caídos cerrados.`,
+            `Maintenance completed: ${res.data.closedExpired} expired and ${res.data.closedBrokenLinks} broken links closed.`
+          )
+        );
+        await loadJobs();
+      }
+    } catch (err: any) {
+      setError(err?.message || tx('Error al ejecutar limpieza.', 'Error running cleanup.'));
+    } finally {
+      setRunningMaintenance(false);
+    }
+  };
+
+  const handleRunHarvest = async () => {
+    setRunningHarvest(true);
+    setError(null);
+    setFeedback(null);
+    try {
+      const res = await jobApi.runHarvest({ region: harvestRegion });
+      if (res.data) {
+        setFeedback(
+          tx(
+            `Recolección (${harvestRegion}): ${res.data.createdCount} nuevas convocatorias publicadas (${res.data.skippedDuplicate} duplicados omitidos, ${res.data.skippedInvalidUrl} enlaces inválidos).`,
+            `Harvest (${harvestRegion}): ${res.data.createdCount} new trials published (${res.data.skippedDuplicate} duplicates skipped, ${res.data.skippedInvalidUrl} invalid URLs).`
+          )
+        );
+        await loadJobs();
+      }
+    } catch (err: any) {
+      setError(err?.message || tx('Error al ejecutar recolección global.', 'Error running global harvest.'));
+    } finally {
+      setRunningHarvest(false);
     }
   };
 
@@ -163,6 +226,76 @@ export default function AdminConvocatoriasPage() {
             </button>
           </div>
         )}
+
+        {/* Cobertura Global y Recolección Multi-País */}
+        <div className="bg-[#121715] border border-white/[0.09] rounded-none p-5 space-y-4">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#22C55E] font-bold">
+                <Globe className="w-4 h-4" />
+                <span>{tx('Cobertura Global y Mantenimiento Automático', 'Global Coverage & Automated Maintenance')}</span>
+              </div>
+              <p className="text-xs text-[#A0A8A3] mt-1">
+                {coverage
+                  ? tx(
+                      `${coverage.totalActive} activas vigentes (${coverage.byBranch.masculino} Masc · ${coverage.byBranch.femenino} Fem · ${coverage.byBranch.staff} Staff) · ${coverage.totalExpiredActive} vencidas por cerrar`,
+                      `${coverage.totalActive} active listings (${coverage.byBranch.masculino} Men · ${coverage.byBranch.femenino} Women · ${coverage.byBranch.staff} Staff) · ${coverage.totalExpiredActive} expired pending cleanup`
+                    )
+                  : tx('Cargando cobertura por país...', 'Loading coverage by country...')}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                value={harvestRegion}
+                onChange={(e) => setHarvestRegion(e.target.value as any)}
+                data-testid="admin-harvest-region"
+                className="form-select h-9 text-xs rounded-none bg-[#0E1311] border-white/[0.12] text-[#ECEAE4] w-auto"
+              >
+                <option value="all">{tx('Todas las regiones', 'All regions')}</option>
+                <option value="latam">{tx('LATAM Hispana', 'Hispanic LATAM')}</option>
+                <option value="europe">{tx('España & Europa', 'Spain & Europe')}</option>
+                <option value="north_america">{tx('México & EE.UU.', 'Mexico & USA')}</option>
+                <option value="brazil">{tx('Brasil (Peneiras)', 'Brazil')}</option>
+              </select>
+
+              <button
+                type="button"
+                onClick={handleRunHarvest}
+                disabled={runningHarvest}
+                data-testid="btn-admin-harvest"
+                className="h-9 px-3.5 rounded-none bg-[#22C55E] hover:bg-[#1EA952] text-[#0A0D0C] text-xs font-bold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>{runningHarvest ? tx('Recolectando...', 'Harvesting...') : tx('Recolectar fuentes', 'Harvest sources')}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleRunMaintenance}
+                disabled={runningMaintenance}
+                data-testid="btn-admin-maintenance"
+                className="h-9 px-3.5 rounded-none border border-white/[0.14] bg-[#0E1311] hover:bg-[#161D1A] text-[#ECEAE4] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50"
+              >
+                <Trash2 className="w-3.5 h-3.5 text-amber-400" />
+                <span>{runningMaintenance ? tx('Limpiando...', 'Cleaning...') : tx('Limpiar vencidas y links rotos', 'Clean expired & broken links')}</span>
+              </button>
+            </div>
+          </div>
+
+          {coverage && coverage.byCountry.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/[0.06]">
+              {coverage.byCountry.map((item) => (
+                <span
+                  key={item.country}
+                  className="px-2.5 py-1 bg-[#0E1311] border border-white/[0.09] text-[11px] font-mono text-[#ECEAE4]"
+                >
+                  {item.country}: <strong className="text-[#22C55E]">{item.count}</strong>
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
 
         {/* Filtros */}
         <div className="bg-[#121715] border border-white/[0.09] rounded-none p-5">

@@ -96,6 +96,8 @@ export function EmpleosExploradorClient({
   const [geoCountry, setGeoCountry] = useState('');
   const [geoState, setGeoState] = useState('');
   const [geoCity, setGeoCity] = useState('');
+  const [regionFilter, setRegionFilter] = useState<'' | 'latam' | 'europe' | 'north_america'>('');
+  const [birthYearFilter, setBirthYearFilter] = useState('');
   const [filtersRestored, setFiltersRestored] = useState(false);
 
   // Restaurar filtros previos al volver desde una convocatoria y soportar parámetros desde URL
@@ -118,6 +120,8 @@ export function EmpleosExploradorClient({
           if (saved.geoCountry) setGeoCountry(saved.geoCountry);
           if (saved.geoState) setGeoState(saved.geoState);
           if (saved.geoCity) setGeoCity(saved.geoCity);
+          if (saved.regionFilter) setRegionFilter(saved.regionFilter);
+          if (saved.birthYearFilter) setBirthYearFilter(saved.birthYearFilter);
           if (typeof saved.page === 'number' && saved.page > 0) setPage(saved.page);
         }
       } catch (e) {
@@ -134,6 +138,18 @@ export function EmpleosExploradorClient({
         if (qParam) {
           setSearchQuery(qParam);
         }
+      }
+      const regParam = params.get('region');
+      if (regParam === 'latam' || regParam === 'europe' || regParam === 'north_america') {
+        setRegionFilter(regParam);
+      }
+      const birthParam = params.get('birthYear');
+      if (birthParam && /^\d{4}$/.test(birthParam)) {
+        setBirthYearFilter(birthParam);
+      }
+      const posParam = params.get('position');
+      if (posParam) {
+        setPositionFilter(posParam);
       }
       const t = params.get('offerType') || params.get('type');
       if (t === 'prueba' || t === 'oferta_club' || t === 'staff') {
@@ -177,6 +193,8 @@ export function EmpleosExploradorClient({
           geoCountry,
           geoState,
           geoCity,
+          regionFilter,
+          birthYearFilter,
           page,
         })
       );
@@ -198,6 +216,8 @@ export function EmpleosExploradorClient({
     geoCountry,
     geoState,
     geoCity,
+    regionFilter,
+    birthYearFilter,
     page,
   ]);
 
@@ -253,7 +273,9 @@ export function EmpleosExploradorClient({
           country: geoCountry || undefined,
           state: geoState || undefined,
           city: geoCity || undefined,
+          region: regionFilter || undefined,
           playerAge: onlyMyAgeFilter && playerAge ? playerAge : undefined,
+          birthYear: !onlyMyAgeFilter && birthYearFilter ? Number(birthYearFilter) : undefined,
           scoutType: scoutTypeFilter || undefined,
           onlyVerified: onlyVerifiedFilter ? true : undefined,
           closingSoon: closingSoonFilter ? true : undefined,
@@ -301,6 +323,8 @@ export function EmpleosExploradorClient({
     geoCountry,
     geoState,
     geoCity,
+    regionFilter,
+    birthYearFilter,
     page,
   ]);
 
@@ -318,6 +342,8 @@ export function EmpleosExploradorClient({
     setGeoCountry('');
     setGeoState('');
     setGeoCity('');
+    setRegionFilter('');
+    setBirthYearFilter('');
     setPage(1);
     if (typeof window !== 'undefined') {
       try {
@@ -339,7 +365,9 @@ export function EmpleosExploradorClient({
     sortBy !== 'recent' ||
     !!geoCountry ||
     !!geoState ||
-    !!geoCity
+    !!geoCity ||
+    !!regionFilter ||
+    !!birthYearFilter
   );
 
   const totalPages = Math.max(1, Math.ceil(totalJobs / PAGE_SIZE));
@@ -600,8 +628,73 @@ export function EmpleosExploradorClient({
             />
           </div>
 
-          {/* Botón expandir/ocultar filtros */}
-          <div className="flex items-center justify-between">
+          {/* Chips rápidos globales y deportivos de 1 clic */}
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            {(
+              [
+                { id: '', es: 'Todo el mundo', en: 'Worldwide' },
+                { id: 'latam', es: 'Sudamérica & LATAM', en: 'South America & LATAM' },
+                { id: 'europe', es: 'España & Europa', en: 'Spain & Europe' },
+                { id: 'north_america', es: 'México & EE.UU.', en: 'Mexico & USA' },
+              ] as const
+            ).map((reg) => {
+              const active = regionFilter === reg.id;
+              return (
+                <button
+                  key={reg.id || 'world'}
+                  type="button"
+                  data-testid={`chip-region-${reg.id || 'all'}`}
+                  onClick={() => {
+                    setRegionFilter(reg.id);
+                    if (reg.id) setGeoCountry('');
+                    setPage(1);
+                  }}
+                  className={`px-3 py-1.5 rounded-none text-xs font-semibold border transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-[#22C55E] text-[#0A0D0C] border-[#22C55E]'
+                      : 'bg-[#0E1311] text-[#A0A8A3] border-white/[0.12] hover:text-[#ECEAE4] hover:border-white/[0.25]'
+                  }`}
+                >
+                  {tx(reg.es, reg.en)}
+                </button>
+              );
+            })}
+
+            <button
+              type="button"
+              data-testid="chip-housing"
+              onClick={() => {
+                setCompensationFilter(compensationFilter === 'hospedaje' ? '' : 'hospedaje');
+                setPage(1);
+              }}
+              className={`px-3 py-1.5 rounded-none text-xs font-semibold border transition-colors cursor-pointer ${
+                compensationFilter === 'hospedaje'
+                  ? 'bg-[#22C55E] text-[#0A0D0C] border-[#22C55E]'
+                  : 'bg-[#0E1311] text-[#A0A8A3] border-white/[0.12] hover:text-[#ECEAE4] hover:border-white/[0.25]'
+              }`}
+            >
+              {tx('Con hospedaje / beca', 'Housing / Scholarship')}
+            </button>
+
+            <button
+              type="button"
+              data-testid="chip-verified"
+              onClick={() => {
+                setOnlyVerifiedFilter(!onlyVerifiedFilter);
+                setPage(1);
+              }}
+              className={`px-3 py-1.5 rounded-none text-xs font-semibold border transition-colors cursor-pointer ${
+                onlyVerifiedFilter
+                  ? 'bg-[#22C55E] text-[#0A0D0C] border-[#22C55E]'
+                  : 'bg-[#0E1311] text-[#A0A8A3] border-white/[0.12] hover:text-[#ECEAE4] hover:border-white/[0.25]'
+              }`}
+            >
+              {tx('Clubes verificados', 'Verified clubs')}
+            </button>
+          </div>
+
+          {/* Botón expandir/ocultar filtros (solo móvil) */}
+          <div className="flex md:hidden items-center justify-between">
             <button
               type="button"
               onClick={() => setIsMobileFiltersOpen(!isMobileFiltersOpen)}
@@ -625,7 +718,7 @@ export function EmpleosExploradorClient({
           </div>
 
           {/* Selector Geográfico Encadenado Ultraliviano (País → Provincia → Ciudad) */}
-          <div className={`${isMobileFiltersOpen ? 'block' : 'hidden'} pt-3 border-t border-white/[0.08]`}>
+          <div className={`${isMobileFiltersOpen ? 'block' : 'hidden'} md:block pt-3 border-t border-white/[0.08]`}>
             <GeoLocationFilter
               country={geoCountry}
               state={geoState}
@@ -634,14 +727,15 @@ export function EmpleosExploradorClient({
                 setGeoCountry(country);
                 setGeoState(state);
                 setGeoCity(city);
+                if (country) setRegionFilter('');
                 setPage(1);
               }}
               compact={true}
             />
           </div>
 
-          {/* Fila 2: Selects organizados en 4 columnas limpias */}
-          <div className={`${isMobileFiltersOpen ? 'grid' : 'hidden'} grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-center`}>
+          {/* Fila 2: Selects organizados en 5 columnas limpias en desktop */}
+          <div className={`${isMobileFiltersOpen ? 'grid' : 'hidden'} md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center`}>
             <div>
               <label className="block text-xs font-medium text-[#A0A8A3] mb-1.5">
                 {tx('Tipo de oportunidad', 'Opportunity type')}
@@ -780,6 +874,31 @@ export function EmpleosExploradorClient({
                 <option value="agencia" className="bg-[#0E1311] text-[#ECEAE4]">
                   {tx('Agencias / Representantes', 'Agencies / Agents')}
                 </option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-[#A0A8A3] mb-1.5">
+                {tx('Categoría / Año nac.', 'Category / Birth year')}
+              </label>
+              <select
+                value={birthYearFilter}
+                onChange={(e) => {
+                  setBirthYearFilter(e.target.value);
+                  if (e.target.value) setOnlyMyAgeFilter(false);
+                  setPage(1);
+                }}
+                data-testid="select-birth-year-filter"
+                className="form-control w-full h-10 px-3 rounded-none bg-[#0E1311] border border-white/[0.12] text-xs sm:text-[13px] text-[#ECEAE4] focus:border-white/[0.3] focus:outline-none cursor-pointer transition-colors"
+              >
+                <option value="" className="bg-[#0E1311] text-[#ECEAE4]">
+                  {tx('Todas las edades', 'All ages')}
+                </option>
+                {Array.from({ length: 16 }, (_, i) => new Date().getFullYear() - 13 - i).map((yr) => (
+                  <option key={yr} value={String(yr)} className="bg-[#0E1311] text-[#ECEAE4]">
+                    {tx(`Categoría ${yr} (${new Date().getFullYear() - yr} años)`, `Class ${yr} (Age ${new Date().getFullYear() - yr})`)}
+                  </option>
+                ))}
               </select>
             </div>
           </div>

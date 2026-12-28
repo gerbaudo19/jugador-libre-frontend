@@ -52,7 +52,9 @@ export const jobApi = {
     city?: string;
     state?: string;
     country?: string;
+    region?: string;
     playerAge?: number;
+    birthYear?: number;
     scoutType?: string;
     onlyVerified?: boolean;
     closingSoon?: boolean;
@@ -163,6 +165,54 @@ export const jobApi = {
     return request<JobOffer>(`/jobs/${id}/status`, {
       method: 'PATCH',
       body: JSON.stringify({ status }),
+    });
+  },
+
+  async getGlobalCoverage(): Promise<
+    ApiResponse<{
+      totalActive: number;
+      totalExpiredActive: number;
+      byCountry: Array<{ country: string; count: number }>;
+      byBranch: { masculino: number; femenino: number; staff: number };
+      sourcesCount: number;
+    }>
+  > {
+    return request('/jobs/admin/coverage', { method: 'GET' });
+  },
+
+  async runMaintenance(verifyLinks = true): Promise<
+    ApiResponse<{
+      checkedActive: number;
+      closedExpired: number;
+      closedBrokenLinks: number;
+      closedIds: string[];
+    }>
+  > {
+    return request('/jobs/admin/maintenance', {
+      method: 'POST',
+      body: JSON.stringify({ verifyLinks }),
+    });
+  },
+
+  async runHarvest(payload?: {
+    region?: 'latam' | 'europe' | 'north_america' | 'brazil' | 'all';
+    dryRun?: boolean;
+  }): Promise<
+    ApiResponse<{
+      region: string;
+      sourcesChecked: number;
+      candidatesEvaluated: number;
+      createdCount: number;
+      skippedDuplicate: number;
+      skippedInvalidUrl: number;
+      skippedIrrelevant: number;
+      createdTitles: string[];
+      errors: Array<{ sourceId: string; message: string }>;
+    }>
+  > {
+    return request('/jobs/admin/harvest', {
+      method: 'POST',
+      body: JSON.stringify(payload || { region: 'all' }),
     });
   },
 };
