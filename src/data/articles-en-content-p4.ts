@@ -264,11 +264,23 @@ A Data Scout’s mission isn’t replacing live scouts; it is **eliminating blin
 
 ---
 
-## 2. The modern Data Scout technical stack
+## 2. Practical case study: interpreting xG in a real match
+
+A common mistake when starting out in data scouting is judging a player or team from a single lopsided scoreline without separating **chance quality**, **finishing execution**, and **repeatability**.
+
+A recent example from Argentina’s Clausura highlights why context matters: in the December 6, 2026 semifinal, River Plate defeated Independiente 6–1 with four goals by Ángel Correa (confirmed in the [official Liga Profesional report](https://www.ligaprofesional.ar/notas/primera/2026/12/12/todos-los-festejos-y-datos-millonarios)). According to match data from **[BadB Stats](https://badb.info/football/argentina/liga-profesional-argentina/river-plate-vs-independiente-2026-12-06)**, River recorded **10 total shots, 7 on target, and 1.98 xG**, while Correa scored with all four of his recorded shots.
+
+![Match infographic River Plate 6-1 Independiente — Source: BadB Stats](https://badb.info/api/assets/infographics/matches/a93ff95a6e71142b6198cb30f038fea6778957dd7b079969a65466709d5c4c79.png)
+
+For a Data Scout, that gap between **1.98 xG** and **6 actual goals** (keeping in mind that xG varies by model) signals an extraordinary clinical finishing night—yet still requires reviewing a 15-to-30-match sample before projecting sustainable conversion rates.
+
+---
+
+## 3. The modern Data Scout technical stack
 
 1. **Data Processing & Modeling**: Python (pandas, mplsoccer, scikit-learn) or R (tidyverse, ggshakeR).
 2. **Interactive Coach Dashboards**: Power BI, Tableau, or Streamlit apps translating raw numbers into intuitive role percentile radars.
-3. **Data Providers**: Wyscout, StatsBomb, Opta, SkillCorner physical tracking, and open-data repositories for portfolio projects.
+3. **Data Providers**: Wyscout, StatsBomb, Opta, SkillCorner physical tracking, and open-data match timelines such as [BadB Stats](https://badb.info/football/argentina/liga-profesional-argentina/river-plate-vs-independiente-2026-12-06).
 
 > 💻 **Are you a Football Data Scout or Quantitative Analyst?**  
 > Link your GitHub, Tableau/Power BI dashboards, and analytics stack in the **[Jugador Libre Professionals Directory](https://jugadorlibre.com/profesionales)**.
