@@ -375,6 +375,11 @@ export const ARTICLES_EN_META: Record<string, ArticleEnMeta> = {
     description: 'How to value kit, stadium, and digital sponsorship inventory and pitch measurable ROI tiers to local and national brands.',
     author: 'Jugador Libre Editorial Desk',
   },
+  'como-destacar-perfil-o-convocatoria-en-primera-pagina-top-15': {
+    title: 'How to boost your player profile, staff CV, or club trial to Page 1 (Top 15) on Jugador Libre',
+    description: 'Discover the new Top 15 Featured Boost at /destacar: pin your player, women’s football, coaching staff profile, or club trial into the first 15 Page 1 slots for 14 or 30 days.',
+    author: 'Jugador Libre Editorial Desk',
+  },
   'publicidad-para-marcas-deportivas-como-anunciar-en-jugador-libre': {
     title: 'How to advertise your football brand, store, or service on Jugador Libre and reach players & clubs directly',
     description: 'Learn how to book direct ad placements on Jugador Libre to showcase your sports brand, academy, store, or service in front of players, families, coaches, and clubs with live metrics.',

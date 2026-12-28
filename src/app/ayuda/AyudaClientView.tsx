@@ -96,6 +96,20 @@ const PLAYER_SECTIONS_ES: GuideSection[] = [
     ctaLabel: 'Ver mis solicitudes',
     ctaHref: '/mis-solicitudes',
   },
+  {
+    id: 'destacar-perfil-top15',
+    title: '6. Destacar tu perfil en Página 1 (Top 15)',
+    badge: 'Máxima visibilidad',
+    summary:
+      'Posiciona tu ficha de jugador, jugadora o cuerpo técnico entre los primeros 15 resultados de la Página 1 para que clubes y captadores te vean primero.',
+    steps: [
+      'Asegúrate de tener tu ficha completa y activa (como Futbolista en /jugadores o como Staff en /profesionales).',
+      'Ingresa a /destacar, verifica los cupos libres en tu directorio (máximo 15 plazas por sección) y elige el plan de 14 días ($6.000 ARS) o 30 días ($10.000 ARS).',
+      'Completa el pago único seguro con Mercado Pago: al acreditarse, tu perfil sube automáticamente al Top 15 de la Página 1 y puedes extender los días cuando quieras.',
+    ],
+    ctaLabel: 'Destacar mi perfil ahora',
+    ctaHref: '/destacar',
+  },
 ];
 
 const PLAYER_SECTIONS_EN: GuideSection[] = [
@@ -169,6 +183,20 @@ const PLAYER_SECTIONS_EN: GuideSection[] = [
     ctaLabel: 'View my applications',
     ctaHref: '/mis-solicitudes',
   },
+  {
+    id: 'destacar-perfil-top15',
+    title: '6. Boost your profile to Page 1 (Top 15)',
+    badge: 'Maximum visibility',
+    summary:
+      'Place your player or coaching-staff profile inside the first 15 slots on Page 1 so clubs and scouts see you first.',
+    steps: [
+      'Make sure your profile is complete and active (as a Player in /jugadores or as Coaching Staff in /profesionales).',
+      'Visit /destacar, check live slot availability (up to 15 slots per directory), and select 14 days ($6,000 ARS) or 30 days ($10,000 ARS).',
+      'Complete the one-time Mercado Pago checkout: once confirmed, your profile moves into the Page 1 Top 15 automatically and you can extend days anytime.',
+    ],
+    ctaLabel: 'Boost my profile now',
+    ctaHref: '/destacar',
+  },
 ];
 
 const CLUB_SECTIONS_ES: GuideSection[] = [
@@ -227,6 +255,20 @@ const CLUB_SECTIONS_ES: GuideSection[] = [
     ctaLabel: 'Ir a mis búsquedas',
     ctaHref: '/club/mis-busquedas',
   },
+  {
+    id: 'destacar-convocatoria-top15',
+    title: '5. Destacar convocatorias en Página 1 (Top 15)',
+    badge: 'Mayor alcance',
+    summary:
+      'Ubica tus pruebas abiertas o búsquedas por puesto en las primeras 15 plazas de /empleos para recibir más postulantes calificados en menos tiempo.',
+    steps: [
+      'Publica tu búsqueda en /empleos/nueva o abre tu panel en /club/mis-busquedas.',
+      'Pulsa el botón "Destacar en 1.ª página (Top 15)" sobre la convocatoria que quieras impulsar (o ingresa directo a /destacar y selecciona tu búsqueda).',
+      'Elige el plan de 14 días ($6.000 ARS) o 30 días ($10.000 ARS) con pago único en Mercado Pago para posicionarla en la Página 1 de /empleos.',
+    ],
+    ctaLabel: 'Destacar una búsqueda',
+    ctaHref: '/destacar',
+  },
 ];
 
 const CLUB_SECTIONS_EN: GuideSection[] = [
@@ -284,6 +326,20 @@ const CLUB_SECTIONS_EN: GuideSection[] = [
     ],
     ctaLabel: 'Go to my club searches',
     ctaHref: '/club/mis-busquedas',
+  },
+  {
+    id: 'destacar-convocatoria-top15',
+    title: '5. Feature open trials on Page 1 (Top 15)',
+    badge: 'Higher reach',
+    summary:
+      'Place your open trials or position vacancies inside the Top 15 slots of /empleos to attract more qualified applicants faster.',
+    steps: [
+      'Publish your trial at /empleos/nueva or open your club dashboard at /club/mis-busquedas.',
+      'Click "Boost to Page 1 (Top 15)" on the listing you want to promote (or go directly to /destacar and pick your active search).',
+      'Choose 14 days ($6,000 ARS) or 30 days ($10,000 ARS) with one-time Mercado Pago checkout to pin it on Page 1 of /empleos.',
+    ],
+    ctaLabel: 'Boost a club listing',
+    ctaHref: '/destacar',
   },
 ];
 

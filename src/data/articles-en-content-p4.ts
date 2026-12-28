@@ -425,6 +425,52 @@ Replace generic letters with a crisp 8-slide commercial deck showing:
 > Showcase your commercial track record in the **[Jugador Libre Professionals Directory](https://jugadorlibre.com/profesionales)** and browse club roles at **[jugadorlibre.com/empleos](https://jugadorlibre.com/empleos)**.
 `,
 
+  'como-destacar-perfil-o-convocatoria-en-primera-pagina-top-15': `# How to boost your player profile, staff CV, or club trial to Page 1 (Top 15) on Jugador Libre
+
+During peak trial windows and pre-season squad building, appearing first makes all the difference. That is why we launched **Top 15 Featured**, the official boost tool at **[jugadorlibre.com/destacar](https://jugadorlibre.com/destacar)** allowing **players, coaching staff, and clubs** to pin their profile or listing inside the **first 15 slots on Page 1** of their directory.
+
+---
+
+## 1. Who can boost and where each listing appears
+
+Each public directory has **up to 15 Page 1 featured slots** displayed with live availability:
+
+| Account / Role | Directory Placement | How to activate |
+| :--- | :--- | :--- |
+| **Men’s Footballers** | Top 15 slots in **[/jugadores](https://jugadorlibre.com/jugadores)** | Visit **[/destacar](https://jugadorlibre.com/destacar)** with an active profile. |
+| **Women’s Footballers** | Top 15 slots in **[/jugadoras](https://jugadorlibre.com/jugadoras)** | Visit **[/destacar](https://jugadorlibre.com/destacar)** with an active profile. |
+| **Coaching & Backroom Staff** | Top 15 slots in **[/profesionales](https://jugadorlibre.com/profesionales)** | Visit **[/destacar](https://jugadorlibre.com/destacar)** with an active staff profile. |
+| **Clubs, Academies & Scouts** | Top 15 slots in **[/empleos](https://jugadorlibre.com/empleos)** | From **[/club/mis-busquedas](https://jugadorlibre.com/club/mis-busquedas)** (*"Boost to Page 1"*) or by picking your listing in **[/destacar](https://jugadorlibre.com/destacar)**. |
+
+---
+
+## 2. Available plans: 14 or 30 days with zero subscriptions
+
+Every boost is a **one-time payment** (no recurring subscriptions) processed securely via **Mercado Pago**:
+
+- **14 days on Page 1**: **$6,000 ARS** (one-time payment).
+- **30 days on Page 1 (*Most popular*)**: **$10,000 ARS** (one-time payment).
+
+If your profile or trial is already featured, purchasing another plan from **[/destacar](https://jugadorlibre.com/destacar)** automatically **extends and stacks** the extra days onto your active window.
+
+---
+
+## 3. Step-by-step activation
+
+1. **Complete your profile or trial listing**: make sure your photo, position, biometrics, and highlight video (for players/staff) or active trial (for clubs) are published.
+2. **Open [/destacar](https://jugadorlibre.com/destacar)**: the page detects your account role automatically, shows live slot availability, and lets you select your listing (if you are a club) and plan duration (14 or 30 days).
+3. **Pay with Mercado Pago**: upon return from checkout, your payment is verified automatically and your profile or trial moves into the **Top 15 on Page 1**.
+
+> ⭐ **Want to appear in the Top 15 today?**  
+> Check live slot availability at **[jugadorlibre.com/destacar](https://jugadorlibre.com/destacar)** or read the full guide in **[jugadorlibre.com/ayuda](https://jugadorlibre.com/ayuda)**.
+
+---
+
+## 4. Looking to promote a commercial brand or sports store?
+
+If you want to run **display banners or native cards for an external brand, store, academy, or service**, use our advertiser portal at **[jugadorlibre.com/publicitar](https://jugadorlibre.com/publicitar)**.
+`,
+
   'publicidad-para-marcas-deportivas-como-anunciar-en-jugador-libre': `# How to advertise your football brand, store, or service on Jugador Libre and reach players & clubs directly
 
 If you sell football boots, sportswear, supplements, training gear, highlight-video editing, personal conditioning, physiotherapy, or run a player-development academy, you know how much budget generic social ads waste on people outside competitive football.
