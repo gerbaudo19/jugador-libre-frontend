@@ -40,9 +40,10 @@ function formatInlineText(text: string): React.ReactNode {
   while (remaining.length > 0) {
     const linkMatch = remaining.match(/\[([^\]]+)\]\(([^)]+)\)/);
     const boldMatch = remaining.match(/\*\*([^*]+)\*\*/);
+    const italicMatch = remaining.match(/(?<!\*)\*([^*]+)\*(?!\*)/);
 
     let nextMatchIndex = -1;
-    let matchType: 'link' | 'bold' | null = null;
+    let matchType: 'link' | 'bold' | 'italic' | null = null;
     let matchLength = 0;
     let matchData: any = null;
 
@@ -58,6 +59,13 @@ function formatInlineText(text: string): React.ReactNode {
       matchType = 'bold';
       matchLength = boldMatch[0].length;
       matchData = { text: boldMatch[1] };
+    }
+
+    if (italicMatch && (nextMatchIndex === -1 || italicMatch.index! < nextMatchIndex)) {
+      nextMatchIndex = italicMatch.index!;
+      matchType = 'italic';
+      matchLength = italicMatch[0].length;
+      matchData = { text: italicMatch[1] };
     }
 
     if (matchType === null) {
@@ -85,6 +93,12 @@ function formatInlineText(text: string): React.ReactNode {
         <strong key={`b-${key++}`} className="font-semibold text-[#ECEAE4]">
           {formatInlineText(matchData.text)}
         </strong>
+      );
+    } else if (matchType === 'italic') {
+      tokens.push(
+        <em key={`i-${key++}`} className="italic text-[#ECEAE4]">
+          {formatInlineText(matchData.text)}
+        </em>
       );
     }
 
