@@ -40,6 +40,7 @@ import {
   LayoutGrid,
   Pencil,
   CopyPlus,
+  Star,
 } from 'lucide-react';
 
 function formatDate(dateStr?: string | null): string {
@@ -457,13 +458,21 @@ export default function MisBusquedasPage() {
                         className="hover:bg-[#161D1A] transition-colors group"
                       >
                         <td className="py-4 px-4 max-w-xs">
-                          <Link
-                            href={`/empleos/${job.id}`}
-                            className="font-bold text-[#ECEAE4] group-hover:text-[#22C55E] transition-colors line-clamp-1 block text-sm"
-                            title={job.title}
-                          >
-                            {job.title}
-                          </Link>
+                          <div className="flex items-center gap-1.5">
+                            {job.isFeatured && job.status === 'active' && (
+                              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-[#22C55E] text-[#0A0D0C] text-[10px] font-bold shrink-0">
+                                <Star className="w-2.5 h-2.5 fill-current" />
+                                <span>{tx('Top 15', 'Top 15')}</span>
+                              </span>
+                            )}
+                            <Link
+                              href={`/empleos/${job.id}`}
+                              className="font-bold text-[#ECEAE4] group-hover:text-[#22C55E] transition-colors line-clamp-1 block text-sm"
+                              title={job.title}
+                            >
+                              {job.title}
+                            </Link>
+                          </div>
                           <div className="text-xs text-[#6D7671] flex items-center gap-1.5 mt-0.5">
                             <span className="font-medium text-[#A0A8A3]">
                               {renderPosition(job.positionSought)}
@@ -548,6 +557,25 @@ export default function MisBusquedasPage() {
 
                         <td className="py-4 px-4 text-right whitespace-nowrap">
                           <div className="inline-flex items-center gap-1.5">
+                            {job.status === 'active' && (
+                              <Link
+                                href={`/destacar?jobId=${job.id}`}
+                                data-testid={`btn-boost-job-${job.id}`}
+                                className={`p-1.5 rounded-none border transition-colors ${
+                                  job.isFeatured
+                                    ? 'text-[#0A0D0C] bg-[#22C55E] border-[#22C55E] hover:bg-[#1EA952]'
+                                    : 'text-[#22C55E] bg-[#0E1311] hover:bg-[#16211B] border-[#22C55E]/40'
+                                }`}
+                                title={
+                                  job.isFeatured
+                                    ? tx('Destacada en 1.ª página (Extender)', 'Featured on Page 1 (Extend)')
+                                    : tx('Destacar en 1.ª página (Top 15)', 'Boost to Page 1 (Top 15)')
+                                }
+                              >
+                                <Star className="w-3.5 h-3.5 fill-current" />
+                              </Link>
+                            )}
+
                             {job.status === 'active' && (
                               <button
                                 onClick={() => handleStatusChange(job.id, 'paused')}
@@ -656,7 +684,21 @@ export default function MisBusquedasPage() {
                   />
 
                   <div className="mt-2 p-2.5 rounded-none bg-[#121715] border border-white/[0.09] text-[#ECEAE4] flex items-center justify-between gap-2 text-xs">
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      {job.status === 'active' && (
+                        <Link
+                          href={`/destacar?jobId=${job.id}`}
+                          className={`px-2.5 py-1 rounded-none border text-xs font-bold flex items-center gap-1 transition-colors ${
+                            job.isFeatured
+                              ? 'border-[#22C55E] bg-[#22C55E] text-[#0A0D0C] hover:bg-[#1EA952]'
+                              : 'border-[#22C55E]/45 bg-[#16211B] text-[#22C55E] hover:bg-[#22C55E] hover:text-[#0A0D0C]'
+                          }`}
+                        >
+                          <Star className="w-3 h-3 fill-current" />
+                          <span>{job.isFeatured ? tx('Top 15', 'Top 15') : tx('Destacar', 'Boost')}</span>
+                        </Link>
+                      )}
+
                       {job.status === 'active' && (
                         <button
                           onClick={() => handleStatusChange(job.id, 'paused')}

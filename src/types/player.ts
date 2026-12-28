@@ -74,6 +74,8 @@ export interface PlayerProfile {
   guardian_dni?: string | null;
   guardian_relationship?: string | null;
   consent_updated_at?: string;
+  is_featured?: boolean;
+  featured_until?: string | null;
   created_at?: string;
   updated_at?: string;
 }
@@ -148,4 +150,6 @@ export interface DirectoryPlayerItem {
   avatar_url?: string | null;
   featured_video?: VideoLink | null;
   experiences_count: number;
+  is_featured?: boolean;
+  featured_until?: string | null;
 }

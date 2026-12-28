@@ -26,6 +26,7 @@ import {
   Briefcase,
   Layers,
   Users,
+  Star,
 } from 'lucide-react';
 
 const STANDARD_POSITIONS = [
@@ -370,8 +371,17 @@ export function EmpleosExploradorClient({
               </p>
             </div>
 
-            {user?.role === 'scout' && (
-              <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <Link
+                href="/destacar"
+                data-testid="cta-boost-empleos"
+                className="px-4 py-3 rounded-none border border-[#22C55E]/40 bg-[#121715] hover:bg-[#16211B] hover:border-[#22C55E] text-[#ECEAE4] font-semibold text-xs sm:text-[13px] transition-colors inline-flex items-center gap-2 shrink-0"
+              >
+                <Star className="w-3.5 h-3.5 text-[#22C55E] fill-[#22C55E]" />
+                <span>{tx('Destacar en 1.ª página', 'Boost to Page 1')}</span>
+              </Link>
+
+              {user?.role === 'scout' && (
                 <Link
                   href="/empleos/nueva"
                   className="px-5 py-3 rounded-none bg-[#22C55E] hover:bg-[#1EA952] text-[#0A0D0C] font-bold text-xs sm:text-[13px] transition-colors inline-flex items-center gap-2 shrink-0"
@@ -379,8 +389,8 @@ export function EmpleosExploradorClient({
                   <Plus className="w-4 h-4" />
                   <span>{tx('Publicar búsqueda', 'Post opportunity')}</span>
                 </Link>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </div>
       </header>

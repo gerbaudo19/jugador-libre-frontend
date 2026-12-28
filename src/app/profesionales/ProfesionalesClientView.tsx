@@ -32,6 +32,7 @@ import {
   Linkedin,
   ExternalLink,
   Layers,
+  Star,
 } from 'lucide-react';
 
 const PAGE_SIZE = 15;
@@ -235,18 +236,31 @@ export function ProfesionalesClientView({
               'Sporting Structure · Coaching Staff & Specialists'
             )}
           </span>
-          <h1 className="jl-display font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.04] text-[#ECEAE4]">
-            {tx(
-              'Directorio de profesionales y staff técnico',
-              'Coaching & Technical Staff Directory'
-            )}
-          </h1>
-          <p className="text-sm sm:text-base text-[#A0A8A3] mt-3 max-w-2xl leading-relaxed">
-            {tx(
-              'Cuerpo técnico, rendimiento médico, scouting, logística y gestión institucional para clubes y agencias de fútbol.',
-              'Coaching staff, sports medicine, talent scouting, kit & pitch operations, and club management specialists.'
-            )}
-          </p>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <h1 className="jl-display font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.04] text-[#ECEAE4]">
+                {tx(
+                  'Directorio de profesionales y staff técnico',
+                  'Coaching & Technical Staff Directory'
+                )}
+              </h1>
+              <p className="text-sm sm:text-base text-[#A0A8A3] mt-3 max-w-2xl leading-relaxed">
+                {tx(
+                  'Cuerpo técnico, rendimiento médico, scouting, logística y gestión institucional para clubes y agencias de fútbol.',
+                  'Coaching staff, sports medicine, talent scouting, kit & pitch operations, and club management specialists.'
+                )}
+              </p>
+            </div>
+
+            <Link
+              href="/destacar"
+              data-testid="cta-boost-profesionales"
+              className="px-4 py-2.5 rounded-none border border-[#22C55E]/40 bg-[#121715] hover:bg-[#16211B] hover:border-[#22C55E] text-[#ECEAE4] text-xs font-semibold inline-flex items-center gap-2 transition-colors shrink-0 self-start md:self-end"
+            >
+              <Star className="w-3.5 h-3.5 text-[#22C55E] fill-[#22C55E]" />
+              <span>{tx('Destacar mi perfil', 'Boost my profile')}</span>
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -556,7 +570,12 @@ export function ProfesionalesClientView({
               return (
                 <React.Fragment key={staff.id}>
                 <div
-                  className="bg-[#121715] hover:bg-[#161D1A] border border-white/[0.09] hover:border-white/[0.22] rounded-none overflow-hidden transition-colors flex flex-col justify-between group"
+                  data-testid={`staff-card-${staff.id}`}
+                  className={`hover:bg-[#161D1A] border rounded-none overflow-hidden transition-colors flex flex-col justify-between group ${
+                    staff.is_featured
+                      ? 'bg-[#131B17] border-[#22C55E]/55 hover:border-[#22C55E]'
+                      : 'bg-[#121715] border-white/[0.09] hover:border-white/[0.22]'
+                  }`}
                 >
                   <div className="p-6 space-y-4">
                     {/* Header del profesional */}
@@ -576,6 +595,15 @@ export function ProfesionalesClientView({
 
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
+                          {staff.is_featured && (
+                            <span
+                              data-testid="badge-featured-staff"
+                              className="text-xs font-bold px-2 py-0.5 rounded-none bg-[#22C55E] text-[#0A0D0C] inline-flex items-center gap-1"
+                            >
+                              <Star className="w-3 h-3 fill-current" />
+                              <span>{tx('Destacado', 'Featured')}</span>
+                            </span>
+                          )}
                           <span className="text-xs font-medium px-2 py-0.5 rounded-none bg-[#0E1311] text-[#ECEAE4] border border-white/[0.12] inline-flex items-center gap-1">
                             <span className="truncate max-w-[160px]">{deptConfig.shortName}</span>
                           </span>

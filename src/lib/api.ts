@@ -20,3 +20,12 @@ export {
   type SectionSlotAvailability,
   adsApi,
 } from './api/ads';
+export {
+  type BoostDirectoryType,
+  type BoostPlanId,
+  type BoostPlanOption,
+  type BoostDirectorySlotStatus,
+  type FeaturedBoostOrderItem,
+  type BoostMyContext,
+  boostsApi,
+} from './api/boosts';

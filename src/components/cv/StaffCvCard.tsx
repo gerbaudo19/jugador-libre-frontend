@@ -4,6 +4,7 @@ import { formatDateAR, cleanDisplayCity, sanitizeIsoDatesInText } from '@/utils/
 import { AvatarImage } from '../common/AvatarImage';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { CompletePlayerProfile } from '../../types/player';
 import { getStaffDepartmentConfig } from '../../constants/staff-departments';
 import { ExternalHighlightPlayer } from '../video/ExternalHighlightPlayer';
@@ -28,6 +29,7 @@ import {
   ExternalLink,
   Layers,
   FileCheck,
+  Star,
 } from 'lucide-react';
 
 interface StaffCvCardProps {
@@ -131,6 +133,15 @@ export const StaffCvCard: React.FC<StaffCvCardProps> = ({
         {/* Fila Superior: Badges a la izquierda y Botones de Acción al lado a la derecha */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-6 border-b border-white/[0.08]">
           <div className="flex flex-wrap items-center gap-2">
+            {staff.is_featured && (
+              <span
+                data-testid="badge-staff-cv-featured"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-none bg-[#22C55E] text-[#0A0D0C] text-xs font-bold"
+              >
+                <Star className="w-3.5 h-3.5 fill-current" />
+                <span>{tx('Destacado en 1.ª página', 'Featured on Page 1')}</span>
+              </span>
+            )}
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-none text-xs font-semibold border border-white/[0.14] bg-[#0E1311] text-[#ECEAE4]">
               <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
               <span>
@@ -163,6 +174,21 @@ export const StaffCvCard: React.FC<StaffCvCardProps> = ({
 
           {/* Botones de Invitación, Tarjeta QR y Compartir Perfil uno al lado del otro */}
           <div className="flex flex-wrap items-center gap-2">
+            {isOwner && (
+              <Link
+                href="/destacar"
+                data-testid="btn-boost-own-staff-profile"
+                className="px-3.5 py-2 rounded-none border border-[#22C55E]/50 bg-[#16211B] hover:bg-[#22C55E] text-[#22C55E] hover:text-[#0A0D0C] font-bold text-xs inline-flex items-center gap-1.5 transition-colors"
+              >
+                <Star className="w-3.5 h-3.5 fill-current" />
+                <span>
+                  {staff.is_featured
+                    ? tx('Extender 1.ª página', 'Extend Page 1')
+                    : tx('Destacar en 1.ª página', 'Boost to Page 1')}
+                </span>
+              </Link>
+            )}
+
             {isAuthenticated && (user?.role === 'scout' || user?.role === 'admin') && !isOwner && (
               <button
                 type="button"

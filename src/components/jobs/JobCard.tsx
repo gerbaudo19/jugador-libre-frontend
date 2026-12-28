@@ -29,6 +29,7 @@ import {
   ClipboardList,
   Briefcase,
   Image as ImageIcon,
+  Star,
 } from 'lucide-react';
 
 const EXTRA_POSITION_EN: Record<string, string> = {
@@ -83,8 +84,17 @@ export function JobCard({ job, onShare, showActions = true }: JobCardProps) {
       compConfig.label
     : compConfig.label;
 
+  const isJobFeatured = Boolean(job.isFeatured && job.status === 'active');
+
   return (
-    <div className="group relative flex flex-col justify-between overflow-hidden rounded-none border border-white/[0.09] bg-[#121715] p-6 hover:bg-[#161D1A] hover:border-white/[0.22] text-[#ECEAE4] transition-colors">
+    <div
+      data-testid={isJobFeatured ? 'job-card-featured' : undefined}
+      className={`group relative flex flex-col justify-between overflow-hidden rounded-none border p-6 hover:bg-[#161D1A] text-[#ECEAE4] transition-colors ${
+        isJobFeatured
+          ? 'border-[#22C55E]/55 bg-[#131B17] hover:border-[#22C55E]'
+          : 'border-white/[0.09] bg-[#121715] hover:border-white/[0.22]'
+      }`}
+    >
       <div>
         {/* Cabecera limpia: Emisor + 1 solo badge de modalidad */}
         <div className="flex items-start justify-between gap-3">
@@ -152,6 +162,15 @@ export function JobCard({ job, onShare, showActions = true }: JobCardProps) {
 
         {/* Datos clave (solo lo importante: Posición, Edad y Condición) */}
         <div className="mt-4 flex flex-wrap items-center gap-1.5">
+          {isJobFeatured && (
+            <span
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-none text-xs font-bold bg-[#22C55E] text-[#0A0D0C]"
+              data-testid="badge-featured-job"
+            >
+              <Star className="w-3 h-3 fill-current" />
+              <span>{tx('Destacado', 'Featured')}</span>
+            </span>
+          )}
           {job.targetGender === 'femenino' && (
             <span
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none text-xs font-semibold bg-[#22C55E]/15 text-[#4ADE80] border border-[#22C55E]/35"

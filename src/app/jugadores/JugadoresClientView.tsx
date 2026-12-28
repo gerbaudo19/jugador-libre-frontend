@@ -25,6 +25,7 @@ import {
   Users,
   MessageCircle,
   ChevronDown,
+  Star,
 } from 'lucide-react';
 
 export function JugadoresClientView({
@@ -275,27 +276,38 @@ export function JugadoresClientView({
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto border border-white/[0.12] bg-[#121715] shrink-0 self-start">
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start md:self-end">
               <Link
-                href="/jugadores"
-                className={`px-3.5 py-2 text-xs font-semibold text-center whitespace-nowrap transition-colors ${
-                  !isFemenino
-                    ? 'bg-[#22C55E] text-[#0A0D0C]'
-                    : 'text-[#A0A8A3] hover:text-[#ECEAE4]'
-                }`}
+                href="/destacar"
+                data-testid="cta-boost-jugadores"
+                className="px-3.5 py-2 rounded-none border border-[#22C55E]/40 bg-[#121715] hover:bg-[#16211B] hover:border-[#22C55E] text-[#ECEAE4] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
               >
-                {tx('Fútbol Masculino', 'Men’s Football')}
+                <Star className="w-3.5 h-3.5 text-[#22C55E] fill-[#22C55E]" />
+                <span>{tx('Destacar mi ficha', 'Boost my profile')}</span>
               </Link>
-              <Link
-                href="/jugadoras"
-                className={`px-3.5 py-2 text-xs font-semibold text-center whitespace-nowrap transition-colors ${
-                  isFemenino
-                    ? 'bg-[#22C55E] text-[#0A0D0C]'
-                    : 'text-[#A0A8A3] hover:text-[#ECEAE4]'
-                }`}
-              >
-                {tx('Fútbol Femenino', 'Women’s Football')}
-              </Link>
+
+              <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto border border-white/[0.12] bg-[#121715]">
+                <Link
+                  href="/jugadores"
+                  className={`px-3.5 py-2 text-xs font-semibold text-center whitespace-nowrap transition-colors ${
+                    !isFemenino
+                      ? 'bg-[#22C55E] text-[#0A0D0C]'
+                      : 'text-[#A0A8A3] hover:text-[#ECEAE4]'
+                  }`}
+                >
+                  {tx('Fútbol Masculino', 'Men’s Football')}
+                </Link>
+                <Link
+                  href="/jugadoras"
+                  className={`px-3.5 py-2 text-xs font-semibold text-center whitespace-nowrap transition-colors ${
+                    isFemenino
+                      ? 'bg-[#22C55E] text-[#0A0D0C]'
+                      : 'text-[#A0A8A3] hover:text-[#ECEAE4]'
+                  }`}
+                >
+                  {tx('Fútbol Femenino', 'Women’s Football')}
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -701,7 +713,11 @@ export function JugadoresClientView({
                 <React.Fragment key={p.id}>
                 <div
                   data-testid={`player-card-${p.id}`}
-                  className="rounded-none border border-white/[0.09] bg-[#121715] p-6 hover:bg-[#161D1A] hover:border-white/[0.22] transition-colors flex flex-col justify-between group"
+                  className={`rounded-none border p-6 hover:bg-[#161D1A] transition-colors flex flex-col justify-between group ${
+                    p.is_featured
+                      ? 'border-[#22C55E]/55 bg-[#131B17] hover:border-[#22C55E]'
+                      : 'border-white/[0.09] bg-[#121715] hover:border-white/[0.22]'
+                  }`}
                 >
                   <div className="space-y-4">
                     {/* Header de la tarjeta con Foto de Perfil */}
@@ -717,7 +733,16 @@ export function JugadoresClientView({
                         </div>
 
                         <div className="min-w-0">
-                          <div className="flex items-center gap-1.5 mb-1">
+                          <div className="flex items-center gap-1.5 mb-1 flex-wrap">
+                            {p.is_featured && (
+                              <span
+                                data-testid="badge-featured-player"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none bg-[#22C55E] text-[#0A0D0C] text-xs font-bold"
+                              >
+                                <Star className="w-3 h-3 fill-current" />
+                                <span>{tx('Destacado', 'Featured')}</span>
+                              </span>
+                            )}
                             <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-none bg-[#0E1311] text-[#ECEAE4] border border-white/[0.12] text-xs font-medium">
                               <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
                               <span>{tx('Libre', 'Free Agent')}</span>

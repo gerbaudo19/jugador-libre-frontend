@@ -78,6 +78,8 @@ export interface JobOffer {
   deadline?: string | null;
   createdAt: string;
   updatedAt: string;
+  isFeatured?: boolean;
+  featuredUntil?: string | null;
   applicationsCount?: number;
   scout?: JobScoutSummary;
 }
