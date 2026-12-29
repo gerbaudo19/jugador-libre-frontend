@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { ARTICLES } from '../data/articles';
 import { GEO_COUNTRIES } from '../data/geo-countries';
+import { PLAYER_POSITION_HUBS } from '../data/player-position-hubs';
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '../i18n/types';
 import { buildLanguageAlternates, buildLocalizedUrl } from '../i18n/seo';
 import { fetchApiFromServer } from '../lib/server-fetch';
@@ -65,6 +66,13 @@ async function fetchPublicProfilesForSitemap(): Promise<SitemapDirectoryProfile[
     : [];
 }
 
+async function fetchPublicClubsForSitemap(): Promise<Array<{ id: string; updated_at?: string; createdAt?: string }>> {
+  const json = await fetchApiFromServer<{
+    data?: Array<{ id: string; updated_at?: string; createdAt?: string }>;
+  }>('/scouts/directory?limit=200', { timeoutMs: 15000 });
+  return Array.isArray(json?.data) ? json!.data! : [];
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://jugadorlibre.com';
   const now = new Date();
@@ -91,8 +99,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...expandLocalizedEntries('/', STATIC_LAST_MODIFIED, 'daily', 1.0),
     ...expandLocalizedEntries('/empleos', now, 'hourly', 0.95),
     ...expandLocalizedEntries('/jugadores', now, 'daily', 0.9),
+    ...PLAYER_POSITION_HUBS.flatMap((hub) =>
+      expandLocalizedEntries(`/jugadores/${hub.slug}`, now, 'daily', 0.88)
+    ),
     ...expandLocalizedEntries('/jugadoras', now, 'daily', 0.9),
     ...expandLocalizedEntries('/profesionales', now, 'daily', 0.9),
+    ...expandLocalizedEntries('/clubes', now, 'daily', 0.88),
+    ...expandLocalizedEntries('/para-clubes', STATIC_LAST_MODIFIED, 'weekly', 0.88),
     ...expandLocalizedEntries('/pruebas', now, 'daily', 0.9),
     ...GEO_COUNTRIES.flatMap((c) =>
       expandLocalizedEntries(`/pruebas/${c.slug}`, now, 'daily', 0.9)
@@ -117,9 +130,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       )
     );
 
-  const [jobs, profiles] = await Promise.all([
+  const [jobs, profiles, directoryClubs] = await Promise.all([
     fetchActiveJobsForSitemap(),
     fetchPublicProfilesForSitemap(),
+    fetchPublicClubsForSitemap(),
   ]);
 
   const jobRoutes: MetadataRoute.Sitemap = jobs.flatMap((job) =>
@@ -132,6 +146,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
 
   const clubLastModMap = new Map<string, Date>();
+  for (const club of directoryClubs) {
+    if (!club.id) continue;
+    const candidate = club.updated_at
+      ? new Date(club.updated_at)
+      : club.createdAt
+      ? new Date(club.createdAt)
+      : STATIC_LAST_MODIFIED;
+    clubLastModMap.set(club.id, candidate);
+  }
   for (const j of jobs) {
     const clubId = j.scout?.userId || j.scout?.id || j.scoutId;
     if (!clubId) continue;

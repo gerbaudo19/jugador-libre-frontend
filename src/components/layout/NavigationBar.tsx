@@ -288,6 +288,43 @@ export function NavigationBar() {
               </div>
             </div>
           </div>
+          <div className="relative group flex items-center">
+            <Link
+              href="/clubes"
+              className={`${linkItemClass('/clubes')} flex items-center gap-1`}
+            >
+              <span>{tx('Clubes', 'Clubs')}</span>
+              <ChevronDown className="w-3.5 h-3.5 opacity-60 group-hover:rotate-180 transition-transform" />
+            </Link>
+            <div className="absolute left-0 top-full pt-2 w-56 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-150 z-50">
+              <div
+                className={`rounded-sm border shadow-xl py-1.5 ${
+                  isLightBar
+                    ? 'bg-[#F4F2EC] border-[#111614]/15 text-[#111614]'
+                    : 'bg-[#101614] border-white/15 text-[#ECEAE4]'
+                }`}
+              >
+                <Link
+                  href="/clubes"
+                  className={`block px-4 py-2 text-[13px] font-medium transition-colors ${
+                    isLightBar ? 'hover:bg-[#111614]/5' : 'hover:bg-white/5'
+                  }`}
+                >
+                  {tx('Directorio de clubes', 'Clubs directory')}
+                </Link>
+                <Link
+                  href="/para-clubes"
+                  className={`block px-4 py-2 text-[13px] font-medium transition-colors ${
+                    isLightBar
+                      ? 'hover:bg-[#111614]/5 text-[#15803D]'
+                      : 'hover:bg-white/5 text-[#4ADE80]'
+                  }`}
+                >
+                  {tx('Scouting para clubes (Gratis)', 'For clubs & scouts (Free)')}
+                </Link>
+              </div>
+            </div>
+          </div>
           <Link href="/articulos" className={linkItemClass('/articulos')}>
             {tx('Editorial', 'Editorial')}
           </Link>
@@ -803,6 +840,21 @@ export function NavigationBar() {
               >
                 <span>{tx('Cuerpo técnico y staff', 'Coaching & Backroom Staff')}</span>
                 <ChevronRight className="w-4 h-4 opacity-50" />
+              </Link>
+              <Link
+                href="/clubes"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex items-center justify-between py-3 text-lg font-medium text-[#ECEAE4] hover:text-[#22C55E] transition-colors"
+              >
+                <span>{tx('Clubes y academias', 'Clubs & Academies')}</span>
+                <ChevronRight className="w-4 h-4 opacity-50" />
+              </Link>
+              <Link
+                href="/para-clubes"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex items-center justify-between py-2 text-sm font-semibold text-[#4ADE80] hover:text-[#22C55E] transition-colors"
+              >
+                <span>{tx('Scouting gratis para clubes →', 'Free club scouting tools →')}</span>
               </Link>
               <div className="pl-3 pb-2 flex flex-wrap gap-2">
                 {[

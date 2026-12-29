@@ -69,6 +69,12 @@ export function FooterSection() {
             <Link href="/profesionales" className="hover:text-[#ECEAE4] transition-colors">
               {tx('Cuerpo técnico', 'Coaching Staff')}
             </Link>
+            <Link href="/clubes" className="hover:text-[#ECEAE4] transition-colors">
+              {tx('Clubes', 'Clubs')}
+            </Link>
+            <Link href="/para-clubes" className="hover:text-[#ECEAE4] transition-colors">
+              {tx('Para clubes', 'For Clubs')}
+            </Link>
             <Link href="/pruebas" className="hover:text-[#ECEAE4] transition-colors">
               {tx('Países', 'By Country')}
             </Link>

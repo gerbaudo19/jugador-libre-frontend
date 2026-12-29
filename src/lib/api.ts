@@ -29,3 +29,8 @@ export {
   type BoostMyContext,
   boostsApi,
 } from './api/boosts';
+export {
+  type ScoutShortlistMeta,
+  type HydratedShortlistPayload,
+  shortlistApi,
+} from './api/shortlists';

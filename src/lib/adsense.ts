@@ -76,6 +76,8 @@ export const FORBIDDEN_AD_ROUTE_PREFIXES = [
   '/donar',
   '/publicitar',
   '/destacar',
+  '/shortlist',
+  '/para-clubes',
 ] as const;
 
 /**

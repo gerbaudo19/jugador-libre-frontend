@@ -111,6 +111,9 @@ function NuevaConvocatoriaForm() {
   const { locale, isEn, tx } = useLanguage();
 
   const [scoutProfile, setScoutProfile] = useState<any>(null);
+  const [quickOrgName, setQuickOrgName] = useState('');
+  const [quickScoutType, setQuickScoutType] = useState<'club' | 'academia' | 'agente' | 'independiente'>('club');
+  const [quickCompetitionCategory, setQuickCompetitionCategory] = useState('');
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [uploadingFlyer, setUploadingFlyer] = useState(false);
@@ -340,6 +343,9 @@ function NuevaConvocatoriaForm() {
     }
 
     if (isAuthenticated) {
+      if (user?.organization_name && !quickOrgName) {
+        setQuickOrgName(user.organization_name);
+      }
       loadInitialData();
     } else if (!authLoading) {
       setLoading(false);
@@ -488,9 +494,36 @@ function NuevaConvocatoriaForm() {
       return;
     }
 
+    if (!scoutProfile && quickOrgName.trim().length < 2) {
+      setErrorMessage(
+        tx(
+          'Ingresá el nombre oficial de tu club, academia o agencia (mínimo 2 caracteres) para publicar.',
+          'Please enter your official club, academy, or agency name (at least 2 characters) to publish.'
+        )
+      );
+      return;
+    }
+
     setSubmitting(true);
 
     try {
+      if (!scoutProfile) {
+        const savedScout = await scoutApi.saveProfile({
+          organizationName: quickOrgName.trim(),
+          scoutType: quickScoutType,
+          competitionCategory:
+            quickCompetitionCategory.trim().length >= 2
+              ? quickCompetitionCategory.trim()
+              : undefined,
+          city: locationCity.trim().length >= 2 ? locationCity.trim() : 'Ciudad Principal',
+          country: locationCountry.trim().length >= 2 ? locationCountry.trim() : 'Argentina',
+          contactPhone: cleanWa || undefined,
+        });
+        if (savedScout.data) {
+          setScoutProfile(savedScout.data);
+        }
+      }
+
       const payload = {
         title: title.trim(),
         description: description.trim(),
@@ -579,72 +612,6 @@ function NuevaConvocatoriaForm() {
     );
   }
 
-  if (!scoutProfile) {
-    return (
-      <div className="min-h-screen bg-[#0A0D0C] flex items-center justify-center p-4">
-        <div className="max-w-lg w-full bg-[#121715] border border-white/[0.09] text-[#ECEAE4] rounded-none p-7 sm:p-8">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-amber-500/10 border border-amber-400/30 flex items-center justify-center shrink-0">
-              <Shield className="w-5 h-5 text-amber-400" />
-            </div>
-            <div>
-              <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-amber-400 block">
-                {tx('Paso previo · 20 segundos', 'Quick setup · 20 seconds')}
-              </span>
-              <h2 className="jl-display text-xl font-bold text-[#ECEAE4] tracking-[-0.03em]">
-                {tx('Completa 3 datos de tu club antes de publicar', 'Complete 3 club details before posting')}
-              </h2>
-            </div>
-          </div>
-
-          <p className="text-xs text-[#A0A8A3] mb-4 leading-relaxed">
-            {tx(
-              'Para mostrar quién publica cada convocatoria y evitar perfiles falsos, solo necesitas cargar estos 3 datos obligatorios una única vez:',
-              'To show who posts each trial and prevent fake listings, you only need to fill out these 3 required fields once:'
-            )}
-          </p>
-
-          <ul className="space-y-2 mb-6 bg-[#0E1311] border border-white/[0.08] p-4 text-xs">
-            <li className="flex items-center gap-2 text-[#ECEAE4]">
-              <span className="w-5 h-5 bg-[#22C55E]/15 text-[#22C55E] font-mono text-[11px] font-bold flex items-center justify-center shrink-0">
-                1
-              </span>
-              <span>
-                <strong>{tx('Tipo de entidad', 'Organization type')}</strong>{' '}
-                <span className="text-[#9AA39E]">
-                  {tx('(Club, Academia, Agencia o Reclutador)', '(Club, Academy, Agency, or Scout)')}
-                </span>
-              </span>
-            </li>
-            <li className="flex items-center gap-2 text-[#ECEAE4]">
-              <span className="w-5 h-5 bg-[#22C55E]/15 text-[#22C55E] font-mono text-[11px] font-bold flex items-center justify-center shrink-0">
-                2
-              </span>
-              <span>
-                <strong>{tx('Nombre oficial del club o agencia', 'Official club or agency name')}</strong>
-              </span>
-            </li>
-            <li className="flex items-center gap-2 text-[#ECEAE4]">
-              <span className="w-5 h-5 bg-[#22C55E]/15 text-[#22C55E] font-mono text-[11px] font-bold flex items-center justify-center shrink-0">
-                3
-              </span>
-              <span>
-                <strong>{tx('Ciudad y País de sede', 'Headquarters city and country')}</strong>
-              </span>
-            </li>
-          </ul>
-
-          <Link
-            href="/wizard/perfil-institucional?next=/empleos/nueva"
-            className="w-full py-3.5 px-4 rounded-none bg-[#22C55E] hover:bg-[#ECEAE4] text-[#0A0D0C] font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
-          >
-            <span>{tx('Completar estos 3 datos y publicar →', 'Complete these 3 fields & post →')}</span>
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
   const receptionOptions: Array<{
     value: ApplicationActionType;
     label: string;
@@ -717,7 +684,12 @@ function NuevaConvocatoriaForm() {
                 : tx('Publicar búsqueda de jugadores o staff', 'Publish Player Trial or Staff Vacancy')}
             </h1>
             <p className="text-xs sm:text-sm text-[#A0A8A3] mt-1">
-              <span className="text-[#ECEAE4] font-semibold">{scoutProfile.organizationName}</span> —{' '}
+              <span className="text-[#ECEAE4] font-semibold">
+                {scoutProfile?.organizationName ||
+                  quickOrgName.trim() ||
+                  tx('Tu institución deportiva', 'Your organization')}
+              </span>{' '}
+              —{' '}
               {tx(
                 'Configura modalidad, canales directos de recepción de fichas, flyer y requisitos.',
                 'Configure listing type, direct profile reception channels, flyer, and requirements.'
@@ -849,6 +821,81 @@ function NuevaConvocatoriaForm() {
         )}
 
         <form onSubmit={handleSubmit} className="bg-[#121715] border border-white/[0.09] rounded-none p-6 sm:p-8 text-[#ECEAE4] space-y-6">
+          {/* Paso rápido en 1 solo envío si aún no cargó su membrete institucional */}
+          {!scoutProfile && (
+            <fieldset
+              data-testid="inline-club-setup-fieldset"
+              className="p-5 bg-[#0E1311] border border-[#22C55E]/40 space-y-4"
+            >
+              <legend className="px-2 text-[11px] font-mono uppercase tracking-wider text-[#22C55E] font-bold">
+                {tx(
+                  'Identificación rápida de tu Club o Agencia (1 sola vez)',
+                  'Quick Club or Agency Identification (one-time)'
+                )}
+              </legend>
+              <p className="text-xs text-[#A0A8A3]">
+                {tx(
+                  'Completá el nombre de tu entidad aquí mismo: al publicar esta búsqueda se creará tu perfil institucional automáticamente sin salir de esta pantalla.',
+                  'Enter your organization details right here: submitting this vacancy automatically creates your club profile in a single step.'
+                )}
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label htmlFor="quick-scout-type" className="block text-xs font-medium text-[#ECEAE4] mb-1.5">
+                    {tx('Tipo de entidad *', 'Organization type *')}
+                  </label>
+                  <select
+                    id="quick-scout-type"
+                    name="quickScoutType"
+                    value={quickScoutType}
+                    onChange={(e) => setQuickScoutType(e.target.value as any)}
+                    className="form-control w-full h-10 px-3 rounded-none bg-[#121715] border border-white/[0.14] text-xs text-[#ECEAE4]"
+                  >
+                    <option value="club">{tx('Club Oficial', 'Official Club')}</option>
+                    <option value="academia">{tx('Academia / Escuela', 'Youth Academy')}</option>
+                    <option value="agente">{tx('Agencia / Representante', 'Agency / Agent')}</option>
+                    <option value="independiente">{tx('DT / Captador', 'Coach / Scout')}</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="quick-org-name" className="block text-xs font-medium text-[#ECEAE4] mb-1.5">
+                    {tx('Nombre del club o agencia *', 'Club or agency name *')}
+                  </label>
+                  <input
+                    id="quick-org-name"
+                    name="quickOrgName"
+                    type="text"
+                    required
+                    minLength={2}
+                    maxLength={100}
+                    value={quickOrgName}
+                    onChange={(e) => setQuickOrgName(e.target.value)}
+                    placeholder={tx('Ej: Club Atlético Lanús', 'E.g. Bochum Football Academy')}
+                    className="form-control w-full h-10 px-3 rounded-none bg-[#121715] border border-white/[0.14] text-xs text-[#ECEAE4]"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="quick-comp-cat" className="block text-xs font-medium text-[#A0A8A3] mb-1.5">
+                    {tx('Liga / Categoría (opcional)', 'League / Tier (optional)')}
+                  </label>
+                  <input
+                    id="quick-comp-cat"
+                    name="quickCompetitionCategory"
+                    type="text"
+                    maxLength={100}
+                    value={quickCompetitionCategory}
+                    onChange={(e) => setQuickCompetitionCategory(e.target.value)}
+                    placeholder={tx('Ej: Primera Nacional / AFA', 'E.g. RFEF / Youth Academy')}
+                    className="form-control w-full h-10 px-3 rounded-none bg-[#121715] border border-white/[0.14] text-xs text-[#ECEAE4]"
+                  />
+                </div>
+              </div>
+            </fieldset>
+          )}
+
           {/* Selector de Modalidad */}
           <div>
             <label className="block text-[11px] font-mono uppercase tracking-wider text-[#A0A8A3] mb-2">

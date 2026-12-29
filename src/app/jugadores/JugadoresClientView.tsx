@@ -4,6 +4,7 @@ import { cleanDisplayCity, sanitizeIsoDatesInText } from '@/utils/date';
 import { AvatarImage } from '../../components/common/AvatarImage';
 import { GeoLocationFilter } from '../../components/common/GeoLocationFilter';
 import { AdSlot } from '@/components/ads/AdSlot';
+import { ShortlistToggleButton, ShortlistTray } from '../../components/scouting/ShortlistTray';
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -13,6 +14,7 @@ import { translatePosition, translateFoot } from '@/i18n/football-taxonomy';
 import { playerApi } from '../../lib/api';
 import { DirectoryPlayerItem, PreferredFoot } from '../../types/player';
 import { DEPARTAMENTOS_STAFF, POSICIONES_FUTBOL, ALL_STAFF_ROLES } from '../../constants/staff-departments';
+import { PLAYER_POSITION_HUBS } from '../../data/player-position-hubs';
 import {
   Search,
   Filter,
@@ -32,13 +34,24 @@ export function JugadoresClientView({
   initialGender = 'masculino',
   initialPlayers = [],
   initialTotal = 0,
+  initialPosition = '',
+  initialMaxAge,
+  initialEuPassport = false,
+  hideHeroHeader = false,
+  storageKeySuffix = '',
 }: {
   initialGender?: 'masculino' | 'femenino';
   initialPlayers?: DirectoryPlayerItem[];
   initialTotal?: number;
+  initialPosition?: string;
+  initialMaxAge?: number;
+  initialEuPassport?: boolean;
+  hideHeroHeader?: boolean;
+  storageKeySuffix?: string;
 } = {}) {
   const isFemenino = initialGender === 'femenino';
-  const storageKey = isFemenino ? 'jl_jugadoras_filters_v1' : 'jl_jugadores_filters_v1';
+  const baseStorageKey = isFemenino ? 'jl_jugadoras_filters_v1' : 'jl_jugadores_filters_v1';
+  const storageKey = storageKeySuffix ? `${baseStorageKey}_${storageKeySuffix}` : baseStorageKey;
   const { user, isAuthenticated } = useAuth();
   const { locale, tx } = useLanguage();
 
@@ -50,15 +63,15 @@ export function JugadoresClientView({
   const [searchQuery, setSearchQuery] = useState('');
   const [talentType, setTalentType] = useState<'all' | 'player' | 'staff'>('all');
   const [staffDepartment, setStaffDepartment] = useState('');
-  const [primaryPosition, setPrimaryPosition] = useState('');
+  const [primaryPosition, setPrimaryPosition] = useState(initialPosition);
   const [preferredFoot, setPreferredFoot] = useState<string>('');
   const [minAge, setMinAge] = useState<string>('');
-  const [maxAge, setMaxAge] = useState<string>('');
+  const [maxAge, setMaxAge] = useState<string>(initialMaxAge ? String(initialMaxAge) : '');
   const [minHeight, setMinHeight] = useState<string>('');
   const [country, setCountry] = useState('');
   const [geoState, setGeoState] = useState('');
   const [city, setCity] = useState('');
-  const [onlyEuPassport, setOnlyEuPassport] = useState(false);
+  const [onlyEuPassport, setOnlyEuPassport] = useState(initialEuPassport);
   const [onlyCanRelocate, setOnlyCanRelocate] = useState(false);
   const [onlyHasVideo, setOnlyHasVideo] = useState(false);
   const [sortBy, setSortBy] = useState<'recent' | 'age_asc' | 'age_desc' | 'height_desc'>('recent');
@@ -243,6 +256,7 @@ export function JugadoresClientView({
   return (
     <div className="min-h-screen bg-[#0A0D0C] text-[#ECEAE4] selection:bg-[#22C55E] selection:text-[#0A0D0C]">
       {/* Masthead Editorial */}
+      {!hideHeroHeader && (
       <header className="border-b border-white/[0.08] bg-[#0A0D0C]">
         <div className="jl-wrap max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-8">
           <span className="text-xs font-medium text-[#A0A8A3] block mb-2.5">
@@ -310,8 +324,29 @@ export function JugadoresClientView({
               </div>
             </div>
           </div>
+
+          {!isFemenino && (
+            <nav
+              aria-label={tx('Puestos rápidos para captadores', 'Quick scouting positions')}
+              className="flex flex-wrap items-center gap-2 mt-6 pt-5 border-t border-white/[0.08]"
+            >
+              <span className="text-[11px] font-mono uppercase text-[#6D7671] mr-1">
+                {tx('Puestos:', 'Positions:')}
+              </span>
+              {PLAYER_POSITION_HUBS.map((hub) => (
+                <Link
+                  key={hub.slug}
+                  href={`/jugadores/${hub.slug}`}
+                  className="px-2.5 py-1 bg-[#121715] hover:bg-[#16211B] border border-white/[0.1] hover:border-[#22C55E]/45 text-xs text-[#A0A8A3] hover:text-[#ECEAE4] transition-colors"
+                >
+                  {locale === 'en' ? hub.shortLabel.en : hub.shortLabel.es}
+                </Link>
+              ))}
+            </nav>
+          )}
         </div>
       </header>
+      )}
 
       <div className="jl-wrap max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-6">
         {/* Barra de Filtros Deportivos (CA 7.1.1) */}
@@ -861,6 +896,12 @@ export function JugadoresClientView({
                         <span>{tx('Ver ficha', 'View profile')}</span>
                       </Link>
 
+                      <ShortlistToggleButton
+                        playerId={p.id}
+                        fullName={`${p.first_name} ${p.last_name}`.trim()}
+                        position={translatePosition(p.primary_position, locale)}
+                      />
+
                       {p.can_view_contact && waUrl ? (
                         <a
                           href={waUrl}
@@ -959,6 +1000,7 @@ export function JugadoresClientView({
 
         {!loading && players.length > 0 && <AdSlot format="horizontal" />}
       </div>
+      <ShortlistTray />
     </div>
   );
 }

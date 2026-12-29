@@ -13,6 +13,7 @@ import { cleanDisplayCity, sanitizeIsoDatesInText } from '@/utils/date';
 import { AvatarImage } from '../../components/common/AvatarImage';
 import { GeoLocationFilter } from '../../components/common/GeoLocationFilter';
 import { AdSlot } from '@/components/ads/AdSlot';
+import { ShortlistToggleButton, ShortlistTray } from '../../components/scouting/ShortlistTray';
 import {
   STAFF_DEPARTMENTS,
   ALL_STAFF_ROLES,
@@ -743,13 +744,20 @@ export function ProfesionalesClientView({
                         : ''}
                     </span>
 
-                    <Link
-                      href={`/perfil/${staff.id}`}
-                      className="px-4 py-2 rounded-none bg-[#22C55E] hover:bg-[#1EA952] text-[#0A0D0C] text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
-                    >
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>{tx('Ver ficha', 'View profile')}</span>
-                    </Link>
+                    <div className="flex items-center gap-2">
+                      <ShortlistToggleButton
+                        playerId={staff.id}
+                        fullName={fullName}
+                        position={translatePosition(staff.primary_position, locale)}
+                      />
+                      <Link
+                        href={`/perfil/${staff.id}`}
+                        className="px-4 py-2 rounded-none bg-[#22C55E] hover:bg-[#1EA952] text-[#0A0D0C] text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>{tx('Ver ficha', 'View profile')}</span>
+                      </Link>
+                    </div>
                   </div>
                 </div>
                 {(index + 1) % 3 === 0 && index < staffList.length - 1 && (
@@ -826,6 +834,7 @@ export function ProfesionalesClientView({
 
         {!loading && staffList.length > 0 && <AdSlot format="horizontal" />}
       </div>
+      <ShortlistTray />
     </div>
   );
 }

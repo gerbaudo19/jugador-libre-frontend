@@ -39,6 +39,46 @@ export const scoutApi = {
       body: JSON.stringify(payload),
     });
   },
+
+  async listPublicDirectory(params?: {
+    q?: string;
+    country?: string;
+    scoutType?: string;
+    onlyVerified?: boolean;
+    limit?: number;
+    offset?: number;
+  }): Promise<
+    ApiResponse<
+      Array<
+        ScoutProfile & {
+          activeJobsCount?: number;
+        }
+      >
+    >
+  > {
+    const cleaned: Record<string, string> = {};
+    if (params) {
+      for (const [k, v] of Object.entries(params)) {
+        if (v !== undefined && v !== null && v !== '') {
+          cleaned[k] = String(v);
+        }
+      }
+    }
+    const qs = new URLSearchParams(cleaned).toString();
+    return request(qs ? `/scouts/directory?${qs}` : '/scouts/directory', { method: 'GET' });
+  },
+
+  async getB2bStats(): Promise<
+    ApiResponse<{
+      playersCount: number;
+      womenPlayersCount: number;
+      staffCount: number;
+      clubsCount: number;
+      activeJobsCount: number;
+    }>
+  > {
+    return request('/scouts/b2b-stats', { method: 'GET' });
+  },
 };
 
 export const jobApi = {
