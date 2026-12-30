@@ -182,7 +182,26 @@ export function FooterSection() {
               'Open football scouting and player registration platform.'
             )}
           </span>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-5 sm:gap-6">
+            <a
+              href="https://www.trustedsite.com/verify?host=jugadorlibre.com"
+              target="_blank"
+              rel="nofollow noopener noreferrer"
+              title={tx(
+                'Verificación de seguridad TrustedSite Certified Secure',
+                'TrustedSite Certified Secure verification'
+              )}
+              className="inline-flex items-center gap-2 px-3 py-1.5 border border-[#22C55E]/40 bg-[#121715] hover:border-[#22C55E] text-xs font-semibold text-[#ECEAE4] transition-colors"
+            >
+              <span className="w-2 h-2 rounded-full bg-[#22C55E]" aria-hidden="true" />
+              <span>TrustedSite</span>
+              <span className="text-[11px] font-mono text-[#22C55E]">
+                {tx('Sitio Seguro', 'Certified Secure')}
+              </span>
+            </a>
+            <Link href="/transparencia" className="hover:text-[#ECEAE4] transition-colors">
+              {tx('Transparencia', 'Transparency')}
+            </Link>
             <Link href="/terminos" className="hover:text-[#ECEAE4] transition-colors">
               {tx('Términos y condiciones', 'Terms & Conditions')}
             </Link>

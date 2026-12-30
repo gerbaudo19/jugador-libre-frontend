@@ -257,6 +257,12 @@ export default function RootLayout({
             crossOrigin="anonymous"
           />
         )}
+        <Script
+          id="trustedsite-certification"
+          async
+          strategy="lazyOnload"
+          src="https://cdn.ywxi.net/js/1.js"
+        />
       </body>
     </html>
   );
