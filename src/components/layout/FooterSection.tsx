@@ -39,7 +39,7 @@ const PILLAR_GUIDES = [
 ];
 
 export function FooterSection() {
-  const { tx } = useLanguage();
+  const { tx, isEn } = useLanguage();
 
   return (
     <footer className="bg-[#0A0D0C] border-t border-white/[0.08] py-12 text-[13px] text-[#A0A8A3]">
@@ -202,11 +202,16 @@ export function FooterSection() {
                 className="inline-block hover:opacity-90 transition-opacity"
               >
                 <img
-                  src="/images/trustedsite-certified-secure.svg"
+                  src={
+                    isEn
+                      ? '/images/trustedsite-certified-secure-en.svg'
+                      : '/images/trustedsite-certified-secure.svg'
+                  }
                   alt="TrustedSite Certified Secure"
-                  width={168}
-                  height={44}
-                  className="h-10 w-auto"
+                  width={92}
+                  height={38}
+                  loading="lazy"
+                  className="h-[38px] w-auto"
                 />
               </a>
             </div>
