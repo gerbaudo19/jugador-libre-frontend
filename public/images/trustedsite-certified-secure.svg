@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="44" viewBox="0 0 168 44" role="img" aria-label="TrustedSite Certified Secure">
+  <rect x="0.5" y="0.5" width="167" height="43" rx="4" fill="#121715" stroke="#22C55E" stroke-opacity="0.55"/>
+  <path d="M21 8.5L11 12.5V20.5C11 27.1 15.3 33.1 21 35.2C26.7 33.1 31 27.1 31 20.5V12.5L21 8.5Z" fill="#22C55E" fill-opacity="0.16" stroke="#22C55E" stroke-width="1.6"/>
+  <path d="M16.8 21.8L19.7 24.7L25.6 18.6" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="39" y="19.5" fill="#ECEAE4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="0.2">TrustedSite</text>
+  <text x="39" y="32" fill="#22C55E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" letter-spacing="0.7">CERTIFIED SECURE</text>
+</svg>
