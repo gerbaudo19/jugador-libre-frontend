@@ -142,6 +142,9 @@ function renderMarkdownContent(content: string) {
       elements.push(
         <div
           key={`table-${currentKey++}`}
+          role="region"
+          tabIndex={0}
+          aria-label="Tabla de artículo"
           className="overflow-x-auto my-8 border border-white/[0.12] rounded-none"
         >
           <table className="min-w-full text-sm text-left divide-y divide-white/[0.12]">

@@ -83,7 +83,7 @@ export function TrialPrintSheetModal({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 print:p-0 print:bg-white print:fixed print:inset-0">
-      <div className="bg-[#121715] border border-white/[0.12] text-[#ECEAE4] rounded-none w-full max-w-5xl flex flex-col max-h-[92vh] print:max-h-none print:w-full print:bg-white print:text-black print:border-none">
+      <div className="bg-[#121715] border border-white/[0.12] text-[#ECEAE4] rounded-none w-full max-w-5xl flex flex-col max-h-[92dvh] print:max-h-none print:w-full print:bg-white print:text-black print:border-none">
         {/* Barra superior de acciones (oculta al imprimir) */}
         <div className="p-4 border-b border-white/[0.09] flex flex-wrap items-center justify-between gap-3 bg-[#0E1311] rounded-none print:hidden">
           <div className="flex items-center gap-2.5">

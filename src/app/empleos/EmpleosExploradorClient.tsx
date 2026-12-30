@@ -12,6 +12,7 @@ import { DEPARTAMENTOS_STAFF } from '../../constants/staff-departments';
 import { JobCard } from '../../components/jobs/JobCard';
 import { JobShareModal } from '../../components/jobs/JobShareModal';
 import { GeoLocationFilter } from '../../components/common/GeoLocationFilter';
+import { ResponsivePagination } from '../../components/common/ResponsivePagination';
 import { JobAlertModal } from '../../components/jobs/JobAlertModal';
 import { AdSlot } from '@/components/ads/AdSlot';
 import {
@@ -425,9 +426,9 @@ export function EmpleosExploradorClient({
 
       <div className="jl-wrap max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-6">
         {/* Selector Principal Segmentado + Rama Futbolística a la derecha (solo visitantes sin sesión) */}
-        <div className="flex flex-col lg:flex-row lg:items-stretch lg:justify-between bg-[#121715] border border-white/[0.09] rounded-none">
+        <div className="flex flex-col xl:flex-row xl:items-stretch xl:justify-between bg-[#121715] border border-white/[0.09] rounded-none">
           <div
-            className="flex items-center overflow-x-auto scrollbar-none divide-x divide-white/[0.08] flex-1 min-w-0"
+            className="grid grid-cols-2 md:grid-cols-4 xl:flex xl:items-center divide-x divide-y md:divide-y-0 divide-white/[0.08] flex-1 min-w-0"
             role="tablist"
             aria-label={tx('Filtrar por tipo de publicación', 'Filter by listing type')}
           >
@@ -439,14 +440,14 @@ export function EmpleosExploradorClient({
               setPage(1);
             }}
             data-testid="tab-offer-type-all"
-            className={`px-4 py-3 rounded-none text-xs sm:text-[13px] font-semibold whitespace-nowrap transition-colors flex items-center gap-2 border-b-2 ${
+            className={`px-3 lg:px-4 py-3 rounded-none text-xs sm:text-[13px] font-semibold transition-colors flex items-center justify-center xl:justify-start gap-1.5 sm:gap-2 border-b-2 ${
               offerTypeFilter === ''
                 ? 'bg-[#161D1A] text-[#ECEAE4] border-[#22C55E]'
                 : 'text-[#A0A8A3] hover:text-[#ECEAE4] hover:bg-[#161D1A]/60 border-transparent'
             }`}
           >
-            <Layers className="w-4 h-4 text-[#A0A8A3]" />
-            <span>{tx('Todas las publicaciones', 'All listings')}</span>
+            <Layers className="w-4 h-4 text-[#A0A8A3] shrink-0" />
+            <span className="truncate">{tx('Todas las publicaciones', 'All listings')}</span>
           </button>
 
           <button
@@ -457,14 +458,14 @@ export function EmpleosExploradorClient({
               setPage(1);
             }}
             data-testid="tab-offer-type-prueba"
-            className={`px-4 py-3 rounded-none text-xs sm:text-[13px] font-semibold whitespace-nowrap transition-colors flex items-center gap-2 border-b-2 ${
+            className={`px-3 lg:px-4 py-3 rounded-none text-xs sm:text-[13px] font-semibold transition-colors flex items-center justify-center xl:justify-start gap-1.5 sm:gap-2 border-b-2 ${
               offerTypeFilter === 'prueba'
                 ? 'bg-[#161D1A] text-[#ECEAE4] border-[#22C55E]'
                 : 'text-[#A0A8A3] hover:text-[#ECEAE4] hover:bg-[#161D1A]/60 border-transparent'
             }`}
           >
-            <ClipboardList className="w-4 h-4 text-[#A0A8A3]" />
-            <span>{tx('Convocatorias y pruebas', 'Open trials')}</span>
+            <ClipboardList className="w-4 h-4 text-[#A0A8A3] shrink-0" />
+            <span className="truncate">{tx('Convocatorias y pruebas', 'Open trials')}</span>
           </button>
 
           <button
@@ -475,14 +476,14 @@ export function EmpleosExploradorClient({
               setPage(1);
             }}
             data-testid="tab-offer-type-oferta-club"
-            className={`px-4 py-3 rounded-none text-xs sm:text-[13px] font-semibold whitespace-nowrap transition-colors flex items-center gap-2 border-b-2 ${
+            className={`px-3 lg:px-4 py-3 rounded-none text-xs sm:text-[13px] font-semibold transition-colors flex items-center justify-center xl:justify-start gap-1.5 sm:gap-2 border-b-2 ${
               offerTypeFilter === 'oferta_club'
                 ? 'bg-[#161D1A] text-[#ECEAE4] border-[#22C55E]'
                 : 'text-[#A0A8A3] hover:text-[#ECEAE4] hover:bg-[#161D1A]/60 border-transparent'
             }`}
           >
-            <Briefcase className="w-4 h-4 text-[#A0A8A3]" />
-            <span>{tx('Ofertas de clubes', 'Club offers')}</span>
+            <Briefcase className="w-4 h-4 text-[#A0A8A3] shrink-0" />
+            <span className="truncate">{tx('Ofertas de clubes', 'Club offers')}</span>
           </button>
 
           <button
@@ -493,19 +494,19 @@ export function EmpleosExploradorClient({
               setPage(1);
             }}
             data-testid="tab-offer-type-staff"
-            className={`px-4 py-3 rounded-none text-xs sm:text-[13px] font-semibold whitespace-nowrap transition-colors flex items-center gap-2 border-b-2 ${
+            className={`px-3 lg:px-4 py-3 rounded-none text-xs sm:text-[13px] font-semibold transition-colors flex items-center justify-center xl:justify-start gap-1.5 sm:gap-2 border-b-2 ${
               offerTypeFilter === 'staff'
                 ? 'bg-[#161D1A] text-[#ECEAE4] border-[#22C55E]'
                 : 'text-[#A0A8A3] hover:text-[#ECEAE4] hover:bg-[#161D1A]/60 border-transparent'
             }`}
           >
-            <Users className="w-4 h-4 text-[#A0A8A3]" />
-            <span>{tx('Bolsa de staff', 'Coaching & staff jobs')}</span>
+            <Users className="w-4 h-4 text-[#A0A8A3] shrink-0" />
+            <span className="truncate">{tx('Bolsa de staff', 'Coaching & staff jobs')}</span>
           </button>
         </div>
 
           {!isAuthenticated && offerTypeFilter !== 'staff' && (
-            <div className="flex items-center justify-between lg:justify-end gap-2 px-3 py-2 lg:py-1.5 border-t lg:border-t-0 lg:border-l border-white/[0.08] bg-[#0E1311]/70 shrink-0">
+            <div className="flex items-center justify-between xl:justify-end gap-2 px-3 py-2 xl:py-1.5 border-t xl:border-t-0 xl:border-l border-white/[0.08] bg-[#0E1311]/70 shrink-0">
               <div className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto border border-white/[0.12] bg-[#0E1311]">
                 {(
                   [
@@ -1091,56 +1092,15 @@ export function EmpleosExploradorClient({
 
         {/* Controles de Paginación Server-Side */}
         {!loading && totalJobs > 0 && (
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#121715] border border-white/[0.09] rounded-none px-5 py-4 text-[#ECEAE4]">
-            <span className="text-xs text-[#A0A8A3] tabular-nums">
-              {tx('Página', 'Page')} <strong className="text-[#ECEAE4]">{page}</strong> {tx('de', 'of')}{' '}
-              <strong className="text-[#ECEAE4]">{totalPages}</strong> (
-              {totalJobs}{' '}
-              {totalJobs === 1 ? tx('publicación', 'listing') : tx('publicaciones', 'listings')} ·{' '}
-              {PAGE_SIZE} {tx('por página', 'per page')})
-            </span>
-            <div className="flex items-center gap-1.5 flex-wrap justify-center">
-              <button
-                type="button"
-                disabled={page <= 1}
-                onClick={() => {
-                  setPage((p) => Math.max(1, p - 1));
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="px-3.5 py-2 rounded-none border border-white/[0.14] bg-[#0E1311] hover:bg-[#161D1A] hover:border-white/[0.25] text-[#ECEAE4] text-xs font-semibold transition-colors disabled:opacity-40 cursor-pointer"
-              >
-                {tx('Anterior', 'Previous')}
-              </button>
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((pNum) => (
-                <button
-                  key={pNum}
-                  type="button"
-                  onClick={() => {
-                    setPage(pNum);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className={`w-9 h-9 rounded-none text-xs tabular-nums font-semibold transition-colors cursor-pointer ${
-                    pNum === page
-                      ? 'bg-[#22C55E] text-[#0A0D0C] font-bold'
-                      : 'bg-[#0E1311] text-[#A0A8A3] border border-white/[0.12] hover:border-white/[0.25] hover:text-[#ECEAE4]'
-                  }`}
-                >
-                  {pNum}
-                </button>
-              ))}
-              <button
-                type="button"
-                disabled={page >= totalPages}
-                onClick={() => {
-                  setPage((p) => Math.min(totalPages, p + 1));
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="px-3.5 py-2 rounded-none border border-white/[0.14] bg-[#0E1311] hover:bg-[#161D1A] hover:border-white/[0.25] text-[#ECEAE4] text-xs font-semibold transition-colors disabled:opacity-40 cursor-pointer"
-              >
-                {tx('Siguiente', 'Next')}
-              </button>
-            </div>
-          </div>
+          <ResponsivePagination
+            page={page}
+            totalPages={totalPages}
+            totalItems={totalJobs}
+            pageSize={PAGE_SIZE}
+            itemLabelSingular={tx('publicación', 'listing')}
+            itemLabelPlural={tx('publicaciones', 'listings')}
+            onPageChange={setPage}
+          />
         )}
 
         {!loading && jobs.length > 0 && <AdSlot format="horizontal" />}

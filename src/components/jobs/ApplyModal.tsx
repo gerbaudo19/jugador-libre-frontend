@@ -97,7 +97,7 @@ export function ApplyModal({
       data-testid="modal-apply-backdrop"
     >
       <div
-        className="w-full max-w-lg bg-[#121715] text-[#ECEAE4] rounded-none border border-white/[0.12] overflow-hidden flex flex-col max-h-[90vh]"
+        className="w-full max-w-lg bg-[#121715] text-[#ECEAE4] rounded-none border border-white/[0.12] overflow-hidden flex flex-col max-h-[92dvh]"
         data-testid="modal-apply-content"
       >
         {/* Modal Header */}

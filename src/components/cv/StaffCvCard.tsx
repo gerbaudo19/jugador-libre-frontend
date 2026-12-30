@@ -173,7 +173,7 @@ export const StaffCvCard: React.FC<StaffCvCardProps> = ({
           </div>
 
           {/* Botones de Invitación, Tarjeta QR y Compartir Perfil uno al lado del otro */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto">
             {isOwner && (
               <Link
                 href="/destacar"

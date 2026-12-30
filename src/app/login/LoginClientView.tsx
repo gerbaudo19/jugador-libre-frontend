@@ -41,7 +41,7 @@ export function LoginClientView() {
   };
 
   return (
-    <div className="flex-1 min-h-[calc(100vh-4rem)] bg-[#0A0D0C] text-[#ECEAE4] flex items-stretch">
+    <div className="flex-1 min-h-[calc(100dvh-4rem)] bg-[#0A0D0C] text-[#ECEAE4] flex items-stretch">
       <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 border-x border-white/10">
         {/* Columna Editorial Izquierda */}
         <div className="hidden lg:flex lg:col-span-6 relative overflow-hidden border-r border-white/10 bg-[#0E1311] flex-col justify-between p-12">

@@ -162,7 +162,7 @@ export function JobAlertModal({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150">
-      <div className="bg-[#121715] border border-white/[0.12] text-[#ECEAE4] rounded-none w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-[#121715] border border-white/[0.12] text-[#ECEAE4] rounded-none w-full max-w-lg overflow-hidden flex flex-col max-h-[92dvh]">
         {/* Header */}
         <div className="p-5 sm:p-6 border-b border-white/[0.09] flex items-center justify-between bg-[#0E1311]">
           <div className="flex items-center gap-3">

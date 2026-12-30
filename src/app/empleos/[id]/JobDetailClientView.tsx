@@ -909,7 +909,7 @@ export function JobDetailClientView({ job }: JobDetailClientViewProps) {
           onClick={() => setIsReportModalOpen(false)}
         >
           <div
-            className="bg-[#121715] border border-white/[0.14] text-[#ECEAE4] rounded-none max-w-md w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto"
+            className="bg-[#121715] border border-white/[0.14] text-[#ECEAE4] rounded-none max-w-md w-full p-6 space-y-4 max-h-[92dvh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-white/[0.09] pb-3.5">

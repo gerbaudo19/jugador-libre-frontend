@@ -3,6 +3,7 @@ import { getAvatarUrl } from '@/utils/avatar';
 import { cleanDisplayCity, sanitizeIsoDatesInText } from '@/utils/date';
 import { AvatarImage } from '../../components/common/AvatarImage';
 import { GeoLocationFilter } from '../../components/common/GeoLocationFilter';
+import { ResponsivePagination } from '../../components/common/ResponsivePagination';
 import { AdSlot } from '@/components/ads/AdSlot';
 import { ShortlistToggleButton, ShortlistTray } from '../../components/scouting/ShortlistTray';
 
@@ -748,7 +749,7 @@ export function JugadoresClientView({
                 <React.Fragment key={p.id}>
                 <div
                   data-testid={`player-card-${p.id}`}
-                  className={`rounded-none border p-6 hover:bg-[#161D1A] transition-colors flex flex-col justify-between group ${
+                  className={`jl-card-cq rounded-none border p-4 sm:p-6 hover:bg-[#161D1A] transition-colors flex flex-col justify-between group ${
                     p.is_featured
                       ? 'border-[#22C55E]/55 bg-[#131B17] hover:border-[#22C55E]'
                       : 'border-white/[0.09] bg-[#121715] hover:border-white/[0.22]'
@@ -883,17 +884,17 @@ export function JugadoresClientView({
 
                   {/* Footer con Privacidad de Contacto (CA 7.1.2 & CA 7.2.1) */}
                   <div className="mt-5 pt-4 border-t border-white/[0.09] space-y-2.5">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="jl-card-actions">
                       <Link
                         href={`/perfil/${p.id}`}
-                        className={`px-4 py-2.5 rounded-none text-xs flex-1 inline-flex items-center justify-center gap-1.5 transition-colors ${
+                        className={`jl-card-action-grow px-3.5 py-2.5 rounded-none text-xs inline-flex items-center justify-center gap-1.5 transition-colors ${
                           p.can_view_contact && waUrl
                             ? 'border border-white/[0.14] bg-[#0E1311] hover:bg-[#161D1A] hover:border-white/[0.28] text-[#ECEAE4] font-semibold'
                             : 'bg-[#22C55E] hover:bg-[#1EA952] text-[#0A0D0C] font-bold'
                         }`}
                       >
-                        <Eye className="w-3.5 h-3.5" />
-                        <span>{tx('Ver ficha', 'View profile')}</span>
+                        <Eye className="w-3.5 h-3.5 shrink-0" />
+                        <span className="truncate">{tx('Ver ficha', 'View profile')}</span>
                       </Link>
 
                       <ShortlistToggleButton
@@ -908,9 +909,9 @@ export function JugadoresClientView({
                           target="_blank"
                           rel="noopener noreferrer"
                           data-testid={`btn-whatsapp-${p.id}`}
-                          className="px-4 py-2.5 rounded-none bg-[#22C55E] hover:bg-[#1EA952] text-[#0A0D0C] font-bold text-xs flex-1 inline-flex items-center justify-center gap-1.5 transition-colors"
+                          className="jl-card-action-wide jl-card-action-grow px-3.5 py-2.5 rounded-none bg-[#22C55E] hover:bg-[#1EA952] text-[#0A0D0C] font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors"
                         >
-                          <MessageCircle className="w-3.5 h-3.5" />
+                          <MessageCircle className="w-3.5 h-3.5 shrink-0" />
                           <span>WhatsApp</span>
                         </a>
                       ) : null}
@@ -947,55 +948,15 @@ export function JugadoresClientView({
 
         {/* DT-19: Controles de Paginación Server-Side */}
         {!loading && total > 0 && (
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#121715] border border-white/[0.09] rounded-none px-5 py-4 text-[#ECEAE4]">
-            <span className="text-xs text-[#A0A8A3] tabular-nums">
-              {tx('Página', 'Page')} <strong className="text-[#ECEAE4]">{page}</strong> {tx('de', 'of')}{' '}
-              <strong className="text-[#ECEAE4]">{totalPages}</strong> ({total}{' '}
-              {total === 1 ? tx('futbolista', 'player') : tx('futbolistas', 'players')} · {PAGE_SIZE}{' '}
-              {tx('por página', 'per page')})
-            </span>
-            <div className="flex items-center gap-1.5 flex-wrap justify-center">
-              <button
-                type="button"
-                disabled={page <= 1}
-                onClick={() => {
-                  setPage((p) => Math.max(1, p - 1));
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="px-3.5 py-2 rounded-none border border-white/[0.14] bg-[#0E1311] hover:bg-[#161D1A] hover:border-white/[0.25] text-[#ECEAE4] text-xs font-semibold transition-colors disabled:opacity-40 cursor-pointer"
-              >
-                {tx('Anterior', 'Previous')}
-              </button>
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((pNum) => (
-                <button
-                  key={pNum}
-                  type="button"
-                  onClick={() => {
-                    setPage(pNum);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className={`w-9 h-9 rounded-none text-xs tabular-nums font-semibold transition-colors cursor-pointer ${
-                    pNum === page
-                      ? 'bg-[#22C55E] text-[#0A0D0C] font-bold'
-                      : 'bg-[#0E1311] text-[#A0A8A3] border border-white/[0.12] hover:border-white/[0.25] hover:text-[#ECEAE4]'
-                  }`}
-                >
-                  {pNum}
-                </button>
-              ))}
-              <button
-                type="button"
-                disabled={page >= totalPages}
-                onClick={() => {
-                  setPage((p) => Math.min(totalPages, p + 1));
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="px-3.5 py-2 rounded-none border border-white/[0.14] bg-[#0E1311] hover:bg-[#161D1A] hover:border-white/[0.25] text-[#ECEAE4] text-xs font-semibold transition-colors disabled:opacity-40 cursor-pointer"
-              >
-                {tx('Siguiente', 'Next')}
-              </button>
-            </div>
-          </div>
+          <ResponsivePagination
+            page={page}
+            totalPages={totalPages}
+            totalItems={total}
+            pageSize={PAGE_SIZE}
+            itemLabelSingular={tx('futbolista', 'player')}
+            itemLabelPlural={tx('futbolistas', 'players')}
+            onPageChange={setPage}
+          />
         )}
 
         {!loading && players.length > 0 && <AdSlot format="horizontal" />}

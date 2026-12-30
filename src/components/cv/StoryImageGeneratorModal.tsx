@@ -344,8 +344,8 @@ export function StoryImageGeneratorModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
-      <div className="bg-[#121715] text-[#ECEAE4] border border-white/[0.12] rounded-none w-full max-w-lg flex flex-col max-h-[95vh] overflow-hidden">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-6">
+      <div className="bg-[#121715] text-[#ECEAE4] border border-white/[0.12] rounded-none w-full max-w-lg flex flex-col max-h-[94dvh] overflow-hidden">
         {/* Cabecera */}
         <div className="p-4 sm:p-5 border-b border-white/[0.09] bg-[#0E1311] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -375,10 +375,10 @@ export function StoryImageGeneratorModal({
         </div>
 
         {/* Previsualización del lienzo en pantalla */}
-        <div className="overflow-y-auto p-6 flex flex-col items-center justify-center bg-[#0A0D0C]">
+        <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 flex flex-col items-center justify-center bg-[#0A0D0C]">
           <canvas ref={canvasRef} className="hidden" />
 
-          <div className="relative w-[270px] h-[480px] rounded-none border border-white/[0.18] bg-[#0A0D0C] overflow-hidden flex items-center justify-center">
+          <div className="relative w-[min(260px,68vw)] aspect-[9/16] max-h-[54dvh] rounded-none border border-white/[0.18] bg-[#0A0D0C] overflow-hidden flex items-center justify-center">
             {isGenerating || !previewUrl ? (
               <div className="flex flex-col items-center gap-2 text-[#A0A8A3]">
                 <Loader2 className="w-6 h-6 animate-spin text-[#22C55E]" />

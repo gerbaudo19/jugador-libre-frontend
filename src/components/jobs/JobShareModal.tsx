@@ -86,7 +86,7 @@ export function JobShareModal({ isOpen, onClose, job, isPostCreation = false }: 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-lg bg-[#121715] border border-white/[0.12] text-[#ECEAE4] rounded-none p-6 sm:p-7 space-y-6 max-h-[90vh] overflow-y-auto">
+      <div className="relative w-full max-w-lg bg-[#121715] border border-white/[0.12] text-[#ECEAE4] rounded-none p-6 sm:p-7 space-y-6 max-h-[92dvh] overflow-y-auto">
         {/* Close Button */}
         <button
           onClick={onClose}

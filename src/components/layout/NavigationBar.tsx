@@ -26,6 +26,7 @@ export function NavigationBar() {
   const [unreadCount, setUnreadCount] = useState(0);
   const [isBellOpen, setIsBellOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [navTheme, setNavTheme] = useState<'dark' | 'light'>('dark');
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -91,13 +92,30 @@ export function NavigationBar() {
   }, [pathname]);
 
   useEffect(() => {
+    setIsMobileMenuOpen(false);
+    setOpenDropdown(null);
+    setIsBellOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 768) {
+      if (window.innerWidth >= 1280) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpenDropdown(null);
+        setIsBellOpen(false);
         setIsMobileMenuOpen(false);
       }
     };
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const handleMarkAllRead = async () => {
@@ -159,11 +177,11 @@ export function NavigationBar() {
 
   return (
     <header className={headerClasses}>
-      <div className="jl-wrap h-16 sm:h-[4.25rem] flex items-center justify-between gap-4 lg:gap-6">
+      <div className="jl-wrap h-16 sm:h-[4.25rem] flex items-center justify-between gap-2 sm:gap-4 lg:gap-6">
         {/* WORDMARK UNIFICADO EN TODAS LAS VISTAS */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 shrink-0 group focus:outline-none"
+          className="inline-flex items-center gap-2 sm:gap-2.5 shrink-0 group focus:outline-none"
         >
           <span
             className={`w-2 h-2 transition-colors duration-300 ${
@@ -171,25 +189,45 @@ export function NavigationBar() {
             }`}
             aria-hidden="true"
           />
-          <span className="jl-display uppercase font-bold text-[1.2rem] sm:text-[1.3rem] tracking-[-0.025em] leading-none">
+          <span className="jl-display uppercase font-bold text-[1.05rem] sm:text-[1.3rem] tracking-[-0.025em] leading-none whitespace-nowrap">
             Jugador Libre
           </span>
         </Link>
 
-        {/* NAVEGACIÓN CENTRAL EDITORIAL */}
+        {/* NAVEGACIÓN CENTRAL EDITORIAL (ESCRITORIO AMPLIO >= 1280px SIN COLISIÓN) */}
         <nav
-          className="hidden md:flex items-center gap-5 lg:gap-7"
+          className="hidden xl:flex items-center gap-5 2xl:gap-7"
           aria-label={tx('Navegación principal', 'Main navigation')}
+          onMouseLeave={() => setOpenDropdown(null)}
         >
-          <div className="relative group flex items-center">
+          <div className="relative group flex items-center gap-0.5">
             <Link
               href="/empleos"
-              className={`${linkItemClass('/empleos')} flex items-center gap-1`}
+              aria-current={pathname === '/empleos' ? 'page' : undefined}
+              className={linkItemClass('/empleos')}
             >
               <span>{tx('Convocatorias', 'Trials & Jobs')}</span>
-              <ChevronDown className="w-3.5 h-3.5 opacity-60 group-hover:rotate-180 transition-transform" />
             </Link>
-            <div className="absolute left-0 top-full pt-2 w-60 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-150 z-50">
+            <button
+              type="button"
+              aria-label={tx('Submenú de convocatorias', 'Trials submenu')}
+              aria-expanded={openDropdown === 'empleos'}
+              onClick={() => setOpenDropdown((v) => (v === 'empleos' ? null : 'empleos'))}
+              className="p-1 opacity-70 hover:opacity-100 cursor-pointer"
+            >
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform ${
+                  openDropdown === 'empleos' ? 'rotate-180' : 'group-hover:rotate-180'
+                }`}
+              />
+            </button>
+            <div
+              className={`absolute left-0 top-full pt-2 w-60 transition-all duration-150 z-50 ${
+                openDropdown === 'empleos'
+                  ? 'opacity-100 pointer-events-auto'
+                  : 'opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto'
+              }`}
+            >
               <div
                 className={`rounded-sm border shadow-xl py-1.5 ${
                   isLightBar
@@ -205,6 +243,7 @@ export function NavigationBar() {
                   <Link
                     key={item.type}
                     href={`/empleos?offerType=${item.type}`}
+                    onClick={() => setOpenDropdown(null)}
                     className={`block px-4 py-2 text-[13px] font-medium transition-colors ${
                       isLightBar ? 'hover:bg-[#111614]/5' : 'hover:bg-white/5'
                     }`}
@@ -215,15 +254,34 @@ export function NavigationBar() {
               </div>
             </div>
           </div>
-          <div className="relative group flex items-center">
+          <div className="relative group flex items-center gap-0.5">
             <Link
               href="/jugadores"
-              className={`${linkItemClass('/jugadores')} flex items-center gap-1`}
+              aria-current={pathname === '/jugadores' ? 'page' : undefined}
+              className={linkItemClass('/jugadores')}
             >
               <span>{tx('Jugadores', 'Players')}</span>
-              <ChevronDown className="w-3.5 h-3.5 opacity-60 group-hover:rotate-180 transition-transform" />
             </Link>
-            <div className="absolute left-0 top-full pt-2 w-60 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-150 z-50">
+            <button
+              type="button"
+              aria-label={tx('Submenú de jugadores', 'Players submenu')}
+              aria-expanded={openDropdown === 'jugadores'}
+              onClick={() => setOpenDropdown((v) => (v === 'jugadores' ? null : 'jugadores'))}
+              className="p-1 opacity-70 hover:opacity-100 cursor-pointer"
+            >
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform ${
+                  openDropdown === 'jugadores' ? 'rotate-180' : 'group-hover:rotate-180'
+                }`}
+              />
+            </button>
+            <div
+              className={`absolute left-0 top-full pt-2 w-60 transition-all duration-150 z-50 ${
+                openDropdown === 'jugadores'
+                  ? 'opacity-100 pointer-events-auto'
+                  : 'opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto'
+              }`}
+            >
               <div
                 className={`rounded-sm border shadow-xl py-1.5 ${
                   isLightBar
@@ -233,6 +291,7 @@ export function NavigationBar() {
               >
                 <Link
                   href="/jugadores"
+                  onClick={() => setOpenDropdown(null)}
                   className={`block px-4 py-2 text-[13px] font-medium transition-colors ${
                     isLightBar ? 'hover:bg-[#111614]/5' : 'hover:bg-white/5'
                   }`}
@@ -241,6 +300,7 @@ export function NavigationBar() {
                 </Link>
                 <Link
                   href="/jugadoras"
+                  onClick={() => setOpenDropdown(null)}
                   className={`block px-4 py-2 text-[13px] font-medium transition-colors ${
                     isLightBar
                       ? 'hover:bg-[#111614]/5 text-[#15803D]'
@@ -252,15 +312,36 @@ export function NavigationBar() {
               </div>
             </div>
           </div>
-          <div className="relative group flex items-center">
+          <div className="relative group flex items-center gap-0.5">
             <Link
               href="/profesionales"
-              className={`${linkItemClass('/profesionales')} flex items-center gap-1`}
+              aria-current={pathname === '/profesionales' ? 'page' : undefined}
+              className={linkItemClass('/profesionales')}
             >
               <span>{tx('Cuerpo técnico', 'Coaching Staff')}</span>
-              <ChevronDown className="w-3.5 h-3.5 opacity-60 group-hover:rotate-180 transition-transform" />
             </Link>
-            <div className="absolute left-0 top-full pt-2 w-60 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-150 z-50">
+            <button
+              type="button"
+              aria-label={tx('Submenú de cuerpo técnico', 'Coaching staff submenu')}
+              aria-expanded={openDropdown === 'profesionales'}
+              onClick={() =>
+                setOpenDropdown((v) => (v === 'profesionales' ? null : 'profesionales'))
+              }
+              className="p-1 opacity-70 hover:opacity-100 cursor-pointer"
+            >
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform ${
+                  openDropdown === 'profesionales' ? 'rotate-180' : 'group-hover:rotate-180'
+                }`}
+              />
+            </button>
+            <div
+              className={`absolute left-0 top-full pt-2 w-60 transition-all duration-150 z-50 ${
+                openDropdown === 'profesionales'
+                  ? 'opacity-100 pointer-events-auto'
+                  : 'opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto'
+              }`}
+            >
               <div
                 className={`rounded-sm border shadow-xl py-1.5 ${
                   isLightBar
@@ -278,6 +359,7 @@ export function NavigationBar() {
                   <Link
                     key={dept.id}
                     href={`/profesionales?departamento=${dept.id}`}
+                    onClick={() => setOpenDropdown(null)}
                     className={`block px-4 py-2 text-[13px] font-medium transition-colors ${
                       isLightBar ? 'hover:bg-[#111614]/5' : 'hover:bg-white/5'
                     }`}
@@ -288,15 +370,34 @@ export function NavigationBar() {
               </div>
             </div>
           </div>
-          <div className="relative group flex items-center">
+          <div className="relative group flex items-center gap-0.5">
             <Link
               href="/clubes"
-              className={`${linkItemClass('/clubes')} flex items-center gap-1`}
+              aria-current={pathname === '/clubes' ? 'page' : undefined}
+              className={linkItemClass('/clubes')}
             >
               <span>{tx('Clubes', 'Clubs')}</span>
-              <ChevronDown className="w-3.5 h-3.5 opacity-60 group-hover:rotate-180 transition-transform" />
             </Link>
-            <div className="absolute left-0 top-full pt-2 w-56 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-150 z-50">
+            <button
+              type="button"
+              aria-label={tx('Submenú de clubes', 'Clubs submenu')}
+              aria-expanded={openDropdown === 'clubes'}
+              onClick={() => setOpenDropdown((v) => (v === 'clubes' ? null : 'clubes'))}
+              className="p-1 opacity-70 hover:opacity-100 cursor-pointer"
+            >
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform ${
+                  openDropdown === 'clubes' ? 'rotate-180' : 'group-hover:rotate-180'
+                }`}
+              />
+            </button>
+            <div
+              className={`absolute left-0 top-full pt-2 w-56 transition-all duration-150 z-50 ${
+                openDropdown === 'clubes'
+                  ? 'opacity-100 pointer-events-auto'
+                  : 'opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto'
+              }`}
+            >
               <div
                 className={`rounded-sm border shadow-xl py-1.5 ${
                   isLightBar
@@ -306,6 +407,7 @@ export function NavigationBar() {
               >
                 <Link
                   href="/clubes"
+                  onClick={() => setOpenDropdown(null)}
                   className={`block px-4 py-2 text-[13px] font-medium transition-colors ${
                     isLightBar ? 'hover:bg-[#111614]/5' : 'hover:bg-white/5'
                   }`}
@@ -314,6 +416,7 @@ export function NavigationBar() {
                 </Link>
                 <Link
                   href="/para-clubes"
+                  onClick={() => setOpenDropdown(null)}
                   className={`block px-4 py-2 text-[13px] font-medium transition-colors ${
                     isLightBar
                       ? 'hover:bg-[#111614]/5 text-[#15803D]'
@@ -325,16 +428,24 @@ export function NavigationBar() {
               </div>
             </div>
           </div>
-          <Link href="/articulos" className={linkItemClass('/articulos')}>
+          <Link
+            href="/articulos"
+            aria-current={pathname === '/articulos' ? 'page' : undefined}
+            className={linkItemClass('/articulos')}
+          >
             {tx('Editorial', 'Editorial')}
           </Link>
-          <Link href="/publicitar" className={linkItemClass('/publicitar')}>
+          <Link
+            href="/publicitar"
+            aria-current={pathname === '/publicitar' ? 'page' : undefined}
+            className={linkItemClass('/publicitar')}
+          >
             {tx('Publicitar', 'Advertise')}
           </Link>
         </nav>
 
-        {/* ACCIONES DERECHA DESKTOP */}
-        <div className="hidden md:flex items-center gap-2.5 lg:gap-3 shrink-0">
+        {/* ACCIONES DERECHA DESKTOP (>= 1280px) */}
+        <div className="hidden xl:flex items-center gap-2.5 shrink-0">
           {!isAuthenticated && <LanguageSwitcher lightSurface={isLightBar} />}
 
           {isAuthenticated ? (
@@ -624,101 +735,149 @@ export function NavigationBar() {
           )}
         </div>
 
-        {/* ACCIONES MÓVILES */}
-        <div className="flex md:hidden items-center gap-2">
-          <LanguageSwitcher lightSurface={isLightBar} />
+        {/* ACCIONES MÓVILES Y TABLETS (< 1280px) */}
+        <div className="flex xl:hidden items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <LanguageSwitcher lightSurface={isLightBar} className="hidden sm:inline-flex" />
 
           {!isAuthenticated && (
-            <Link
-              href="/registro"
-              className={`h-8 px-3 inline-flex items-center justify-center text-xs font-semibold transition-colors ${
-                isLightBar
-                  ? 'bg-[#111614] text-[#F4F2EC]'
-                  : 'bg-[#ECEAE4] text-[#0A0D0C]'
-              }`}
-            >
-              {tx('Crear ficha', 'Join')}
-            </Link>
+            <>
+              <Link
+                href="/login"
+                className={`hidden sm:inline-flex h-9 px-3 items-center justify-center text-xs font-medium transition-opacity ${
+                  isLightBar
+                    ? 'text-[#111614]/80 hover:text-[#111614]'
+                    : 'text-[#ECEAE4]/82 hover:text-[#ECEAE4]'
+                }`}
+              >
+                {tx('Ingresar', 'Sign In')}
+              </Link>
+              <Link
+                href="/registro"
+                className={`h-9 px-2.5 sm:px-3.5 inline-flex items-center justify-center text-xs font-semibold whitespace-nowrap transition-colors ${
+                  isLightBar
+                    ? 'bg-[#111614] text-[#F4F2EC]'
+                    : 'bg-[#ECEAE4] text-[#0A0D0C]'
+                }`}
+              >
+                {tx('Crear ficha', 'Join')}
+              </Link>
+            </>
           )}
 
           {isAuthenticated && (
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => {
-                  setIsBellOpen((v) => !v);
-                  if (!isBellOpen) loadNotifications();
-                }}
-                className={`w-9 h-9 flex items-center justify-center transition-all relative ${
-                  isLightBar
-                    ? 'bg-[#E4E1D8] text-[#111614]'
-                    : 'bg-white/10 text-[#ECEAE4]'
-                }`}
-                aria-label={tx('Ver notificaciones', 'View notifications')}
-              >
-                <Bell className="w-4 h-4" />
-                {unreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">
-                    {unreadCount > 9 ? '9+' : unreadCount}
-                  </span>
-                )}
-              </button>
-
-              {isBellOpen && (
-                <div className="fixed inset-x-4 top-18 bg-[#121715] border border-white/15 shadow-2xl z-50 overflow-hidden max-w-sm mx-auto text-white">
-                  <div className="px-4 py-3 bg-[#0A0D0C] border-b border-white/10 flex items-center justify-between">
-                    <span className="font-semibold text-white text-xs">
-                      {tx(
-                        `Notificaciones (${unreadCount} nuevas)`,
-                        `Notifications (${unreadCount} new)`
-                      )}
-                    </span>
-                    {unreadCount > 0 && (
-                      <button
-                        type="button"
-                        onClick={handleMarkAllRead}
-                        className="text-xs text-[#22C55E] hover:underline font-medium"
-                      >
-                        {tx('Leer todas', 'Mark all read')}
-                      </button>
-                    )}
-                  </div>
-                  <div className="max-h-64 overflow-y-auto divide-y divide-white/10">
-                    {notifications.length > 0 ? (
-                      notifications.map((n) => (
-                        <div key={n.id} className="p-3 text-xs">
-                          <div className="font-semibold text-white">{n.title}</div>
-                          <p className="text-xs text-[#A0A8A3] mt-0.5">{n.message}</p>
-                          {n.link && (
-                            <Link
-                              href={n.link}
-                              onClick={() => {
-                                handleMarkSingleRead(n.id);
-                                setIsBellOpen(false);
-                              }}
-                              className="text-xs font-medium text-[#22C55E] block mt-1.5"
-                            >
-                              {tx('Ver detalle →', 'View details →')}
-                            </Link>
-                          )}
-                        </div>
-                      ))
-                    ) : (
-                      <div className="p-6 text-center text-xs text-[#A0A8A3]">
-                        {tx('No tienes notificaciones pendientes.', 'No pending notifications.')}
-                      </div>
-                    )}
-                  </div>
-                </div>
+            <>
+              {user?.role === 'scout' ? (
+                <Link
+                  href="/empleos/nueva"
+                  className="hidden sm:inline-flex h-9 px-3.5 items-center justify-center text-xs font-semibold bg-[#22C55E] text-[#0A0D0C] whitespace-nowrap"
+                >
+                  {tx('Publicar búsqueda', 'Post Trial')}
+                </Link>
+              ) : user?.role === 'admin' ? (
+                <Link
+                  href="/admin"
+                  className={`hidden sm:inline-flex h-9 px-3.5 items-center justify-center text-xs font-semibold whitespace-nowrap ${
+                    isLightBar ? 'bg-[#111614] text-[#F4F2EC]' : 'bg-[#ECEAE4] text-[#0A0D0C]'
+                  }`}
+                >
+                  {tx('Panel Admin', 'Admin Panel')}
+                </Link>
+              ) : user?.role === 'advertiser' ? (
+                <Link
+                  href="/publicitar?tab=panel"
+                  className="hidden sm:inline-flex h-9 px-3.5 items-center justify-center text-xs font-semibold bg-[#22C55E] text-[#0A0D0C] whitespace-nowrap"
+                >
+                  {tx('Mi panel', 'My Ads')}
+                </Link>
+              ) : (
+                <Link
+                  href={user?.role === 'staff' ? '/wizard/staff' : '/wizard/ficha-tecnica'}
+                  className={`hidden sm:inline-flex h-9 px-3.5 items-center justify-center text-xs font-semibold whitespace-nowrap ${
+                    isLightBar ? 'bg-[#111614] text-[#F4F2EC]' : 'bg-[#ECEAE4] text-[#0A0D0C]'
+                  }`}
+                >
+                  {tx('Mi ficha', 'My Profile')}
+                </Link>
               )}
-            </div>
+
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsBellOpen((v) => !v);
+                    if (!isBellOpen) loadNotifications();
+                  }}
+                  className={`jl-touch-hit w-9 h-9 flex items-center justify-center transition-all relative ${
+                    isLightBar
+                      ? 'bg-[#E4E1D8] text-[#111614]'
+                      : 'bg-white/10 text-[#ECEAE4]'
+                  }`}
+                  aria-label={tx('Ver notificaciones', 'View notifications')}
+                >
+                  <Bell className="w-4 h-4" />
+                  {unreadCount > 0 && (
+                    <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">
+                      {unreadCount > 9 ? '9+' : unreadCount}
+                    </span>
+                  )}
+                </button>
+
+                {isBellOpen && (
+                  <div className="fixed inset-x-3 sm:inset-x-auto sm:right-6 top-[4.25rem] sm:w-96 bg-[#121715] border border-white/15 shadow-2xl z-50 overflow-hidden max-w-md mx-auto sm:mx-0 text-white">
+                    <div className="px-4 py-3 bg-[#0A0D0C] border-b border-white/10 flex items-center justify-between">
+                      <span className="font-semibold text-white text-xs">
+                        {tx(
+                          `Notificaciones (${unreadCount} nuevas)`,
+                          `Notifications (${unreadCount} new)`
+                        )}
+                      </span>
+                      {unreadCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={handleMarkAllRead}
+                          className="text-xs text-[#22C55E] hover:underline font-medium"
+                        >
+                          {tx('Leer todas', 'Mark all read')}
+                        </button>
+                      )}
+                    </div>
+                    <div className="max-h-[min(18rem,calc(100dvh-8.5rem))] overflow-y-auto divide-y divide-white/10">
+                      {notifications.length > 0 ? (
+                        notifications.map((n) => (
+                          <div key={n.id} className="p-3 text-xs">
+                            <div className="font-semibold text-white">{n.title}</div>
+                            <p className="text-xs text-[#A0A8A3] mt-0.5">{n.message}</p>
+                            {n.link && (
+                              <Link
+                                href={n.link}
+                                onClick={() => {
+                                  handleMarkSingleRead(n.id);
+                                  setIsBellOpen(false);
+                                }}
+                                className="text-xs font-medium text-[#22C55E] block mt-1.5"
+                              >
+                                {tx('Ver detalle →', 'View details →')}
+                              </Link>
+                            )}
+                          </div>
+                        ))
+                      ) : (
+                        <div className="p-6 text-center text-xs text-[#A0A8A3]">
+                          {tx('No tienes notificaciones pendientes.', 'No pending notifications.')}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </>
           )}
 
           <button
             type="button"
             data-testid="mobile-menu-toggle"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className={`h-9 px-3 inline-flex items-center justify-center text-xs font-medium transition-colors ${
+            className={`jl-touch-hit h-9 px-3 inline-flex items-center justify-center text-xs font-medium transition-colors cursor-pointer ${
               isLightBar
                 ? 'bg-[#E4E1D8] text-[#111614]'
                 : 'bg-white/12 text-[#ECEAE4]'
@@ -737,13 +896,19 @@ export function NavigationBar() {
         </div>
       </div>
 
-      {/* MENÚ DESPLEGABLE MÓVIL UNIFICADO */}
+      {/* MENÚ DESPLEGABLE MÓVIL Y TABLET UNIFICADO */}
       {isMobileMenuOpen && (
-        <div className="md:hidden border-t border-white/10 bg-[#0A0D0C] shadow-2xl text-[#ECEAE4]">
+        <div className="xl:hidden border-t border-white/10 bg-[#0A0D0C] shadow-2xl text-[#ECEAE4]">
           <nav
-            className="px-5 py-6 space-y-4 max-h-[calc(100vh-4rem)] overflow-y-auto"
+            className="px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] space-y-4 max-h-[calc(100dvh-4rem)] overflow-y-auto max-w-2xl mx-auto"
             aria-label={tx('Navegación móvil', 'Mobile navigation')}
           >
+            <div className="flex sm:hidden items-center justify-between pb-3 border-b border-white/10">
+              <span className="text-xs font-mono uppercase tracking-wider text-[#A0A8A3]">
+                {tx('Idioma', 'Language')}
+              </span>
+              <LanguageSwitcher />
+            </div>
             {isAuthenticated && user && (
               <div className="p-3 bg-[#131917] flex items-center justify-between">
                 <Link

@@ -501,7 +501,7 @@ export default function AdminPublicidadPage() {
 
           <form
             onSubmit={handleManualCreate}
-            className="bg-[#121715] border border-white/[0.1] p-5 grid grid-cols-1 sm:grid-cols-6 gap-3 items-end"
+            className="bg-[#121715] border border-white/[0.1] p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end"
           >
             <div>
               <label className="block text-[10px] font-mono uppercase text-[#A0A8A3] mb-1">
@@ -620,7 +620,12 @@ export default function AdminPublicidadPage() {
             </div>
           </div>
 
-          <div className="bg-[#121715] border border-white/[0.1] overflow-x-auto">
+          <div
+            role="region"
+            tabIndex={0}
+            aria-label="Tabla de campañas publicitarias"
+            className="jl-table-cq bg-[#121715] border border-white/[0.1] overflow-x-auto"
+          >
             {filteredCampaigns.length === 0 ? (
               <div className="p-8 text-center text-xs font-mono text-[#6D7671]">
                 {campaigns.length === 0
@@ -628,7 +633,7 @@ export default function AdminPublicidadPage() {
                   : 'No hay campañas que coincidan con el filtro o búsqueda actual.'}
               </div>
             ) : (
-              <table className="w-full text-left border-collapse text-xs">
+              <table className="jl-responsive-table w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="border-b border-white/[0.08] bg-[#0A0D0C] text-[10px] font-mono uppercase text-[#6D7671]">
                     <th className="py-3 px-4">Código</th>
@@ -648,12 +653,12 @@ export default function AdminPublicidadPage() {
                     const statusLabel = CAMPAIGN_STATUS_LABELS[c.status] || c.status;
                     return (
                       <tr key={c.id} className="hover:bg-[#161D1A] transition-colors group">
-                        <td className="py-3 px-4 font-mono font-bold text-[#22C55E] whitespace-nowrap">
+                        <td data-label="Código" className="py-3 px-4 font-mono font-bold text-[#22C55E] whitespace-nowrap">
                           <Link href={`/admin/publicidad/${c.id}`} className="block">
                             {c.accessCode}
                           </Link>
                         </td>
-                        <td className="py-3 px-4">
+                        <td data-label="Comprador" className="py-3 px-4">
                           <Link href={`/admin/publicidad/${c.id}`} className="block">
                             <div className="font-bold text-[#ECEAE4] group-hover:text-[#22C55E] transition-colors">
                               {c.advertiserName}
@@ -661,7 +666,7 @@ export default function AdminPublicidadPage() {
                             <div className="text-[11px] text-[#A0A8A3]">{c.advertiserEmail}</div>
                           </Link>
                         </td>
-                        <td className="py-3 px-4 whitespace-nowrap">
+                        <td data-label="Plan / Sección" className="py-3 px-4 whitespace-nowrap">
                           <Link href={`/admin/publicidad/${c.id}`} className="block">
                             <div className="text-[#ECEAE4]">
                               {c.placementTier === 'banner_premium'
@@ -673,12 +678,12 @@ export default function AdminPublicidadPage() {
                             </div>
                           </Link>
                         </td>
-                        <td className="py-3 px-4 font-bold text-[#ECEAE4] tabular-nums whitespace-nowrap">
+                        <td data-label="Monto" className="py-3 px-4 font-bold text-[#ECEAE4] tabular-nums whitespace-nowrap">
                           <Link href={`/admin/publicidad/${c.id}`} className="block">
                             ${c.amountArs.toLocaleString('es-AR')} ARS
                           </Link>
                         </td>
-                        <td className="py-3 px-4 whitespace-nowrap">
+                        <td data-label="Pago" className="py-3 px-4 whitespace-nowrap">
                           <Link href={`/admin/publicidad/${c.id}`} className="block">
                             <span
                               className={`inline-block px-2 py-0.5 border font-mono text-[10px] uppercase font-bold ${paymentMeta.className}`}
@@ -687,19 +692,19 @@ export default function AdminPublicidadPage() {
                             </span>
                           </Link>
                         </td>
-                        <td className="py-3 px-4 whitespace-nowrap">
+                        <td data-label="Estado" className="py-3 px-4 whitespace-nowrap">
                           <Link href={`/admin/publicidad/${c.id}`} className="block">
                             <span className="inline-block px-2 py-0.5 bg-[#0A0D0C] border border-white/[0.1] font-mono text-[10px] uppercase text-[#ECEAE4]">
                               {statusLabel}
                             </span>
                           </Link>
                         </td>
-                        <td className="py-3 px-4 font-mono text-[11px] text-[#A0A8A3] whitespace-nowrap">
+                        <td data-label="Fecha" className="py-3 px-4 font-mono text-[11px] text-[#A0A8A3] whitespace-nowrap">
                           <Link href={`/admin/publicidad/${c.id}`} className="block">
                             {new Date(c.createdAt).toLocaleDateString('es-AR')}
                           </Link>
                         </td>
-                        <td className="py-3 px-4 text-right whitespace-nowrap">
+                        <td data-label="Acción" className="py-3 px-4 text-right whitespace-nowrap">
                           <Link
                             href={`/admin/publicidad/${c.id}`}
                             className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#0A0D0C] border border-white/[0.14] group-hover:border-[#22C55E] text-[#ECEAE4] group-hover:text-[#22C55E] font-mono text-[11px] font-semibold transition-colors"
@@ -783,7 +788,7 @@ export default function AdminPublicidadPage() {
           {/* Otorgar Top 15 Manual / Cortesía */}
           <form
             onSubmit={handleManualBoostCreate}
-            className="bg-[#121715] border border-white/[0.1] p-5 grid grid-cols-1 sm:grid-cols-5 gap-3 items-end"
+            className="bg-[#121715] border border-white/[0.1] p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end"
           >
             <div>
               <label className="block text-[10px] font-mono uppercase text-[#A0A8A3] mb-1">
@@ -883,7 +888,12 @@ export default function AdminPublicidadPage() {
           </div>
 
           {/* Tabla de órdenes Top 15 */}
-          <div className="bg-[#121715] border border-white/[0.1] overflow-x-auto">
+          <div
+            role="region"
+            tabIndex={0}
+            aria-label="Tabla de destacados Top 15"
+            className="jl-table-cq bg-[#121715] border border-white/[0.1] overflow-x-auto"
+          >
             {filteredBoostOrders.length === 0 ? (
               <div className="p-8 text-center text-xs font-mono text-[#6D7671]">
                 {boostOrders.length === 0
@@ -891,7 +901,7 @@ export default function AdminPublicidadPage() {
                   : 'No hay destacados que coincidan con la búsqueda actual.'}
               </div>
             ) : (
-              <table className="w-full text-left border-collapse text-xs">
+              <table className="jl-responsive-table w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="border-b border-white/[0.08] bg-[#0A0D0C] text-[10px] font-mono uppercase text-[#6D7671]">
                     <th className="py-3 px-4">Código</th>
@@ -917,10 +927,10 @@ export default function AdminPublicidadPage() {
 
                     return (
                       <tr key={b.id} className="hover:bg-[#161D1A] transition-colors">
-                        <td className="py-3 px-4 font-mono font-bold text-[#22C55E] whitespace-nowrap">
+                        <td data-label="Código" className="py-3 px-4 font-mono font-bold text-[#22C55E] whitespace-nowrap">
                           {b.accessCode}
                         </td>
-                        <td className="py-3 px-4">
+                        <td data-label="Objetivo" className="py-3 px-4">
                           <Link
                             href={publicHref}
                             target="_blank"
@@ -930,14 +940,14 @@ export default function AdminPublicidadPage() {
                             <ExternalLink className="w-3 h-3 text-[#6D7671]" />
                           </Link>
                         </td>
-                        <td className="py-3 px-4 whitespace-nowrap font-mono text-[11px] text-[#ECEAE4]">
+                        <td data-label="Directorio" className="py-3 px-4 whitespace-nowrap font-mono text-[11px] text-[#ECEAE4]">
                           {BOOST_DIRECTORY_LABELS[b.directoryType].label}
                         </td>
-                        <td className="py-3 px-4">
+                        <td data-label="Comprador" className="py-3 px-4">
                           <div className="text-[#ECEAE4] font-medium">{b.buyerName}</div>
                           <div className="text-[11px] text-[#A0A8A3]">{b.buyerEmail}</div>
                         </td>
-                        <td className="py-3 px-4 whitespace-nowrap tabular-nums">
+                        <td data-label="Plan / Monto" className="py-3 px-4 whitespace-nowrap tabular-nums">
                           <div className="font-bold text-[#ECEAE4]">
                             ${b.amountArs.toLocaleString('es-AR')} ARS
                           </div>
@@ -945,7 +955,7 @@ export default function AdminPublicidadPage() {
                             {b.durationDays} días
                           </div>
                         </td>
-                        <td className="py-3 px-4 whitespace-nowrap">
+                        <td data-label="Pago" className="py-3 px-4 whitespace-nowrap">
                           <span
                             className={`inline-block px-2 py-0.5 border font-mono text-[10px] uppercase font-bold ${paymentMeta.className}`}
                           >
@@ -957,7 +967,7 @@ export default function AdminPublicidadPage() {
                             </div>
                           )}
                         </td>
-                        <td className="py-3 px-4 whitespace-nowrap font-mono text-[11px]">
+                        <td data-label="Vigencia" className="py-3 px-4 whitespace-nowrap font-mono text-[11px]">
                           {b.expiresAt ? (
                             <div>
                               <span

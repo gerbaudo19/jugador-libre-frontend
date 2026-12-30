@@ -12,6 +12,7 @@ import { getAvatarUrl } from '@/utils/avatar';
 import { cleanDisplayCity, sanitizeIsoDatesInText } from '@/utils/date';
 import { AvatarImage } from '../../components/common/AvatarImage';
 import { GeoLocationFilter } from '../../components/common/GeoLocationFilter';
+import { ResponsivePagination } from '../../components/common/ResponsivePagination';
 import { AdSlot } from '@/components/ads/AdSlot';
 import { ShortlistToggleButton, ShortlistTray } from '../../components/scouting/ShortlistTray';
 import {
@@ -268,7 +269,7 @@ export function ProfesionalesClientView({
       <div className="jl-wrap max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-6">
         {/* Selector Segmentado de Departamentos */}
         <div
-          className="flex items-center bg-[#121715] border border-white/[0.09] rounded-none overflow-x-auto scrollbar-none divide-x divide-white/[0.08]"
+          className="jl-scroll-strip flex items-center bg-[#121715] border border-white/[0.09] rounded-none overflow-x-auto no-scrollbar divide-x divide-white/[0.08]"
           role="tablist"
           aria-label={tx('Filtrar por departamento de staff', 'Filter by staff department')}
         >
@@ -572,13 +573,13 @@ export function ProfesionalesClientView({
                 <React.Fragment key={staff.id}>
                 <div
                   data-testid={`staff-card-${staff.id}`}
-                  className={`hover:bg-[#161D1A] border rounded-none overflow-hidden transition-colors flex flex-col justify-between group ${
+                  className={`jl-card-cq hover:bg-[#161D1A] border rounded-none overflow-hidden transition-colors flex flex-col justify-between group ${
                     staff.is_featured
                       ? 'bg-[#131B17] border-[#22C55E]/55 hover:border-[#22C55E]'
                       : 'bg-[#121715] border-white/[0.09] hover:border-white/[0.22]'
                   }`}
                 >
-                  <div className="p-6 space-y-4">
+                  <div className="p-4 sm:p-6 space-y-4">
                     {/* Header del profesional */}
                     <div className="flex items-start gap-3.5">
                       <div className="w-14 h-14 rounded-none overflow-hidden bg-[#0E1311] shrink-0 border border-white/[0.14] flex items-center justify-center">
@@ -737,14 +738,14 @@ export function ProfesionalesClientView({
                   </div>
 
                   {/* Footer de la Card */}
-                  <div className="px-6 py-4 bg-[#0E1311] border-t border-white/[0.09] flex items-center justify-between gap-2">
+                  <div className="px-4 sm:px-6 py-4 bg-[#0E1311] border-t border-white/[0.09] flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs text-[#A0A8A3] tabular-nums">
                       {staff.birth_date
                         ? tx(`${staff.age || ''} años`, `${staff.age || ''} yrs`)
                         : ''}
                     </span>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 ml-auto">
                       <ShortlistToggleButton
                         playerId={staff.id}
                         fullName={fullName}
@@ -752,7 +753,7 @@ export function ProfesionalesClientView({
                       />
                       <Link
                         href={`/perfil/${staff.id}`}
-                        className="px-4 py-2 rounded-none bg-[#22C55E] hover:bg-[#1EA952] text-[#0A0D0C] text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
+                        className="px-3.5 sm:px-4 py-2.5 rounded-none bg-[#22C55E] hover:bg-[#1EA952] text-[#0A0D0C] text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>{tx('Ver ficha', 'View profile')}</span>
@@ -781,55 +782,15 @@ export function ProfesionalesClientView({
 
         {/* Paginación Unificada */}
         {staffList.length > 0 && totalPages > 1 && (
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#121715] border border-white/[0.09] rounded-none px-5 py-4 text-[#ECEAE4]">
-            <span className="text-xs text-[#A0A8A3] tabular-nums">
-              {tx('Página', 'Page')} <strong className="text-[#ECEAE4]">{page}</strong> {tx('de', 'of')}{' '}
-              <strong className="text-[#ECEAE4]">{totalPages}</strong> ({total}{' '}
-              {total === 1 ? tx('profesional', 'professional') : tx('profesionales', 'professionals')} ·{' '}
-              {PAGE_SIZE} {tx('por página', 'per page')})
-            </span>
-            <div className="flex items-center gap-1.5 flex-wrap justify-center">
-              <button
-                type="button"
-                disabled={page <= 1}
-                onClick={() => {
-                  setPage((p) => Math.max(1, p - 1));
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="px-3.5 py-2 rounded-none border border-white/[0.14] bg-[#0E1311] hover:bg-[#161D1A] hover:border-white/[0.25] text-[#ECEAE4] text-xs font-semibold transition-colors disabled:opacity-40 cursor-pointer"
-              >
-                {tx('Anterior', 'Previous')}
-              </button>
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((pNum) => (
-                <button
-                  key={pNum}
-                  type="button"
-                  onClick={() => {
-                    setPage(pNum);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className={`w-9 h-9 rounded-none text-xs tabular-nums font-semibold transition-colors cursor-pointer ${
-                    pNum === page
-                      ? 'bg-[#22C55E] text-[#0A0D0C] font-bold'
-                      : 'bg-[#0E1311] text-[#A0A8A3] border border-white/[0.12] hover:border-white/[0.25] hover:text-[#ECEAE4]'
-                  }`}
-                >
-                  {pNum}
-                </button>
-              ))}
-              <button
-                type="button"
-                disabled={page >= totalPages}
-                onClick={() => {
-                  setPage((p) => Math.min(totalPages, p + 1));
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="px-3.5 py-2 rounded-none border border-white/[0.14] bg-[#0E1311] hover:bg-[#161D1A] hover:border-white/[0.25] text-[#ECEAE4] text-xs font-semibold transition-colors disabled:opacity-40 cursor-pointer"
-              >
-                {tx('Siguiente', 'Next')}
-              </button>
-            </div>
-          </div>
+          <ResponsivePagination
+            page={page}
+            totalPages={totalPages}
+            totalItems={total}
+            pageSize={PAGE_SIZE}
+            itemLabelSingular={tx('profesional', 'professional')}
+            itemLabelPlural={tx('profesionales', 'professionals')}
+            onPageChange={setPage}
+          />
         )}
 
         {!loading && staffList.length > 0 && <AdSlot format="horizontal" />}

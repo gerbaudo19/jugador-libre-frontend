@@ -71,7 +71,7 @@ export function CandidateDrawer({
       data-testid="candidate-drawer-backdrop"
     >
       <div
-        className="w-full max-w-2xl bg-[#121715] text-[#ECEAE4] h-full flex flex-col border-l border-white/[0.12] rounded-none animate-in slide-in-from-right duration-200"
+        className="w-full max-w-2xl bg-[#121715] text-[#ECEAE4] h-[100dvh] flex flex-col border-l border-white/[0.12] rounded-none animate-in slide-in-from-right duration-200"
         data-testid="candidate-drawer-content"
       >
         {/* Header */}

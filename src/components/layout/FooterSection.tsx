@@ -55,41 +55,41 @@ export function FooterSection() {
 
           <nav
             aria-label={tx('Enlaces del pie de página', 'Footer navigation')}
-            className="flex flex-wrap items-center gap-x-7 gap-y-2 font-medium text-[#A0A8A3]"
+            className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-7 gap-y-2.5 w-full md:w-auto font-medium text-[#A0A8A3]"
           >
-            <Link href="/empleos" className="hover:text-[#ECEAE4] transition-colors">
+            <Link href="/empleos" className="py-1 sm:py-0 hover:text-[#ECEAE4] transition-colors">
               {tx('Convocatorias', 'Trials & Jobs')}
             </Link>
-            <Link href="/jugadores" className="hover:text-[#ECEAE4] transition-colors">
+            <Link href="/jugadores" className="py-1 sm:py-0 hover:text-[#ECEAE4] transition-colors">
               {tx('Jugadores', 'Players')}
             </Link>
-            <Link href="/jugadoras" className="hover:text-[#ECEAE4] transition-colors">
+            <Link href="/jugadoras" className="py-1 sm:py-0 hover:text-[#ECEAE4] transition-colors">
               {tx('Jugadoras', 'Women Players')}
             </Link>
-            <Link href="/profesionales" className="hover:text-[#ECEAE4] transition-colors">
+            <Link href="/profesionales" className="py-1 sm:py-0 hover:text-[#ECEAE4] transition-colors">
               {tx('Cuerpo técnico', 'Coaching Staff')}
             </Link>
-            <Link href="/clubes" className="hover:text-[#ECEAE4] transition-colors">
+            <Link href="/clubes" className="py-1 sm:py-0 hover:text-[#ECEAE4] transition-colors">
               {tx('Clubes', 'Clubs')}
             </Link>
-            <Link href="/para-clubes" className="hover:text-[#ECEAE4] transition-colors">
+            <Link href="/para-clubes" className="py-1 sm:py-0 hover:text-[#ECEAE4] transition-colors">
               {tx('Para clubes', 'For Clubs')}
             </Link>
-            <Link href="/pruebas" className="hover:text-[#ECEAE4] transition-colors">
+            <Link href="/pruebas" className="py-1 sm:py-0 hover:text-[#ECEAE4] transition-colors">
               {tx('Países', 'By Country')}
             </Link>
-            <Link href="/articulos" className="hover:text-[#ECEAE4] transition-colors">
+            <Link href="/articulos" className="py-1 sm:py-0 hover:text-[#ECEAE4] transition-colors">
               {tx('Editorial', 'Editorial')}
             </Link>
-            <Link href="/nosotros" className="hover:text-[#ECEAE4] transition-colors">
+            <Link href="/nosotros" className="py-1 sm:py-0 hover:text-[#ECEAE4] transition-colors">
               {tx('Nosotros', 'About Us')}
             </Link>
-            <Link href="/ayuda" className="hover:text-[#ECEAE4] transition-colors">
+            <Link href="/ayuda" className="py-1 sm:py-0 hover:text-[#ECEAE4] transition-colors">
               {tx('Ayuda', 'Help')}
             </Link>
             <Link
               href="/publicitar"
-              className="text-[#22C55E] hover:text-[#ECEAE4] font-semibold transition-colors"
+              className="py-1 sm:py-0 text-[#22C55E] hover:text-[#ECEAE4] font-semibold transition-colors"
             >
               {tx('Publicitar', 'Advertise')}
             </Link>

@@ -257,8 +257,13 @@ export default async function GeoCountryTrialsPage({ params }: GeoCountryPagePro
               en: `Divisions, Trial Windows & Entry Requirements in ${hub.countryName.en}`,
             })}
           </h2>
-          <div className="bg-[#121715] border border-white/[0.1] overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+          <div
+            role="region"
+            tabIndex={0}
+            aria-labelledby="leagues-heading"
+            className="jl-table-cq bg-[#121715] border border-white/[0.1] overflow-x-auto"
+          >
+            <table className="jl-responsive-table w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr className="bg-[#0A0D0C] border-b border-white/[0.08] font-mono text-[11px] uppercase text-[#8A948E]">
                   <th className="py-3 px-4">
@@ -278,13 +283,22 @@ export default async function GeoCountryTrialsPage({ params }: GeoCountryPagePro
               <tbody className="divide-y divide-white/[0.06]">
                 {hub.leagues.map((row, idx) => (
                   <tr key={idx} className="hover:bg-[#161D1A]">
-                    <td className="py-3.5 px-4 font-semibold text-[#ECEAE4]">
+                    <td
+                      data-label={pickLocalized(locale, { es: 'División', en: 'Division' })}
+                      className="py-3.5 px-4 font-semibold text-[#ECEAE4]"
+                    >
                       {pickLocalized(locale, row.division)}
                     </td>
-                    <td className="py-3.5 px-4 text-[#22C55E] font-mono text-xs">
+                    <td
+                      data-label={pickLocalized(locale, { es: 'Ventanas', en: 'Windows' })}
+                      className="py-3.5 px-4 text-[#22C55E] font-mono text-xs"
+                    >
                       {pickLocalized(locale, row.window)}
                     </td>
-                    <td className="py-3.5 px-4 text-[#A0A8A3]">
+                    <td
+                      data-label={pickLocalized(locale, { es: 'Requisitos', en: 'Requirements' })}
+                      className="py-3.5 px-4 text-[#A0A8A3]"
+                    >
                       {pickLocalized(locale, row.requirements)}
                     </td>
                   </tr>

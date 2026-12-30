@@ -114,9 +114,9 @@ export function MaradonaScrollytelling() {
         currentP = targetP;
       }
 
-      // En celular el track mide 166% de su ventana (recorrido máx 39.75%);
-      // en pantallas >= 640px el track mide 225% (recorrido máx 55.5%).
-      const isMobile = window.innerWidth < 640;
+      // En celular vertical o pantalla baja horizontal (< 520px alto) el track mide 166% (recorrido máx 39.75%);
+      // en pantallas >= 640px con suficiente altura el track mide 225% (recorrido máx 55.5%).
+      const isMobile = window.innerWidth < 640 || window.innerHeight < 520;
       const maxPanPercent = isMobile ? 39.75 : 55.5;
       const panPercent = normalizedCameraCurve(currentP) * maxPanPercent;
       track.style.transform = `translate3d(0, -${panPercent.toFixed(3)}%, 0)`;

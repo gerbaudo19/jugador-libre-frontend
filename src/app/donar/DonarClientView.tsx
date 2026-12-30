@@ -74,7 +74,7 @@ function DonarFormContent() {
   };
 
   return (
-    <main className="min-h-[calc(100vh-4rem)] bg-[#0A0D0C] text-[#ECEAE4] flex items-center justify-center py-14 px-4 sm:px-6">
+    <main className="min-h-[calc(100dvh-4rem)] bg-[#0A0D0C] text-[#ECEAE4] flex items-center justify-center py-12 sm:py-14 px-4 sm:px-6">
       <div className="w-full max-w-lg bg-[#121715] text-[#ECEAE4] border border-white/10 rounded-none p-7 sm:p-10 space-y-7">
         {status === 'success' && (
           <div className="p-5 rounded-none bg-[#0A0D0C] border border-[#22C55E]/40 text-[#ECEAE4] text-sm space-y-2">

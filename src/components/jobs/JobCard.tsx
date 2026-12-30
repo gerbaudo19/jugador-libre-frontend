@@ -89,7 +89,7 @@ export function JobCard({ job, onShare, showActions = true }: JobCardProps) {
   return (
     <div
       data-testid={isJobFeatured ? 'job-card-featured' : undefined}
-      className={`group relative flex flex-col justify-between overflow-hidden rounded-none border p-6 hover:bg-[#161D1A] text-[#ECEAE4] transition-colors ${
+      className={`jl-card-cq group relative flex flex-col justify-between overflow-hidden rounded-none border p-4 sm:p-6 hover:bg-[#161D1A] text-[#ECEAE4] transition-colors ${
         isJobFeatured
           ? 'border-[#22C55E]/55 bg-[#131B17] hover:border-[#22C55E]'
           : 'border-white/[0.09] bg-[#121715] hover:border-white/[0.22]'

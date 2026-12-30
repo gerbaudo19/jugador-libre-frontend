@@ -98,8 +98,13 @@ export function ShortlistViewClient({ data }: { data: HydratedShortlistPayload }
 
         {/* Tabla Comparativa Rápida para Comisión Directiva */}
         {players.length > 0 && (
-          <section className="bg-[#121715] print:bg-white border border-white/[0.09] print:border-gray-300 overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs">
+          <div
+            role="region"
+            tabIndex={0}
+            aria-label={tx('Tabla comparativa de candidatos', 'Candidate comparison table')}
+            className="jl-table-cq bg-[#121715] print:bg-white border border-white/[0.09] print:border-gray-300 overflow-x-auto"
+          >
+            <table className="jl-responsive-table w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="border-b border-white/[0.08] print:border-gray-300 bg-[#0E1311] print:bg-gray-100 text-[10px] font-mono uppercase text-[#A0A8A3] print:text-gray-700">
                   <th className="py-3 px-4">#</th>
@@ -114,23 +119,36 @@ export function ShortlistViewClient({ data }: { data: HydratedShortlistPayload }
               <tbody className="divide-y divide-white/[0.06] print:divide-gray-200">
                 {players.map((p, idx) => (
                   <tr key={p.id}>
-                    <td className="py-3 px-4 font-mono text-[#A0A8A3] print:text-gray-600">{idx + 1}</td>
-                    <td className="py-3 px-4 font-bold text-[#ECEAE4] print:text-black">
+                    <td data-label="#" className="py-3 px-4 font-mono text-[#A0A8A3] print:text-gray-600">
+                      {idx + 1}
+                    </td>
+                    <td
+                      data-label={tx('Perfil', 'Profile')}
+                      className="py-3 px-4 font-bold text-[#ECEAE4] print:text-black"
+                    >
                       {p.first_name} {p.last_name}
                     </td>
-                    <td className="py-3 px-4 text-[#ECEAE4] print:text-gray-800">
+                    <td
+                      data-label={tx('Puesto', 'Position')}
+                      className="py-3 px-4 text-[#ECEAE4] print:text-gray-800"
+                    >
                       {translatePosition(p.primary_position, locale)}
                     </td>
-                    <td className="py-3 px-4 tabular-nums">{p.age}</td>
-                    <td className="py-3 px-4 tabular-nums">
+                    <td data-label={tx('Edad', 'Age')} className="py-3 px-4 tabular-nums">
+                      {p.age}
+                    </td>
+                    <td
+                      data-label={tx('Físico / Pie', 'Biometrics')}
+                      className="py-3 px-4 tabular-nums"
+                    >
                       {p.staff_department
                         ? p.licenses_credentials || 'Staff'
                         : `${p.height_cm} cm · ${p.weight_kg} kg · ${translateFoot(p.preferred_foot, locale)}`}
                     </td>
-                    <td className="py-3 px-4">
+                    <td data-label={tx('Ubicación', 'Location')} className="py-3 px-4">
                       {[cleanDisplayCity(p.current_city), p.current_country].filter(Boolean).join(', ')}
                     </td>
-                    <td className="py-3 px-4">
+                    <td data-label={tx('Elegibilidad', 'Eligibility')} className="py-3 px-4">
                       {[
                         p.has_eu_passport ? tx('Pasaporte UE', 'EU Passport') : '',
                         p.can_relocate ? tx('Viaja', 'Relocates') : '',
@@ -142,7 +160,7 @@ export function ShortlistViewClient({ data }: { data: HydratedShortlistPayload }
                 ))}
               </tbody>
             </table>
-          </section>
+          </div>
         )}
 
         {/* Fichas Individuales Detalladas */}

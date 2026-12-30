@@ -170,7 +170,7 @@ export default async function EmpleosPage() {
       </div>
 
       <Suspense fallback={null}>
-        <EmpleosExploradorClient initialJobs={jobs} totalJobsCount={total} />
+        <EmpleosExploradorClient initialJobs={jobs.slice(0, 15)} totalJobsCount={total} />
       </Suspense>
 
       {/* Semantic Crawlable Fallback List to eliminate orphan pages in search engines */}

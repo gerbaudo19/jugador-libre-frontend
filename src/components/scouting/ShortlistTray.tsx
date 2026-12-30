@@ -197,11 +197,13 @@ export function ShortlistTray() {
   };
 
   return (
-    <div
-      data-testid="shortlist-floating-tray"
-      className="fixed bottom-4 inset-x-4 sm:left-auto sm:right-6 sm:w-[440px] z-40 bg-[#121715] border border-[#22C55E]/50 shadow-2xl text-[#ECEAE4]"
-    >
-      <div className="p-3.5 flex items-center justify-between gap-3 bg-[#16211B] border-b border-white/[0.08]">
+    <>
+      <div aria-hidden="true" className="h-20 sm:h-16 print:hidden" />
+      <div
+        data-testid="shortlist-floating-tray"
+        className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom,0px))] inset-x-3 sm:left-auto sm:right-6 sm:w-[440px] max-h-[calc(100dvh-5rem)] flex flex-col z-40 bg-[#121715] border border-[#22C55E]/50 shadow-2xl text-[#ECEAE4] print:hidden"
+      >
+        <div className="p-3.5 flex items-center justify-between gap-3 bg-[#16211B] border-b border-white/[0.08] shrink-0">
         <button
           type="button"
           onClick={() => setIsExpanded((v) => !v)}
@@ -245,7 +247,7 @@ export function ShortlistTray() {
       </div>
 
       {isExpanded && (
-        <div className="p-4 space-y-3.5">
+        <div className="flex-1 p-4 space-y-3.5 overflow-y-auto min-h-0 max-h-[calc(100dvh-8.5rem)]">
           {createdSlug ? (
             <div className="space-y-3">
               <p className="text-xs text-[#A0A8A3]">
@@ -384,6 +386,7 @@ export function ShortlistTray() {
           )}
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }

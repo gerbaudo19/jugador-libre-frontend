@@ -193,7 +193,7 @@ export function AvatarUploadModal({ isOpen, onClose }: AvatarUploadModalProps) {
       />
 
       <div
-        className="relative bg-[#121715] text-[#ECEAE4] rounded-none border border-white/[0.12] w-full max-w-md max-h-[90vh] overflow-y-auto z-10 animate-in fade-in duration-150"
+        className="relative bg-[#121715] text-[#ECEAE4] rounded-none border border-white/[0.12] w-full max-w-md max-h-[92dvh] overflow-y-auto z-10 animate-in fade-in duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabecera */}

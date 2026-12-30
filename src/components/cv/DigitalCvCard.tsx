@@ -181,7 +181,7 @@ export const DigitalCvCard: React.FC<DigitalCvCardProps> = ({
           </div>
 
           {/* Botones de Compartir, Tarjeta QR (DT-14) e Invitación Club -> Jugador (DT-11) */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto">
             {isOwner && (
               <Link
                 href="/destacar"

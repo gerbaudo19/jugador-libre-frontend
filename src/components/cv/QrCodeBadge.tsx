@@ -106,7 +106,7 @@ export const PlayerQrCardModal: React.FC<PlayerQrCardModalProps> = ({
       data-testid="qr-card-modal"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
     >
-      <div className="bg-[#121715] border border-white/[0.14] rounded-none max-w-sm w-full max-h-[90vh] overflow-y-auto relative text-[#ECEAE4]">
+      <div className="bg-[#121715] border border-white/[0.14] rounded-none max-w-sm w-full max-h-[92dvh] overflow-y-auto relative text-[#ECEAE4]">
         {/* Cabecera estilo Credencial */}
         <div className="bg-[#0E1311] border-b border-white/[0.09] p-6 relative">
           <button
@@ -163,11 +163,11 @@ export const PlayerQrCardModal: React.FC<PlayerQrCardModalProps> = ({
           </div>
 
           {/* Botones de acción */}
-          <div className="grid grid-cols-2 gap-2.5 pt-4 border-t border-white/[0.09]">
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 pt-4 border-t border-white/[0.09]">
             <button
               type="button"
               onClick={handleCopy}
-              className="px-3.5 py-2.5 rounded-none border border-white/[0.14] bg-[#0E1311] hover:bg-[#161D1A] hover:border-white/[0.25] text-[#ECEAE4] font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+              className="px-3 py-2.5 rounded-none border border-white/[0.14] bg-[#0E1311] hover:bg-[#161D1A] hover:border-white/[0.25] text-[#ECEAE4] font-semibold text-xs whitespace-nowrap flex items-center justify-center gap-1.5 transition-colors"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-[#22C55E]" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? tx('Copiado', 'Copied') : tx('Copiar enlace', 'Copy link')}</span>

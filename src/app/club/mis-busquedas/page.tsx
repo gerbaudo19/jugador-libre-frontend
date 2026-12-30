@@ -432,8 +432,13 @@ export default function MisBusquedasPage() {
         ) : viewMode === 'table' ? (
           /* MODO TABLA PROFESIONAL: FILAS POR COLUMNAS */
           <div className="bg-[#121715] border border-white/[0.09] rounded-none overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+            <div
+              role="region"
+              tabIndex={0}
+              aria-label={tx('Tabla de mis convocatorias', 'My listings table')}
+              className="jl-table-cq overflow-x-auto"
+            >
+              <table className="jl-responsive-table w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-[#0E1311] border-b border-white/[0.09] text-[11px] font-mono uppercase tracking-wider text-[#6D7671]">
                     <th className="py-3.5 px-4 font-semibold">{tx('Convocatoria / puesto', 'Listing / Role')}</th>
@@ -457,7 +462,7 @@ export default function MisBusquedasPage() {
                         key={job.id}
                         className="hover:bg-[#161D1A] transition-colors group"
                       >
-                        <td className="py-4 px-4 max-w-xs">
+                        <td data-label={tx('Convocatoria', 'Listing')} className="py-4 px-4 max-w-xs">
                           <div className="flex items-center gap-1.5">
                             {job.isFeatured && job.status === 'active' && (
                               <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-[#22C55E] text-[#0A0D0C] text-[10px] font-bold shrink-0">
@@ -484,13 +489,13 @@ export default function MisBusquedasPage() {
                           </div>
                         </td>
 
-                        <td className="py-4 px-3 text-center whitespace-nowrap">
+                        <td data-label={tx('Tipo', 'Type')} className="py-4 px-3 text-center whitespace-nowrap">
                           <span className="inline-block px-2 py-0.5 rounded-none text-[10px] font-mono uppercase tracking-wider border border-white/[0.12] bg-[#0E1311] text-[#A0A8A3]">
                             {translateOfferType(clientOfferType, locale)}
                           </span>
                         </td>
 
-                        <td className="py-4 px-4 text-center whitespace-nowrap">
+                        <td data-label={tx('Candidatos', 'Candidates')} className="py-4 px-4 text-center whitespace-nowrap">
                           <Link
                             href={`/club/candidatos/${job.id}`}
                             className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-mono tabular-nums transition-colors border ${
@@ -505,7 +510,7 @@ export default function MisBusquedasPage() {
                           </Link>
                         </td>
 
-                        <td className="py-4 px-4 whitespace-nowrap">
+                        <td data-label={tx('Requisitos', 'Requirements')} className="py-4 px-4 whitespace-nowrap">
                           <div className="text-[#ECEAE4] font-medium tabular-nums">
                             {job.minAge && job.maxAge
                               ? tx(`${job.minAge} a ${job.maxAge} años`, `${job.minAge} to ${job.maxAge} yrs`)
@@ -522,17 +527,17 @@ export default function MisBusquedasPage() {
                           )}
                         </td>
 
-                        <td className="py-4 px-3 whitespace-nowrap">
+                        <td data-label={tx('Remuneración', 'Compensation')} className="py-4 px-3 whitespace-nowrap">
                           <span className="font-medium text-[#ECEAE4] block">
                             {renderCompLabel(job.compensationType)}
                           </span>
                         </td>
 
-                        <td className="py-4 px-3 whitespace-nowrap font-mono tabular-nums text-[#6D7671]">
+                        <td data-label={tx('Vencimiento', 'Deadline')} className="py-4 px-3 whitespace-nowrap font-mono tabular-nums text-[#6D7671]">
                           {formatDate(job.deadline)}
                         </td>
 
-                        <td className="py-4 px-3 text-center whitespace-nowrap">
+                        <td data-label={tx('Estado', 'Status')} className="py-4 px-3 text-center whitespace-nowrap">
                           <span
                             className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-none text-[11px] font-mono font-bold border bg-[#0E1311] ${
                               job.status === 'active'
@@ -555,7 +560,7 @@ export default function MisBusquedasPage() {
                           </span>
                         </td>
 
-                        <td className="py-4 px-4 text-right whitespace-nowrap">
+                        <td data-label={tx('Acciones', 'Actions')} className="py-4 px-4 text-right whitespace-nowrap">
                           <div className="inline-flex items-center gap-1.5">
                             {job.status === 'active' && (
                               <Link

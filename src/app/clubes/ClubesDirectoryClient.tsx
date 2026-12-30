@@ -118,9 +118,9 @@ export function ClubesDirectoryClient({
           action="/clubes"
           method="GET"
           onSubmit={(e) => e.preventDefault()}
-          className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end"
         >
-          <div className="md:col-span-6">
+          <div className="sm:col-span-2 lg:col-span-6">
             <label htmlFor="club-search-q" className="block text-xs font-medium text-[#A0A8A3] mb-1.5">
               {tx('Buscar por club, ciudad, país o categoría', 'Search by club, city, country, or league')}
             </label>
@@ -140,7 +140,7 @@ export function ClubesDirectoryClient({
             </div>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="sm:col-span-1 lg:col-span-4">
             <label htmlFor="club-type-select" className="block text-xs font-medium text-[#A0A8A3] mb-1.5">
               {tx('Tipo de entidad', 'Organization type')}
             </label>
@@ -159,7 +159,7 @@ export function ClubesDirectoryClient({
             </select>
           </div>
 
-          <div className="md:col-span-3 flex items-center h-10">
+          <div className="sm:col-span-1 lg:col-span-2 flex items-center h-10">
             <input
               id="club-only-verified"
               name="onlyVerified"
@@ -209,7 +209,7 @@ export function ClubesDirectoryClient({
               <div
                 key={club.id}
                 data-testid={`club-card-${club.id}`}
-                className="bg-[#121715] hover:bg-[#161D1A] border border-white/[0.09] hover:border-white/[0.22] p-6 flex flex-col justify-between transition-colors group"
+                className="jl-card-cq bg-[#121715] hover:bg-[#161D1A] border border-white/[0.09] hover:border-white/[0.22] p-4 sm:p-6 flex flex-col justify-between transition-colors group"
               >
                 <div className="space-y-4">
                   <div className="flex items-start gap-3.5">

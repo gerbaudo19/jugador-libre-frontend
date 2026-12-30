@@ -87,7 +87,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
         type="button"
         data-testid="share-profile-btn"
         onClick={handleShareClick}
-        className={`jl-btn jl-btn--pitch px-4 py-2.5 rounded-none bg-[#22C55E] hover:bg-[#ECEAE4] text-[#0A0D0C] font-semibold text-xs transition-colors inline-flex items-center gap-2 ${className}`}
+        className={`jl-btn jl-btn--pitch px-4 py-2.5 rounded-none bg-[#22C55E] hover:bg-[#ECEAE4] text-[#0A0D0C] font-semibold text-xs transition-colors inline-flex items-center justify-center gap-2 ${className}`}
       >
         <Share2 className="w-4 h-4" />
         <span>{resolvedButtonLabel}</span>
@@ -98,7 +98,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
           data-testid="share-modal-overlay"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
         >
-          <div className="bg-[#121715] border border-white/15 rounded-none max-w-md w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 text-[#ECEAE4] relative">
+          <div className="bg-[#121715] border border-white/15 rounded-none max-w-md w-full max-h-[92dvh] overflow-y-auto p-6 sm:p-8 text-[#ECEAE4] relative">
             <div className="flex justify-between items-center pb-4 mb-5 border-b border-white/10">
               <h3 className="jl-display text-xl font-bold tracking-[-0.02em] text-[#ECEAE4]">
                 {tx('Difundir ficha deportiva', 'Share sports profile')}

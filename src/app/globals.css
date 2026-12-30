@@ -17,6 +17,8 @@
     overflow-x: clip;
     width: 100%;
     -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+    scroll-padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
   }
 
   body {
@@ -26,6 +28,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
+    overflow-wrap: break-word;
     width: 100%;
     -webkit-tap-highlight-color: transparent;
     padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -34,6 +37,15 @@
   h1, h2, h3, .font-display {
     font-family: var(--font-outfit), var(--font-inter), system-ui, sans-serif;
     letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  :where(p, li) {
+    text-wrap: pretty;
+  }
+
+  :where(img, video) {
+    max-inline-size: 100%;
   }
 
   /* Fondo limpio arquitectónico (reemplaza la vieja cuadrícula neón) */
@@ -164,6 +176,19 @@
   }
 
   /* Controles de Formulario Editoriales */
+  .form-control:not(select),
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="date"],
+  input[type="url"],
+  input[type="tel"],
+  input[type="search"],
+  textarea {
+    display: block;
+  }
+
   .form-control,
   .form-select,
   input[type="text"],
@@ -176,7 +201,6 @@
   input[type="search"],
   textarea,
   select {
-    display: block;
     width: 100%;
     padding: 0.625rem 0.875rem;
     font-size: 0.875rem;
@@ -193,13 +217,29 @@
   }
 
   .form-select, select {
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ECEAE4' stroke-linecap='square' stroke-linejoin='miter' stroke-width='1.75' d='m3 6 5 5 5-5'/%3e%3c/svg%3e");
-    background-repeat: no-repeat;
-    background-position: right 0.85rem center;
-    background-size: 13px 10px;
-    appearance: none;
-    padding-right: 2.35rem;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ECEAE4' stroke-linecap='square' stroke-linejoin='miter' stroke-width='1.75' d='m3 6 5 5 5-5'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.85rem center !important;
+    background-size: 13px 10px !important;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+    padding-right: 2.35rem !important;
+    line-height: 1.25;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
     cursor: pointer;
+  }
+
+  select::picker-icon {
+    display: none !important;
+  }
+
+  select::-ms-expand {
+    display: none !important;
   }
 
   .form-control:focus,
@@ -370,15 +410,25 @@
   background: rgba(236, 234, 228, 0.42);
 }
 
-.no-scrollbar::-webkit-scrollbar {
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
   display: none;
 }
-.no-scrollbar {
+.no-scrollbar,
+.scrollbar-none {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-@media (max-width: 640px) {
+.jl-scroll-strip {
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+.jl-scroll-strip > * {
+  scroll-snap-align: start;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
   .form-control,
   .form-select,
   input[type="text"],
@@ -388,9 +438,105 @@
   input[type="date"],
   input[type="url"],
   input[type="tel"],
+  input[type="search"],
   select,
   textarea {
     font-size: 16px !important;
+  }
+}
+
+:root {
+  --jl-touch-target: 24px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --jl-touch-target: 44px;
+  }
+
+  .jl-touch-hit {
+    position: relative;
+  }
+
+  .jl-touch-hit::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+}
+
+/* ============================================================================
+   CONTAINER QUERIES: Tarjetas Auto-Adaptables y Tablas Apilables en Móvil
+   ============================================================================ */
+.jl-card-cq {
+  container: jl-card / inline-size;
+}
+
+.jl-card-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.jl-card-actions > .jl-card-action-wide {
+  grid-column: 1 / -1;
+}
+
+@container jl-card (inline-size >= 21.25rem) {
+  .jl-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .jl-card-actions > .jl-card-action-grow {
+    flex: 1 1 0%;
+  }
+}
+
+.jl-table-cq {
+  container: jl-table / inline-size;
+}
+
+@media screen {
+  @container jl-table (inline-size < 40rem) {
+    .jl-responsive-table,
+    .jl-responsive-table tbody,
+    .jl-responsive-table tr,
+    .jl-responsive-table td {
+      display: block;
+      width: 100%;
+    }
+
+    .jl-responsive-table thead {
+      display: none;
+    }
+
+    .jl-responsive-table tbody tr {
+      padding: 0.875rem 1rem;
+      border-bottom: 1px solid rgba(236, 234, 228, 0.1);
+    }
+
+    .jl-responsive-table tbody td {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.3rem 0 !important;
+      text-align: right;
+    }
+
+    .jl-responsive-table tbody td[data-label]::before {
+      content: attr(data-label);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #8A948E;
+      text-align: left;
+      flex-shrink: 0;
+    }
   }
 }
 

@@ -322,14 +322,14 @@ export default function AdminConvocatoriasPage() {
                     'Search role, club, title, or city...'
                   )}
                   data-testid="admin-filter-job-query"
-                  className="form-control h-9 pl-8 text-xs rounded-none bg-[#0E1311] border-white/[0.12] text-[#ECEAE4] w-60"
+                  className="form-control h-9 pl-8 text-xs rounded-none bg-[#0E1311] border-white/[0.12] text-[#ECEAE4] w-full sm:w-60"
                 />
               </div>
               <select
                 value={jobStatus}
                 onChange={(e) => setJobStatus(e.target.value)}
                 data-testid="admin-filter-job-status"
-                className="form-select h-9 text-xs rounded-none bg-[#0E1311] border-white/[0.12] text-[#ECEAE4] w-auto"
+                className="form-select h-9 text-xs rounded-none bg-[#0E1311] border-white/[0.12] text-[#ECEAE4] w-full sm:w-auto"
               >
                 <option value="all">{tx('Todos los estados', 'All statuses')}</option>
                 <option value="active">{tx('Activas (Públicas)', 'Active (Public)')}</option>
