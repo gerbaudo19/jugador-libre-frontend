@@ -106,4 +106,51 @@ describe('🏟️ CRECIMIENTO B2B: /para-clubes, /clubes, /jugadores/[posicion],
     assert.match(profClientSrc, /ShortlistToggleButton/);
     assert.match(profClientSrc, /ShortlistTray/);
   });
+
+  it('Integra rediseño visual dot-matrix, simulador vivo, timeline accesible y fotografías reales de fútbol argentino y europeo en /para-clubes', () => {
+    const paraClubesSrc = fs.readFileSync(
+      path.join(srcDir, 'app', 'para-clubes', 'page.tsx'),
+      'utf8'
+    );
+    const visualClientPath = path.join(
+      srcDir,
+      'components',
+      'b2b',
+      'ParaClubesVisualClient.tsx'
+    );
+    assert.equal(fs.existsSync(visualClientPath), true);
+    const visualClientSrc = fs.readFileSync(visualClientPath, 'utf8');
+    const globalsCss = fs.readFileSync(path.join(srcDir, 'app', 'globals.css'), 'utf8');
+
+    assert.match(globalsCss, /\.jl-dot-grid-dark\b/);
+    assert.match(globalsCss, /\.jl-dot-grid-light\b/);
+    assert.match(globalsCss, /\.jl-dot-grid-panel\b/);
+
+    assert.match(paraClubesSrc, /jl-dot-grid-dark/);
+    assert.match(paraClubesSrc, /jl-dot-grid-light/);
+    assert.match(paraClubesSrc, /data-nav-theme="light"/);
+    assert.match(paraClubesSrc, /B2bHeroScoutingSimulator/);
+    assert.match(paraClubesSrc, /B2bInteractiveTimeline/);
+    assert.doesNotMatch(paraClubesSrc, /AdSlot/);
+    assert.doesNotMatch(visualClientSrc, /AdSlot/);
+
+    assert.match(visualClientSrc, /role="tablist"/);
+    assert.match(visualClientSrc, /role="tab"/);
+    assert.match(visualClientSrc, /role="tabpanel"/);
+
+    const requiredPhotos = [
+      'argentina-monumental-partido.jpg',
+      'argentina-estadio-noche.jpg',
+      'europa-champions-cancha.jpg',
+      'europa-femenino-champions.jpg',
+      'europa-premier-banco-dt.jpg',
+    ];
+    const b2bImgDir = path.join(process.cwd(), 'public', 'images', 'b2b');
+    for (const fileName of requiredPhotos) {
+      const fullPath = path.join(b2bImgDir, fileName);
+      assert.equal(fs.existsSync(fullPath), true, `Falta foto real B2B: ${fileName}`);
+      const stat = fs.statSync(fullPath);
+      assert.ok(stat.size > 100_000, `Imagen ${fileName} demasiado pequeña (${stat.size} bytes)`);
+    }
+  });
 });

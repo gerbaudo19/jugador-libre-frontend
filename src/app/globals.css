@@ -878,3 +878,33 @@
     transform: none;
   }
 }
+
+/* ============================================================================
+   SUPERFICIES ARQUITECTÓNICAS DOT-MATRIX (Landing B2B /para-clubes)
+   ============================================================================ */
+.jl-dot-grid-dark {
+  background-color: #0A0D0C;
+  background-image:
+    linear-gradient(125deg, rgba(34, 197, 94, 0.065) 0%, rgba(10, 13, 12, 0) 44%, rgba(236, 234, 228, 0.035) 100%),
+    radial-gradient(rgba(236, 234, 228, 0.13) 1px, transparent 1px);
+  background-size: 100% 100%, 18px 18px;
+  background-position: 0 0, 0 0;
+}
+
+.jl-dot-grid-panel {
+  background-color: #0E1311;
+  background-image:
+    linear-gradient(135deg, rgba(34, 197, 94, 0.085) 0%, rgba(14, 19, 17, 0) 56%),
+    radial-gradient(rgba(236, 234, 228, 0.15) 1px, transparent 1px);
+  background-size: 100% 100%, 14px 14px;
+  background-position: 0 0, 0 0;
+}
+
+.jl-dot-grid-light {
+  background-color: #EFEFEF;
+  background-image:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.72) 0%, rgba(17, 22, 20, 0.045) 52%, rgba(255, 255, 255, 0.4) 100%),
+    radial-gradient(rgba(17, 22, 20, 0.12) 1px, transparent 1px);
+  background-size: 100% 100%, 18px 18px;
+  background-position: 0 0, 0 0;
+}
