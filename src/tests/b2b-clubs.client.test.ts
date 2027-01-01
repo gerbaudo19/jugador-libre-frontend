@@ -107,7 +107,7 @@ describe('🏟️ CRECIMIENTO B2B: /para-clubes, /clubes, /jugadores/[posicion],
     assert.match(profClientSrc, /ShortlistTray/);
   });
 
-  it('Integra rediseño visual dot-matrix, simulador vivo, timeline accesible y fotografías reales de fútbol argentino y europeo en /para-clubes', () => {
+  it('Integra scrollytelling coreografiado (paneo sticky, Ink-Fill, Opening Window, galería con revelación al scroll y acordeón animado) con fotos reales en /para-clubes', () => {
     const paraClubesSrc = fs.readFileSync(
       path.join(srcDir, 'app', 'para-clubes', 'page.tsx'),
       'utf8'
@@ -120,20 +120,21 @@ describe('🏟️ CRECIMIENTO B2B: /para-clubes, /clubes, /jugadores/[posicion],
     );
     assert.equal(fs.existsSync(visualClientPath), true);
     const visualClientSrc = fs.readFileSync(visualClientPath, 'utf8');
-    const globalsCss = fs.readFileSync(path.join(srcDir, 'app', 'globals.css'), 'utf8');
 
-    assert.match(globalsCss, /\.jl-dot-grid-dark\b/);
-    assert.match(globalsCss, /\.jl-dot-grid-light\b/);
-    assert.match(globalsCss, /\.jl-dot-grid-panel\b/);
-
-    assert.match(paraClubesSrc, /jl-dot-grid-dark/);
-    assert.match(paraClubesSrc, /jl-dot-grid-light/);
+    assert.match(paraClubesSrc, /SmoothScrollProvider/);
+    assert.match(paraClubesSrc, /B2bMonumentalScrollytelling/);
+    assert.match(paraClubesSrc, /B2bManifestoAndWindow/);
+    assert.match(paraClubesSrc, /B2bDocumentaryGallery/);
+    assert.match(paraClubesSrc, /B2bToolsInteractiveStory/);
+    assert.match(paraClubesSrc, /B2bFaqAndMonumentalClosing/);
     assert.match(paraClubesSrc, /data-nav-theme="light"/);
-    assert.match(paraClubesSrc, /B2bHeroScoutingSimulator/);
-    assert.match(paraClubesSrc, /B2bInteractiveTimeline/);
+    assert.match(paraClubesSrc, /data-reveal/);
     assert.doesNotMatch(paraClubesSrc, /AdSlot/);
     assert.doesNotMatch(visualClientSrc, /AdSlot/);
 
+    assert.match(visualClientSrc, /EditorialPhotoSlot/);
+    assert.match(visualClientSrc, /data-word/);
+    assert.match(visualClientSrc, /clipPath/);
     assert.match(visualClientSrc, /role="tablist"/);
     assert.match(visualClientSrc, /role="tab"/);
     assert.match(visualClientSrc, /role="tabpanel"/);

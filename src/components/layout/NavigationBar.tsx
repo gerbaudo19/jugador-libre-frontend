@@ -19,7 +19,11 @@ import {
 
 export function NavigationBar() {
   const pathname = usePathname();
-  const isHome = pathname === '/';
+  const isHome =
+    pathname === '/' ||
+    pathname === '/en' ||
+    pathname === '/para-clubes' ||
+    pathname === '/en/para-clubes';
   const { user, isAuthenticated, logout } = useAuth();
   const { tx } = useLanguage();
   const [notifications, setNotifications] = useState<NotificationItemDTO[]>([]);
