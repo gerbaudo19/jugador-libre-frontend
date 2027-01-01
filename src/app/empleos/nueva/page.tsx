@@ -292,6 +292,62 @@ function NuevaConvocatoriaForm() {
   };
 
   useEffect(() => {
+    const applyCapturedPayload = async (payload: any) => {
+      if (!payload || typeof payload !== 'object') return;
+      setIsExtractorOpen(true);
+      if (typeof payload.sourceUrl === 'string' && payload.sourceUrl.trim()) {
+        setExtractSourceUrl(payload.sourceUrl.trim());
+      }
+      if (typeof payload.caption === 'string' && payload.caption.trim()) {
+        setExtractCaption(payload.caption.trim());
+      }
+      if (typeof payload.imageDataUrl === 'string' && payload.imageDataUrl.startsWith('data:image/')) {
+        try {
+          const resp = await fetch(payload.imageDataUrl);
+          const blob = await resp.blob();
+          const ext = blob.type.includes('png') ? 'png' : blob.type.includes('webp') ? 'webp' : 'jpg';
+          const file = new File([blob], `instagram-flyer.${ext}`, { type: blob.type || 'image/jpeg' });
+          setExtractFile(file);
+        } catch {
+          // Si falla la conversión de imagen, al menos quedan URL y descripción
+        }
+      }
+      setExtractSuccessMsg(
+        tx(
+          '¡Publicación capturada desde Instagram! Revisá los datos y tocá "Extraer datos y completar formulario".',
+          'Post captured from Instagram! Review the details and click "Extract data & autofill form".'
+        )
+      );
+    };
+
+    try {
+      const raw = window.sessionStorage.getItem('jl_ig_capture');
+      if (raw) {
+        window.sessionStorage.removeItem('jl_ig_capture');
+        applyCapturedPayload(JSON.parse(raw));
+      }
+    } catch {
+      // ignorar storage inválido
+    }
+
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return;
+      if (event.data?.type === 'JL_IG_CAPTURE' && event.data?.payload) {
+        try {
+          window.sessionStorage.removeItem('jl_ig_capture');
+        } catch {
+          // noop
+        }
+        applyCapturedPayload(event.data.payload);
+      }
+    };
+
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
     async function loadInitialData() {
       try {
         const res = await scoutApi.getMyProfile();
