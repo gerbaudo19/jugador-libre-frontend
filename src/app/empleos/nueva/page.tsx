@@ -551,6 +551,9 @@ function NuevaConvocatoriaForm() {
           setLocationState(matchedState);
           setLocationCity(matchedCity);
           setLocationAddress((d.locationAddress || d.locationCity || '').trim());
+          if (d.deadline && /^\d{4}-\d{2}-\d{2}$/.test(d.deadline)) {
+            setDeadline(d.deadline);
+          }
 
           const cleanSource = (job.sourceUrl || '').trim();
           const baseDesc = (d.description || job.caption || '').trim();
