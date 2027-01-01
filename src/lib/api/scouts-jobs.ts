@@ -177,6 +177,7 @@ export const jobApi = {
         contactPhone: string;
         contactEmail: string;
         applicationUrl: string;
+        ocrText?: string;
         extractionMode: 'gemini-vision' | 'deterministic';
       };
       flyerUrl: string | null;

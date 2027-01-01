@@ -362,11 +362,19 @@ function NuevaConvocatoriaForm() {
             // noop
           }
         }
+        if (d.ocrText && !effectiveCaption.trim()) {
+          setExtractCaption(d.ocrText);
+        }
         setExtractSuccessMsg(
           d.extractionMode === 'gemini-vision'
             ? tx(
                 '¡Datos leídos del flyer y descripción con IA! Revisa los campos abajo y publica.',
                 'Data extracted from flyer & caption with AI! Review the fields below and publish.'
+              )
+            : d.ocrText
+            ? tx(
+                '¡Texto leído de la imagen del flyer con OCR y campos completados! Revisa y publica.',
+                'Text read from the flyer image with OCR and fields filled! Review and publish.'
               )
             : tx(
                 '¡Datos extraídos desde la descripción! Revisa los campos abajo y publica.',
