@@ -152,10 +152,18 @@ function NuevaConvocatoriaForm() {
   const [extracting, setExtracting] = useState(false);
   const [extractSuccessMsg, setExtractSuccessMsg] = useState<string | null>(null);
 
-  const handleExtractFromInstagram = async () => {
+  const handleExtractFromInstagram = async (
+    overrideFile?: File | null,
+    overrideCaption?: string,
+    overrideSourceUrl?: string
+  ) => {
+    const effectiveFile = overrideFile !== undefined ? overrideFile : extractFile;
+    const effectiveCaption = overrideCaption !== undefined ? overrideCaption : extractCaption;
+    const effectiveSourceUrl = overrideSourceUrl !== undefined ? overrideSourceUrl : extractSourceUrl;
+
     setErrorMessage(null);
     setExtractSuccessMsg(null);
-    if (!extractFile && !extractCaption.trim()) {
+    if (!effectiveFile && !effectiveCaption.trim()) {
       setErrorMessage(
         tx(
           'Adjunta la imagen del flyer o pega la descripción de Instagram para extraer los datos.',
@@ -168,9 +176,9 @@ function NuevaConvocatoriaForm() {
     setExtracting(true);
     try {
       const res = await jobApi.extractFromFlyer({
-        file: extractFile,
-        caption: extractCaption,
-        sourceUrl: extractSourceUrl.trim() || undefined,
+        file: effectiveFile,
+        caption: effectiveCaption,
+        sourceUrl: effectiveSourceUrl.trim() || undefined,
       });
       if (res.data?.extracted) {
         const d = res.data.extracted;
@@ -270,7 +278,7 @@ function NuevaConvocatoriaForm() {
         setDescription(d.description || '');
         setContactWhatsapp(d.contactPhone || '');
         setContactEmail(d.contactEmail || '');
-        setApplicationUrl(d.applicationUrl || '');
+        setApplicationUrl(d.applicationUrl || effectiveSourceUrl.trim() || '');
         if (res.data.flyerUrl) setFlyerImageUrl(res.data.flyerUrl);
         setExtractSuccessMsg(
           d.extractionMode === 'gemini-vision'
@@ -291,33 +299,47 @@ function NuevaConvocatoriaForm() {
     }
   };
 
+  const pendingAutoExtractRef = React.useRef<{
+    file: File | null;
+    caption: string;
+    sourceUrl: string;
+  } | null>(null);
+
   useEffect(() => {
     const applyCapturedPayload = async (payload: any) => {
       if (!payload || typeof payload !== 'object') return;
       setIsExtractorOpen(true);
-      if (typeof payload.sourceUrl === 'string' && payload.sourceUrl.trim()) {
-        setExtractSourceUrl(payload.sourceUrl.trim());
-      }
-      if (typeof payload.caption === 'string' && payload.caption.trim()) {
-        setExtractCaption(payload.caption.trim());
-      }
+      const nextSourceUrl = typeof payload.sourceUrl === 'string' ? payload.sourceUrl.trim() : '';
+      const nextCaption = typeof payload.caption === 'string' ? payload.caption.trim() : '';
+      if (nextSourceUrl) setExtractSourceUrl(nextSourceUrl);
+      if (nextCaption) setExtractCaption(nextCaption);
+
+      let nextFile: File | null = null;
       if (typeof payload.imageDataUrl === 'string' && payload.imageDataUrl.startsWith('data:image/')) {
         try {
           const resp = await fetch(payload.imageDataUrl);
           const blob = await resp.blob();
           const ext = blob.type.includes('png') ? 'png' : blob.type.includes('webp') ? 'webp' : 'jpg';
-          const file = new File([blob], `instagram-flyer.${ext}`, { type: blob.type || 'image/jpeg' });
-          setExtractFile(file);
+          nextFile = new File([blob], `instagram-flyer.${ext}`, { type: blob.type || 'image/jpeg' });
+          setExtractFile(nextFile);
         } catch {
-          // Si falla la conversión de imagen, al menos quedan URL y descripción
+          nextFile = null;
         }
       }
-      setExtractSuccessMsg(
-        tx(
-          '¡Publicación capturada desde Instagram! Revisá los datos y tocá "Extraer datos y completar formulario".',
-          'Post captured from Instagram! Review the details and click "Extract data & autofill form".'
-        )
-      );
+
+      if (nextFile || nextCaption) {
+        pendingAutoExtractRef.current = {
+          file: nextFile,
+          caption: nextCaption,
+          sourceUrl: nextSourceUrl,
+        };
+        setExtractSuccessMsg(
+          tx(
+            '¡Publicación capturada desde Instagram! Procesando imagen y completando formulario automáticamente...',
+            'Post captured from Instagram! Uploading image and autofilling form automatically...'
+          )
+        );
+      }
     };
 
     try {
@@ -346,6 +368,14 @@ function NuevaConvocatoriaForm() {
     return () => window.removeEventListener('message', onMessage);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (authLoading || !isAuthenticated || !pendingAutoExtractRef.current) return;
+    const job = pendingAutoExtractRef.current;
+    pendingAutoExtractRef.current = null;
+    handleExtractFromInstagram(job.file, job.caption, job.sourceUrl);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authLoading, isAuthenticated, extractCaption, extractFile, extractSourceUrl]);
 
   useEffect(() => {
     async function loadInitialData() {
@@ -857,7 +887,7 @@ function NuevaConvocatoriaForm() {
                 <button
                   type="button"
                   disabled={extracting}
-                  onClick={handleExtractFromInstagram}
+                  onClick={() => handleExtractFromInstagram()}
                   className="px-5 py-2.5 rounded-none bg-[#22C55E] hover:bg-[#ECEAE4] text-[#0A0D0C] text-xs font-bold inline-flex items-center gap-2 transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {extracting ? (
