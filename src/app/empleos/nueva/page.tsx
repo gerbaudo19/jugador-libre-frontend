@@ -414,10 +414,19 @@ function NuevaConvocatoriaForm() {
       if (typeof payload.imageDataUrl === 'string' && payload.imageDataUrl.startsWith('data:image/')) {
         setExtractPreviewUrl(payload.imageDataUrl);
         try {
-          const resp = await fetch(payload.imageDataUrl);
-          const blob = await resp.blob();
-          const ext = blob.type.includes('png') ? 'png' : blob.type.includes('webp') ? 'webp' : 'jpg';
-          nextFile = new File([blob], `instagram-flyer.${ext}`, { type: blob.type || 'image/jpeg' });
+          const commaIdx = payload.imageDataUrl.indexOf(',');
+          const header = payload.imageDataUrl.slice(0, commaIdx);
+          const base64 = payload.imageDataUrl.slice(commaIdx + 1);
+          const mimeMatch = header.match(/data:([^;]+);base64/);
+          const mime = mimeMatch?.[1] || 'image/jpeg';
+          const binary = window.atob(base64);
+          const bytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+          const blob = new Blob([bytes], { type: mime });
+          const ext = mime.includes('png') ? 'png' : mime.includes('webp') ? 'webp' : 'jpg';
+          nextFile = new File([blob], `instagram-flyer.${ext}`, { type: mime });
           setExtractFile(nextFile);
         } catch {
           nextFile = null;
