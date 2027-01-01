@@ -304,13 +304,18 @@ function NuevaConvocatoriaForm() {
     caption: string;
     sourceUrl: string;
   } | null>(null);
+  const lastCaptureSignatureRef = React.useRef<string>('');
 
   useEffect(() => {
     const applyCapturedPayload = async (payload: any) => {
       if (!payload || typeof payload !== 'object') return;
-      setIsExtractorOpen(true);
       const nextSourceUrl = typeof payload.sourceUrl === 'string' ? payload.sourceUrl.trim() : '';
       const nextCaption = typeof payload.caption === 'string' ? payload.caption.trim() : '';
+      const signature = `${nextSourceUrl}::${nextCaption.slice(0, 80)}`;
+      if (lastCaptureSignatureRef.current === signature) return;
+      lastCaptureSignatureRef.current = signature;
+
+      setIsExtractorOpen(true);
       if (nextSourceUrl) setExtractSourceUrl(nextSourceUrl);
       if (nextCaption) setExtractCaption(nextCaption);
 
