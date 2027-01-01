@@ -386,7 +386,7 @@ export function AdSlot({ format, slotId, className = '', singleSlotIndex }: AdSl
           <img
             src={ad.adImageDesktopUrl}
             alt={ad.adTitle || ad.advertiserName}
-            className="w-full aspect-[6/5] object-cover border border-white/[0.08]"
+            className="w-full aspect-[6/5] object-contain bg-white p-2 border border-white/[0.08]"
           />
         )}
         <div className="text-[10px] font-mono text-[#8A948E] truncate">
