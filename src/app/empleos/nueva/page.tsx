@@ -481,7 +481,8 @@ function NuevaConvocatoriaForm() {
         const res = await scoutApi.getMyProfile();
         if (res.data) {
           setScoutProfile(res.data);
-          if (!sourceJobId) {
+          const fromExt = searchParams.get('fromExtension') === '1';
+          if (!sourceJobId && !fromExt && !lastCaptureSignatureRef.current) {
             setLocationCity(res.data.city || '');
             setLocationCountry(res.data.country || 'Argentina');
           }
