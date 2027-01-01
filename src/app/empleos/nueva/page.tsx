@@ -385,6 +385,7 @@ function NuevaConvocatoriaForm() {
     file: File | null;
     caption: string;
     sourceUrl: string;
+    localExtracted?: any;
   } | null>(null);
   const lastCaptureSignatureRef = React.useRef<string>('');
 
@@ -420,11 +421,16 @@ function NuevaConvocatoriaForm() {
           file: nextFile,
           caption: nextCaption,
           sourceUrl: nextSourceUrl,
+          localExtracted: payload.localExtracted || undefined,
         };
         setExtractSuccessMsg(
           tx(
-            '¡Publicación capturada desde Instagram! Procesando imagen y completando formulario automáticamente...',
-            'Post captured from Instagram! Uploading image and autofilling form automatically...'
+            payload.localExtracted
+              ? '¡Datos preparados con IA local! Subiendo imagen y aplicando al formulario...'
+              : '¡Publicación capturada desde Instagram! Procesando imagen y completando formulario automáticamente...',
+            payload.localExtracted
+              ? 'Data prepared with local AI! Uploading image and filling form...'
+              : 'Post captured from Instagram! Uploading image and autofilling form automatically...'
           )
         );
       }
@@ -471,7 +477,117 @@ function NuevaConvocatoriaForm() {
     }
     const job = pendingAutoExtractRef.current;
     pendingAutoExtractRef.current = null;
-    handleExtractFromInstagram(job.file, job.caption, job.sourceUrl);
+    if (job.localExtracted) {
+      // Aplicar datos ya extraídos por Ollama local y subir flyer en paralelo
+      (async () => {
+        try {
+          setExtracting(true);
+          const d = job.localExtracted;
+          const norm = (s: string) =>
+            (s || '')
+              .toLowerCase()
+              .normalize('NFD')
+              .replace(/[\u0300-\u036f]/g, '')
+              .trim();
+          const matchOption = (target: string | undefined, options: string[]): string | undefined => {
+            if (!target) return undefined;
+            const nt = norm(target);
+            return (
+              options.find((o) => norm(o) === nt) ||
+              options.find((o) => norm(o).includes(nt) || nt.includes(norm(o)))
+            );
+          };
+
+          const resolvedOfferType: JobOfferType =
+            d.offerType === 'prueba' || d.offerType === 'staff' || d.offerType === 'oferta_club'
+              ? d.offerType
+              : 'prueba';
+          setOfferType(resolvedOfferType);
+          if (d.targetGender === 'femenino' || d.targetGender === 'masculino') {
+            setTargetGender(d.targetGender);
+          }
+
+          const positionOptions =
+            resolvedOfferType === 'staff' ? ALL_STAFF_ROLES : POSICIONES_STANDARD;
+          setPositionSought(
+            matchOption(d.positionSought, positionOptions) ||
+              (resolvedOfferType === 'prueba' ? 'Todas las posiciones (Prueba abierta)' : positionOptions[0])
+          );
+          if (d.title) setTitle(d.title);
+          if (d.minAge) setMinAge(Math.max(12, Math.min(50, Number(d.minAge) || 15)));
+          if (d.maxAge) setMaxAge(Math.max(12, Math.min(55, Number(d.maxAge) || 23)));
+          setPreferredFoot(
+            (matchOption(d.preferredFoot, ['Cualquiera', 'Derecha', 'Izquierda', 'Ambidiestro']) ||
+              'Cualquiera') as any
+          );
+          const resolvedComp: CompensationType =
+            d.compensationType === 'sueldo' ||
+            d.compensationType === 'hospedaje' ||
+            d.compensationType === 'viaticos' ||
+            d.compensationType === 'amateur'
+              ? d.compensationType
+              : 'amateur';
+          setCompensationType(resolvedComp);
+
+          const countries = getGeoCountries().map((c) => c.name);
+          const matchedCountry = matchOption(d.locationCountry, countries) || 'Argentina';
+          const states = getGeoStates(matchedCountry).map((s) => s.name);
+          let matchedState = matchOption(d.locationState, states) || '';
+          let matchedCity = '';
+          if (matchedState) {
+            matchedCity = matchOption(d.locationCity, getGeoCities(matchedCountry, matchedState)) || '';
+          }
+          if (!matchedCity && d.locationCity) {
+            for (const st of states) {
+              const found = matchOption(d.locationCity, getGeoCities(matchedCountry, st));
+              if (found) {
+                matchedState = st;
+                matchedCity = found;
+                break;
+              }
+            }
+          }
+          setLocationCountry(matchedCountry);
+          setLocationState(matchedState);
+          setLocationCity(matchedCity);
+          setLocationAddress((d.locationAddress || d.locationCity || '').trim());
+
+          const cleanSource = (job.sourceUrl || '').trim();
+          const baseDesc = (d.description || job.caption || '').trim();
+          setDescription(
+            cleanSource && !baseDesc.includes(cleanSource)
+              ? `${baseDesc}\n\n🔗 Publicación oficial:\n${cleanSource}`.trim()
+              : baseDesc
+          );
+          if (d.contactPhone) setContactWhatsapp(d.contactPhone);
+          if (d.contactEmail) setContactEmail(d.contactEmail);
+          if (cleanSource) {
+            setApplicationUrl(cleanSource);
+            if (!d.contactPhone && !d.contactEmail) setApplicationType('google_form');
+          }
+
+          if (job.file) {
+            const up = await jobApi.uploadFlyer(job.file);
+            if (up.data?.url) {
+              setFlyerImageUrl(up.data.url);
+              setExtractPreviewUrl(up.data.url);
+            }
+          }
+          setExtractSuccessMsg(
+            tx(
+              '¡Datos completados con tu modelo local (Ollama) e imagen subida! Revisá y publicá.',
+              'Data filled with your local model (Ollama) and image uploaded! Review and publish.'
+            )
+          );
+        } catch {
+          handleExtractFromInstagram(job.file, job.caption, job.sourceUrl);
+        } finally {
+          setExtracting(false);
+        }
+      })();
+    } else {
+      handleExtractFromInstagram(job.file, job.caption, job.sourceUrl);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authLoading, isAuthenticated, user?.role, user?.email, extractCaption, extractFile, extractSourceUrl]);
 
