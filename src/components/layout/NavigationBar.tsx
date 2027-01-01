@@ -515,7 +515,7 @@ export function NavigationBar() {
                 </div>
               )}
 
-              {user?.role === 'scout' && (
+              {(user?.role === 'scout' || user?.role === 'curator') && (
                 <div className="flex items-center gap-2 shrink-0">
                   <Link
                     href="/club/mis-busquedas"
@@ -552,7 +552,7 @@ export function NavigationBar() {
               {user?.role !== 'admin' && (
                 <Link
                   href={
-                    user?.role === 'scout'
+                    (user?.role === 'scout' || user?.role === 'curator')
                       ? '/wizard/perfil-institucional'
                       : user?.role === 'staff'
                         ? '/wizard/staff'
@@ -766,7 +766,7 @@ export function NavigationBar() {
 
           {isAuthenticated && (
             <>
-              {user?.role === 'scout' ? (
+              {(user?.role === 'scout' || user?.role === 'curator') ? (
                 <Link
                   href="/empleos/nueva"
                   className="hidden sm:inline-flex h-9 px-3.5 items-center justify-center text-xs font-semibold bg-[#22C55E] text-[#0A0D0C] whitespace-nowrap"
@@ -913,7 +913,7 @@ export function NavigationBar() {
               <div className="p-3 bg-[#131917] flex items-center justify-between">
                 <Link
                   href={
-                    user.role === 'scout'
+                    (user.role === 'scout' || user.role === 'curator')
                       ? '/wizard/perfil-institucional'
                       : user.role === 'staff'
                         ? '/wizard/staff'
@@ -947,7 +947,7 @@ export function NavigationBar() {
                         ? tx('Futbolista Libre', 'Free Agent Player')
                         : user.role === 'staff'
                           ? tx('Staff Profesional', 'Professional Staff')
-                          : user.role === 'scout'
+                          : (user.role === 'scout' || user.role === 'curator')
                             ? tx('Club / Captador', 'Club / Scout')
                             : tx('Administrador', 'Administrator')}
                     </span>
@@ -1110,7 +1110,7 @@ export function NavigationBar() {
                     </Link>
                   </>
                 )}
-                {user?.role === 'scout' && (
+                {(user?.role === 'scout' || user?.role === 'curator') && (
                   <>
                     <Link
                       href="/club/mis-busquedas"

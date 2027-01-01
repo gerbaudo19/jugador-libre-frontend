@@ -80,7 +80,7 @@ export default function CandidatosOfertaPage() {
   };
 
   useEffect(() => {
-    if (isAuthenticated && user?.role === 'scout') {
+    if (isAuthenticated && (user?.role === 'scout' || user?.role === 'curator')) {
       loadData();
     } else if (!authLoading) {
       setLoading(false);
@@ -129,7 +129,7 @@ export default function CandidatosOfertaPage() {
     );
   }
 
-  if (!isAuthenticated || user?.role !== 'scout') {
+  if (!isAuthenticated || (user?.role !== 'scout' && user?.role !== 'curator')) {
     return (
       <div className="min-h-screen bg-[#0A0D0C] flex items-center justify-center p-4">
         <div className="max-w-md w-full bg-[#121715] border border-white/[0.09] rounded-none p-8 text-[#ECEAE4] text-center">

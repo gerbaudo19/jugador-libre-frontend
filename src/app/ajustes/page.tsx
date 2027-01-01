@@ -247,7 +247,7 @@ export default function AjustesPage() {
 
           <Link
             href={
-              user?.role === 'scout'
+              user?.role === 'scout' || user?.role === 'curator'
                 ? '/wizard/perfil-institucional'
                 : user?.role === 'staff'
                   ? '/wizard/staff'
@@ -257,7 +257,7 @@ export default function AjustesPage() {
           >
             <ArrowLeft className="w-3.5 h-3.5 text-[#A0A8A3]" />
             <span>
-              {user?.role === 'scout'
+              {user?.role === 'scout' || user?.role === 'curator'
                 ? tx('Volver a mi perfil institucional', 'Back to institutional profile')
                 : user?.role === 'staff'
                   ? tx('Volver a mi ficha de Cuerpo Técnico', 'Back to coaching staff profile')

@@ -754,7 +754,7 @@ export function JobDetailClientView({ job }: JobDetailClientViewProps) {
                       {tx('Ya tengo cuenta', 'I already have an account')}
                     </Link>
                   </div>
-                ) : user?.role === 'scout' ? (
+                ) : user?.role === 'scout' || user?.role === 'curator' ? (
                   <span className="text-xs text-[#A0A8A3]">
                     {tx(
                       'Cuenta de reclutador (no aplicable para postulación)',

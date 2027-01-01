@@ -410,7 +410,7 @@ export function EmpleosExploradorClient({
                 <span>{tx('Destacar en 1.ª página', 'Boost to Page 1')}</span>
               </Link>
 
-              {user?.role === 'scout' && (
+              {(user?.role === 'scout' || user?.role === 'curator') && (
                 <Link
                   href="/empleos/nueva"
                   className="px-5 py-3 rounded-none bg-[#22C55E] hover:bg-[#1EA952] text-[#0A0D0C] font-bold text-xs sm:text-[13px] transition-colors inline-flex items-center gap-2 shrink-0"

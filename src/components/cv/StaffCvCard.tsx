@@ -189,7 +189,7 @@ export const StaffCvCard: React.FC<StaffCvCardProps> = ({
               </Link>
             )}
 
-            {isAuthenticated && (user?.role === 'scout' || user?.role === 'admin') && !isOwner && (
+            {isAuthenticated && (user?.role === 'scout' || user?.role === 'curator' || user?.role === 'admin') && !isOwner && (
               <button
                 type="button"
                 data-testid="btn-invite-staff"

@@ -371,11 +371,21 @@ function NuevaConvocatoriaForm() {
 
   useEffect(() => {
     if (authLoading || !isAuthenticated || !pendingAutoExtractRef.current) return;
+    const email = (user?.email || '').toLowerCase();
+    const isCuratorOrSupport =
+      user?.role === 'curator' ||
+      user?.role === 'admin' ||
+      email === 'soportejugadorlibre@gmail.com' ||
+      email.endsWith('@jugadorlibre.com');
+    if (!isCuratorOrSupport) {
+      pendingAutoExtractRef.current = null;
+      return;
+    }
     const job = pendingAutoExtractRef.current;
     pendingAutoExtractRef.current = null;
     handleExtractFromInstagram(job.file, job.caption, job.sourceUrl);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [authLoading, isAuthenticated, extractCaption, extractFile, extractSourceUrl]);
+  }, [authLoading, isAuthenticated, user?.role, user?.email, extractCaption, extractFile, extractSourceUrl]);
 
   useEffect(() => {
     async function loadInitialData() {
@@ -673,7 +683,7 @@ function NuevaConvocatoriaForm() {
     );
   }
 
-  if (!isAuthenticated || (user?.role !== 'scout' && user?.role !== 'admin')) {
+  if (!isAuthenticated || (user?.role !== 'scout' && user?.role !== 'curator' && user?.role !== 'admin')) {
     return (
       <div className="min-h-screen bg-[#0A0D0C] flex items-center justify-center p-4">
         <div className="max-w-md w-full bg-[#121715] border border-white/[0.09] text-[#ECEAE4] rounded-none p-8 text-center">
@@ -799,9 +809,10 @@ function NuevaConvocatoriaForm() {
           </div>
         )}
 
-        {/* Asistente de Importación desde Instagram / Flyer (solo soporte/admin) */}
+        {/* Asistente de Importación desde Instagram / Flyer (solo curador/soporte/admin) */}
         {!editId &&
-          (user?.role === 'admin' ||
+          (user?.role === 'curator' ||
+            user?.role === 'admin' ||
             (user?.email || '').toLowerCase() === 'soportejugadorlibre@gmail.com' ||
             (user?.email || '').toLowerCase().endsWith('@jugadorlibre.com')) && (
           <div className="bg-[#121715] border border-white/[0.12] rounded-none p-5 space-y-4">
