@@ -147,6 +147,7 @@ function NuevaConvocatoriaForm() {
   // Extractor Inteligente de Flyer + Descripción (Instagram -> Convocatoria)
   const [isExtractorOpen, setIsExtractorOpen] = useState(false);
   const [extractFile, setExtractFile] = useState<File | null>(null);
+  const [extractPreviewUrl, setExtractPreviewUrl] = useState<string>('');
   const [extractCaption, setExtractCaption] = useState('');
   const [extractSourceUrl, setExtractSourceUrl] = useState('');
   const [extracting, setExtracting] = useState(false);
@@ -243,17 +244,66 @@ function NuevaConvocatoriaForm() {
         setCompensationType(resolvedComp);
 
         // Normalizar País -> Provincia/Estado -> Localidad para que GeoLocationFilter seleccione los <select>
+        const normalizeGeoAlias = (val: string | undefined): string => {
+          const n = norm(val || '');
+          if (!n) return '';
+          if (n === 'caba' || n === 'capital federal' || n.includes('ciudad autonoma de buenos aires')) {
+            return 'Ciudad Autónoma de Buenos Aires (CABA)';
+          }
+          if (n === 'bs as' || n === 'bs. as.' || n === 'provincia de buenos aires' || n === 'gba') {
+            return 'Buenos Aires';
+          }
+          if (n === 'cdmx' || n === 'df' || n === 'ciudad de mexico') {
+            return 'Ciudad de México';
+          }
+          return val || '';
+        };
+
         const countries = getGeoCountries().map((c) => c.name);
         const matchedCountry = matchOption(d.locationCountry, countries) || 'Argentina';
         const states = getGeoStates(matchedCountry).map((s) => s.name);
-        const matchedState = matchOption(d.locationState, states) || '';
-        const cities = matchedState ? getGeoCities(matchedCountry, matchedState) : [];
-        const matchedCity = matchOption(d.locationCity, cities) || '';
+
+        let matchedState = matchOption(normalizeGeoAlias(d.locationState), states) || '';
+        let matchedCity = '';
+
+        const rawCityAlias = normalizeGeoAlias(d.locationCity);
+        if (matchedState) {
+          const stateCities = getGeoCities(matchedCountry, matchedState);
+          matchedCity = matchOption(rawCityAlias, stateCities) || '';
+        }
+
+        // Si no se encontró provincia o ciudad, buscar en todas las provincias del país
+        if (!matchedCity && rawCityAlias && norm(rawCityAlias) !== 'a confirmar') {
+          for (const st of states) {
+            const stCities = getGeoCities(matchedCountry, st);
+            const foundCity = matchOption(rawCityAlias, stCities);
+            if (foundCity) {
+              matchedState = st;
+              matchedCity = foundCity;
+              break;
+            }
+          }
+        }
+
+        // Si la ciudad extraída es CABA / Capital Federal y no estaba en matchedState
+        if (!matchedState && norm(rawCityAlias).includes('ciudad autonoma de buenos aires')) {
+          matchedState = matchOption('Ciudad Autónoma de Buenos Aires (CABA)', states) || '';
+        }
+
+        // Fallback a "Otra Localidad / A especificar" si hay ciudad extraída pero no está en la lista
+        if (matchedState && !matchedCity && d.locationCity && norm(d.locationCity) !== 'a confirmar') {
+          const stateCities = getGeoCities(matchedCountry, matchedState);
+          matchedCity =
+            stateCities.find((c) => norm(c).includes('otra localidad')) || '';
+        }
 
         setLocationCountry(matchedCountry);
         setLocationState(matchedState);
         setLocationCity(matchedCity);
-        setLocationAddress(d.locationAddress || '');
+        setLocationAddress(
+          (d.locationAddress || '').trim() ||
+            (d.locationCity && norm(d.locationCity) !== 'a confirmar' ? d.locationCity : '')
+        );
 
         // Seleccionar botón de recepción de postulaciones
         const resolvedAppType: ApplicationActionType =
@@ -300,10 +350,14 @@ function NuevaConvocatoriaForm() {
 
         if (res.data.flyerUrl) {
           setFlyerImageUrl(res.data.flyerUrl);
+          setExtractPreviewUrl(res.data.flyerUrl);
         } else if (effectiveFile) {
           try {
             const up = await jobApi.uploadFlyer(effectiveFile);
-            if (up.data?.url) setFlyerImageUrl(up.data.url);
+            if (up.data?.url) {
+              setFlyerImageUrl(up.data.url);
+              setExtractPreviewUrl(up.data.url);
+            }
           } catch {
             // noop
           }
@@ -349,6 +403,7 @@ function NuevaConvocatoriaForm() {
 
       let nextFile: File | null = null;
       if (typeof payload.imageDataUrl === 'string' && payload.imageDataUrl.startsWith('data:image/')) {
+        setExtractPreviewUrl(payload.imageDataUrl);
         try {
           const resp = await fetch(payload.imageDataUrl);
           const blob = await resp.blob();
@@ -888,9 +943,34 @@ function NuevaConvocatoriaForm() {
                     <input
                       type="file"
                       accept="image/jpeg,image/png,image/webp"
-                      onChange={(e) => setExtractFile(e.target.files?.[0] || null)}
+                      onChange={(e) => {
+                        const f = e.target.files?.[0] || null;
+                        setExtractFile(f);
+                        if (f) {
+                          setExtractPreviewUrl(URL.createObjectURL(f));
+                        }
+                      }}
                       className="block w-full text-xs text-[#A0A8A3] file:mr-3 file:py-2 file:px-3 file:rounded-none file:border-0 file:text-xs file:font-semibold file:bg-[#22C55E] file:text-[#0A0D0C] hover:file:bg-[#ECEAE4] bg-[#0E1311] border border-white/[0.12] p-1.5 cursor-pointer"
                     />
+                    {(extractPreviewUrl || flyerImageUrl) && (
+                      <div className="mt-2 flex items-center gap-2.5 p-2 bg-[#0E1311] border border-[#22C55E]/35">
+                        <img
+                          src={flyerImageUrl || extractPreviewUrl}
+                          alt="Flyer capturado"
+                          className="w-12 h-12 object-cover border border-white/[0.1]"
+                        />
+                        <div className="text-[11px] leading-snug">
+                          <div className="font-semibold text-[#22C55E]">
+                            {flyerImageUrl
+                              ? tx('Imagen subida y adjunta a la oferta', 'Image uploaded and attached to listing')
+                              : tx('Imagen capturada (lista para subir)', 'Image captured (ready to upload)')}
+                          </div>
+                          {flyerImageUrl && (
+                            <div className="text-[#8A948E] truncate max-w-[210px]">{flyerImageUrl}</div>
+                          )}
+                        </div>
+                      </div>
+                    )}
                   </div>
                   <div>
                     <label className="block text-xs font-medium text-[#A0A8A3] mb-1.5">
