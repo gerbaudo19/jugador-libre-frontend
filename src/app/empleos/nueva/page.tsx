@@ -477,7 +477,7 @@ function NuevaConvocatoriaForm() {
     }
     const job = pendingAutoExtractRef.current;
     pendingAutoExtractRef.current = null;
-    if (job.localExtracted) {
+    if (job.localExtracted && !job.file) {
       // Aplicar datos ya extraídos por Ollama local y subir flyer en paralelo
       (async () => {
         try {
