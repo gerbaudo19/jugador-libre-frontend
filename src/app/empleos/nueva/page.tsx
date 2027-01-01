@@ -275,11 +275,39 @@ function NuevaConvocatoriaForm() {
         setApplicationType(resolvedAppType);
 
         setDeadline(d.deadline || '');
-        setDescription(d.description || '');
+        const cleanSource = effectiveSourceUrl.trim();
+        const rawAppUrl = (d.applicationUrl || '').trim();
+        const resolvedAppUrl =
+          cleanSource && (!rawAppUrl.startsWith('http') || cleanSource.includes('instagram.com/'))
+            ? rawAppUrl.includes('docs.google.com/forms') || rawAppUrl.includes('forms.gle')
+              ? rawAppUrl
+              : cleanSource
+            : rawAppUrl;
+
+        const baseDesc = (d.description || '').trim();
+        const finalDesc =
+          cleanSource && !baseDesc.includes(cleanSource)
+            ? `${baseDesc}\n\n🔗 Publicación oficial:\n${cleanSource}`.trim()
+            : baseDesc;
+
+        setDescription(finalDesc);
         setContactWhatsapp(d.contactPhone || '');
         setContactEmail(d.contactEmail || '');
-        setApplicationUrl(d.applicationUrl || effectiveSourceUrl.trim() || '');
-        if (res.data.flyerUrl) setFlyerImageUrl(res.data.flyerUrl);
+        setApplicationUrl(resolvedAppUrl);
+        if (resolvedAppUrl && !d.contactPhone && !d.contactEmail) {
+          setApplicationType('google_form');
+        }
+
+        if (res.data.flyerUrl) {
+          setFlyerImageUrl(res.data.flyerUrl);
+        } else if (effectiveFile) {
+          try {
+            const up = await jobApi.uploadFlyer(effectiveFile);
+            if (up.data?.url) setFlyerImageUrl(up.data.url);
+          } catch {
+            // noop
+          }
+        }
         setExtractSuccessMsg(
           d.extractionMode === 'gemini-vision'
             ? tx(
