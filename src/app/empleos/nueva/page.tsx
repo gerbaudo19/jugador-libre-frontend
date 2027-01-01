@@ -208,12 +208,61 @@ function NuevaConvocatoriaForm() {
         }
 
         let resolvedStaffDep = staffDepartment;
+        let matchedPos: string | undefined;
+
         if (resolvedOfferType === 'staff') {
-          const matchedDep = matchOption(
-            d.staffDepartment,
-            DEPARTAMENTOS_STAFF.map((dep) => dep.name)
-          );
-          resolvedStaffDep = matchedDep || DEPARTAMENTOS_STAFF[0].name;
+          const roleQuery = [d.positionSought, d.title].filter(Boolean).join(' ');
+          const nr = norm(roleQuery);
+
+          // Buscar coincidencia exacta o parcial en TODOS los departamentos
+          for (const dep of DEPARTAMENTOS_STAFF) {
+            const found = matchOption(d.positionSought, dep.roles) ||
+              dep.roles.find((r) => nr && (nr.includes(norm(r.split('/')[0])) || norm(r).includes(norm(d.positionSought || ''))));
+            if (found) {
+              resolvedStaffDep = dep.name;
+              matchedPos = found;
+              break;
+            }
+          }
+
+          // Sinónimos frecuentes de staff en flyers si no coincidió directo
+          if (!matchedPos && nr) {
+            const synMap: Array<[RegExp, string]> = [
+              [/preparador\s*f[ií]sico|\bpf\b|profe\b/, 'Preparador Físico (PF)'],
+              [/entrenador.*arquero|arqueros/, 'Entrenador de Arqueros'],
+              [/analista.*video|video.*analista/, 'Analista de Video / Analista Táctico'],
+              [/ayudante.*campo|segundo.*entrenador/, 'Ayudante de Campo / Segundo Entrenador'],
+              [/coordinador/, 'Coordinador de Divisiones Inferiores / Cantera'],
+              [/director\s*deportivo|manager/, 'Director Deportivo / Manager'],
+              [/kinesi[oó]log|fisioterapeuta/, 'Kinesiólogo'],
+              [/nutricion/, 'Nutricionista Deportivo'],
+              [/psic[oó]log/, 'Psicólogo Deportivo'],
+              [/utiler/, 'Utilero'],
+              [/scout|ojeador|captador/, 'Scout / Captador'],
+              [/\bdt\b|director\s*t[eé]cnico|entrenador/, 'Director Técnico (DT) / Entrenador Principal'],
+            ];
+            for (const [rx, targetRole] of synMap) {
+              if (rx.test(nr)) {
+                for (const dep of DEPARTAMENTOS_STAFF) {
+                  const found = matchOption(targetRole, dep.roles);
+                  if (found) {
+                    resolvedStaffDep = dep.name;
+                    matchedPos = found;
+                    break;
+                  }
+                }
+                if (matchedPos) break;
+              }
+            }
+          }
+
+          if (!matchedPos) {
+            const matchedDep = matchOption(
+              d.staffDepartment,
+              DEPARTAMENTOS_STAFF.map((dep) => dep.name)
+            );
+            resolvedStaffDep = matchedDep || DEPARTAMENTOS_STAFF[0].name;
+          }
           setStaffDepartment(resolvedStaffDep);
         }
 
@@ -221,10 +270,11 @@ function NuevaConvocatoriaForm() {
           resolvedOfferType === 'staff'
             ? DEPARTAMENTOS_STAFF.find((dep) => dep.name === resolvedStaffDep)?.roles || ALL_STAFF_ROLES
             : POSICIONES_STANDARD;
-        const matchedPos =
+        const finalPos =
+          matchedPos ||
           matchOption(d.positionSought, positionOptions) ||
           (resolvedOfferType === 'prueba' ? 'Todas las posiciones (Prueba abierta)' : positionOptions[0]);
-        setPositionSought(matchedPos);
+        setPositionSought(finalPos);
 
         setTitle(d.title || '');
         setMinAge(Number(d.minAge) || 15);
